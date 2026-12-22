@@ -18,7 +18,7 @@
   var body = document.body, stage = $('stage'), pad = $('pad'), ctx = pad.getContext('2d');
   var state = { s: body.dataset.scene || 'snow', c: +body.dataset.color || 0, t: '', m: '', f: '' };
   var strokes = [], example = true, current = null, trail = null, playing = false, recipient = false, seconds = 0, ready = false;
-  var W = 1, H = 1;
+  var W = 1, H = 1, brought = null;
 
   function scene() { return SCENES.find(function (x) { return x.id === state.s; }) || SCENES[0]; }
 
@@ -292,6 +292,14 @@
   function fromLink() {
     var hash = location.hash.replace(/^#/, '');
     if (!hash) return;
+    /* #start=<drawing>&s=<scene>: a drawing brought along from the home page, still to be finished here. */
+    var b = /^start=([^&]+)(?:&s=(\w+))?$/.exec(hash), begun = b && S.unpack(b[1]);
+    if (begun) {
+      brought = begun; example = false;
+      if (SCENES.some(function (x) { return x.id === b[2]; })) state.s = b[2];
+      history.replaceState(null, '', location.pathname);
+      return;
+    }
     var g = L.read('g'), d = /(?:^|&)d=([^&]+)/.exec(hash), s = d && S.unpack(d[1]);
     if (!g || !s) { $('bad-link').hidden = false; return; }
     recipient = true; strokes = s; example = false;
@@ -306,7 +314,7 @@
   if (!recipient) maker();
   applyScene();
   measure();
-  if (!recipient) { var a0 = area(); strokes = S.write(body.dataset.draw, a0[0] * .8, a0[1] * .56); changed(); }
+  if (!recipient) { var a0 = area(); strokes = brought ? S.fit(brought, a0[0] * .84, a0[1] * .62, 1.2) : S.write(body.dataset.draw, a0[0] * .8, a0[1] * .56); changed(); }
   new ResizeObserver(measure).observe(pad);
 
   function flat() {
