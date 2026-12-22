@@ -4,7 +4,7 @@
   'use strict';
   var S = window.Strokes, L = window.SurpriseLink, here = document.currentScript.src.replace(/[^/]*$/, '');
   var $ = function (id) { return document.getElementById(id); };
-  var root = document.body, story = $('story'), view = $('view'), ink = $('ink'), ctx = ink.getContext('2d'), cut = $('cut');
+  var root = document.body, story = $('story'), view = $('view'), ink = $('ink'), ctx = ink.getContext('2d');
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
   var TAN = Math.tan(52 * Math.PI / 360);
@@ -80,7 +80,7 @@
   function show() {
     if (!trail || written < 1 || live) return;
     trail.setStrokes(strokes);
-    trail.story(frame());
+    var o = frame(); o.turns = TURNS; o.tell = words; trail.story(o);
     root.classList.add('is-live');
     setTimeout(function () { live = true; if (!holding) ctx.clearRect(0, 0, W, H); }, 820);
     read();
@@ -144,32 +144,20 @@
 
   /* ---------- Scrolling is riding ---------- */
   var lines = Array.prototype.map.call(document.querySelectorAll('.line'), function (el) { return { el: el, from: +el.dataset.from, to: +el.dataset.to }; });
-  var scene = 'snow', cutting = null;
-  function place(id) {
-    if (id === scene || !trail) return;
-    /* The old place closes like an iris around the rider while the new one is already behind it. */
-    trail.copyTo(cut);
-    if (cutting) cutting.cancel();
-    var big = Math.hypot(W, H) * .62;
-    cut.style.visibility = 'visible';
-    cutting = cut.animate([{ clipPath: 'circle(' + big + 'px at 50% 58%)' }, { clipPath: 'circle(0px at 50% 58%)' }], { duration: 760, easing: 'cubic-bezier(.65, 0, .25, 1)', fill: 'both' });
-    cutting.onfinish = function () { cut.style.visibility = 'hidden'; };
-    scene = id;
-    trail.setScene(id);
-    root.dataset.scene = id;
-  }
+  /* Where one place turns into the next. The words stay clear of these stretches. */
+  var TURNS = [[.402, .447, 'snow', 'sea'], [.582, .627, 'sea', 'sky'], [.785, .83, 'sky', 'snow']];
+  function words(k) { lines.forEach(function (l) { l.el.classList.toggle('on', k >= l.from && k < l.to); }); }
   function read() {
     if (root.classList.contains('is-still')) { follow(); return; }
     var room = story.offsetHeight - innerHeight, k = clamp(scrollY / room, 0, 1);
     if (trail) {
       trail.scroll(k);
-      if (root.classList.contains('is-live')) place(k > .43 && k <= .61 ? 'sea' : k > .61 && k <= .8 ? 'sky' : 'snow');
       root.classList.toggle('can-draw', k < .03 && live);
     }
     if (k > .01) holding = false;
     $('hello').classList.toggle('off', k > .035);
     $('scroll').classList.toggle('off', k > .02);
-    lines.forEach(function (l) { l.el.classList.toggle('on', k >= l.from && k < l.to); });
+    if (!trail || !root.classList.contains('is-live')) words(k);
     follow();
   }
 
@@ -276,7 +264,7 @@
     s.src = here + 'trail/trail3d.min.js';
     s.onerror = still;
     s.onload = function () {
-      try { trail = window.Trail3D.create(view, { scene: 'snow', coat: '#e2203c' }); } catch (e) { still(); return; }
+      try { trail = window.Trail3D.create(view, { scene: 'snow', coat: '#e2203c', keep: ['snow', 'sea', 'sky'], pixels: 3400000 }); } catch (e) { still(); return; }
       window.__trail = trail;
       show();
     };

@@ -1,6 +1,6 @@
 /* Home page: one handwritten line runs from the first screen to the last. */
 .home { --night: #1d0f45; --snow: #9a5fae; --cream: #fff3c4; --rose: #ff5f8f; --words: #fff; background: var(--night); color: #fff; overflow-x: clip; }
-.home[data-scene="sky"] { --words: #231a52; }
+.line.dark { --words: #231a52; }
 .home :focus-visible { outline-color: var(--cream); }
 .home h1, .home h2, .home h3 { letter-spacing: -.045em; }
 
@@ -21,7 +21,6 @@
 .trail-canvas { z-index: 0; opacity: 0; transition: opacity .8s; }
 .is-live .trail-canvas { opacity: 1; }
 #ink { z-index: 1; pointer-events: none; }
-#cut { z-index: 2; visibility: hidden; pointer-events: none; }
 .can-draw .view { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%23fff3c4'/%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23ff5f8f' stroke-width='3'/%3E%3C/svg%3E") 16 16, crosshair; }
 
 .say { position: absolute; z-index: 3; left: clamp(18px, 4vw, 56px); color: var(--words); transition: opacity .45s, translate .6s var(--ease), visibility 0s .45s; }
