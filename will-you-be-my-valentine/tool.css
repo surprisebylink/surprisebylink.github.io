@@ -1,0 +1,99 @@
+/* Will You Be My Valentine? The page layout and the form come from ../assets/site.css. */
+.sw-rose { background: #e2203c; } .sw-berry { background: #7c1450; } .sw-peach { background: #ff9d73; } .sw-night { background: #23205c; }
+.v-btn:active { translate: 0 1px; }
+@media (max-width: 959px) { body:not(.is-recipient) .sheet { min-height: 330px; } }
+
+/* ---------- The stage ---------- */
+.vcard {
+  --stage: #e2203c; --stage-deep: #cb1531; --on-stage: #fff;
+  --sheet: #fffafa; --sheet-shade: #ffd9de; --c-ink: #3a0813; --c-main: #c9152f; --c-main-ink: #fff;
+  position: relative; overflow: hidden; isolation: isolate;
+  display: grid; align-items: center; justify-items: center;
+  background: var(--stage); color: var(--c-ink);
+  transition: background-color .35s ease;
+}
+.vcard.theme-berry { --stage: #7c1450; --stage-deep: #690d42; --sheet: #fff7fc; --sheet-shade: #f3cfe3; --c-ink: #35061f; --c-main: #8d1259; }
+.vcard.theme-peach { --stage: #ff9d73; --stage-deep: #f98a5b; --on-stage: #42140a; --sheet: #fffaf7; --sheet-shade: #ffdccb; --c-ink: #42140a; --c-main: #b2360b; }
+.vcard.theme-night { --stage: #23205c; --stage-deep: #1a174a; --sheet: #f8f8ff; --sheet-shade: #d5d5f5; --c-ink: #14123a; --c-main: #4038b0; }
+
+/* One oversized heart, cropped by the edge of the stage. It fades once the 3D hearts are in. */
+.stage-heart { position: absolute; z-index: -2; width: min(150%, 1100px); right: -34%; bottom: -26%; fill: var(--stage-deep); transition: fill .35s ease, opacity .8s; }
+.vcard.is-yes { background: var(--c-main); transition: none; }
+.vcard.is-yes .stage-heart { opacity: 0; }
+.wipe { background: var(--c-main); }
+
+/* The panes stay unpositioned: the loose No button is placed against the whole stage. */
+.v-pane { grid-area: 1 / 1; width: 100%; padding: 28px 18px; display: grid; justify-items: center; }
+.sheet {
+  width: 100%; max-width: 500px; min-height: 400px; padding: 28px 26px 26px;
+  display: flex; flex-direction: column;
+  background: var(--sheet); border-radius: var(--radius);
+  text-align: left; transform-origin: 0 0;
+  box-shadow: 0 2px 4px color-mix(in srgb, var(--c-ink) 14%, transparent), 0 24px 60px color-mix(in srgb, var(--c-ink) 34%, transparent);
+}
+.v-to { margin: 0; font-size: 1.3rem; font-weight: 600; overflow-wrap: anywhere; }
+.v-q {
+  margin: auto 0; padding: 18px 0;
+  font-size: clamp(2.5rem, 11.5vw, 4.1rem); line-height: .98; letter-spacing: -.045em; font-weight: 800;
+  color: var(--c-main); overflow-wrap: anywhere; text-wrap: balance;
+}
+.v-q.is-long { font-size: clamp(1.8rem, 8vw, 2.7rem); line-height: 1.05; letter-spacing: -.03em; }
+.v-q:focus { outline: none; }
+.v-from { margin: 0 0 4px; font-size: 1.1rem; overflow-wrap: anywhere; }
+.v-to:empty, .v-from:empty { display: none; }
+.v-msg { font-size: 1.25rem; line-height: 1.4; margin: 0; max-width: 30ch; overflow-wrap: anywhere; }
+.v-plan { margin: 18px 0 0; padding: 14px 16px; border-radius: var(--radius); background: var(--sheet-shade); font-size: 1.15rem; font-weight: 700; overflow-wrap: anywhere; }
+.v-hint { font-size: 1rem; margin: 12px 0 0; }
+#v-hint:empty { display: none; }
+
+.v-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 18px; }
+.v-btn {
+  min-height: 58px; min-width: 112px; padding: 0 28px; border-radius: 999px;
+  font: 800 1.2rem var(--font-ui); cursor: pointer; touch-action: manipulation;
+  border: 2px solid var(--c-main); background: var(--c-main); color: var(--c-main-ink);
+  transition: transform .25s var(--ease), left .3s var(--ease), top .3s var(--ease);
+}
+.v-btn:focus-visible { outline: 3px solid var(--c-ink); outline-offset: 3px; }
+.v-yes { transform: scale(var(--grow, 1)); transform-origin: left center; }
+.v-yes:hover { transform: scale(calc(var(--grow, 1) * 1.04)); }
+.v-no, .v-ghost { background: var(--sheet); color: var(--c-ink); border-color: var(--c-ink); }
+.no-slot { display: inline-block; }
+.v-no { white-space: nowrap; }
+.v-btns.is-growing { gap: calc(12px + var(--grow-gap, 0px)); }
+.v-no.is-loose { position: absolute; z-index: 3; margin: 0; white-space: nowrap; }
+
+/* ---------- The envelope ---------- */
+#pane-env { perspective: 1100px; z-index: 1; }
+#pane-ask { z-index: 2; } /* the letter ends up in front of its envelope */
+.env {
+  position: relative; display: block; width: min(100%, 440px); aspect-ratio: 7 / 5; padding: 0; border: 0;
+  background: none; color: var(--c-ink); cursor: pointer; font: inherit; transform-style: preserve-3d;
+  transition: transform .35s var(--ease);
+}
+.env.is-open { transition: none; cursor: default; }
+.env:focus-visible { outline: 3px solid var(--on-stage); outline-offset: 8px; border-radius: var(--radius); }
+.env > span { position: absolute; display: block; }
+.env-back { inset: 0; background: color-mix(in srgb, var(--sheet-shade) 82%, var(--c-main)); border-radius: var(--radius); box-shadow: 0 30px 70px color-mix(in srgb, var(--c-ink) 45%, transparent); }
+.env-letter { left: 5%; right: 5%; top: 5%; bottom: 8%; z-index: 1; background: var(--sheet); border-radius: 8px; box-shadow: 0 2px 12px color-mix(in srgb, var(--c-ink) 22%, transparent); }
+.env-front { inset: 0; z-index: 2; background: linear-gradient(var(--sheet-shade), var(--sheet) 62%); border-radius: var(--radius); clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%); }
+.env-flap { inset: 0 0 40% 0; z-index: 3; transform-origin: top; filter: drop-shadow(0 3px 5px color-mix(in srgb, var(--c-ink) 26%, transparent)); }
+.env-flap::before { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--sheet), color-mix(in srgb, var(--sheet-shade) 70%, var(--sheet))); clip-path: polygon(0 0, 100% 0, 53% 96%, 50% 98%, 47% 96%); border-radius: var(--radius) var(--radius) 0 0; }
+.env-seal { translate: 0 0 90px; left: 50%; top: 57%; z-index: 4; width: 23%; aspect-ratio: 64 / 58; margin: -10.5% 0 0 -11.5%; animation: beat 1.9s ease-in-out infinite; }
+.env.is-open .env-seal { animation: none; }
+.env-seal i { position: absolute; inset: 0; filter: drop-shadow(0 4px 5px color-mix(in srgb, var(--c-ink) 40%, transparent)); }
+.env-seal svg { display: block; width: 100%; fill: var(--c-main); }
+.env-name { left: 8%; right: 8%; bottom: 7%; z-index: 2; font-size: clamp(1.25rem, 6vw, 1.8rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.1; text-align: center; overflow-wrap: anywhere; }
+.env-cta { color: var(--on-stage); font-size: 1.15rem; font-weight: 700; margin: 26px 0 0; }
+@keyframes beat { 0%, 55%, 100% { transform: none; } 12% { transform: scale(1.09); } 24% { transform: none; } 36% { transform: scale(1.05); } }
+
+/* Hearts after a yes */
+.v-hearts { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 2; }
+.v-hearts span { position: absolute; bottom: -50px; color: var(--on-stage); opacity: 0; animation: rise var(--dur, 3s) ease-in var(--delay, 0s) forwards; font-size: var(--size, 22px); line-height: 1; }
+.v-hearts span:nth-child(3n) { color: var(--c-main); }
+@keyframes rise {
+  0% { transform: none; opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translate(var(--drift, 20px), -110vh) rotate(var(--spin, 40deg)); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) { .v-hearts { display: none; } }

@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Will You Be My Valentine? Link Maker (Free, No Sign-Up)</title>
+<meta name="description" content="Make a free &quot;Will you be my Valentine?&quot; link in a minute. Add your names, pick a color and a playful No button, then send the link in any chat. No sign-up, no app.">
+
+<link rel="canonical" href="https://surprisebylink.github.io/will-you-be-my-valentine/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A question for you">
+<meta property="og:description" content="Someone sent you a question. Tap to open it.">
+<meta property="og:url" content="https://surprisebylink.github.io/will-you-be-my-valentine/">
+<meta property="og:image" content="https://surprisebylink.github.io/assets/og/will-you-be-my-valentine.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A sealed envelope">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="tool.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Will You Be My Valentine? Link Maker",
+      "url": "https://surprisebylink.github.io/will-you-be-my-valentine/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Make a personal Will you be my Valentine link and send it in any chat. Works in the browser with no account.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://surprisebylink.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Will You Be My Valentine? Link", "item": "https://surprisebylink.github.io/will-you-be-my-valentine/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Is the valentine link free?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. You can make as many links as you like. There is no account and nothing to install." } },
+        { "@type": "Question", "name": "Does the other person need an app or an account?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. The link opens as a normal web page in any phone or computer browser." } },
+        { "@type": "Question", "name": "Will I be told when they answer?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. The page does not send anything back, so the answer stays on their screen. After they say yes, a button helps them send you a message with their answer." } },
+        { "@type": "Question", "name": "Can they actually say no?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The No button can run away or shrink for a few tries, but it always works in the end. If you want no games at all, choose the plain No button." } },
+        { "@type": "Question", "name": "Where are the names and message stored?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Inside the link itself, in the part of the address after the # sign. They are not uploaded to this site. Anyone who has the link can read them, so send it only to the person it is for." } },
+        { "@type": "Question", "name": "Does the link expire?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. There is no time limit and no limit on how many times it can be opened." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip maker-only" href="#tool">Skip to the link maker</a>
+
+<header class="site-header maker-only">
+  <div class="wrap">
+    <a class="brand" href="../">Surprise <span>by Link</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../">All link makers</a>
+      <a href="../about/">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="maker" id="tool">
+    <div class="side maker-only">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a> / Will You Be My Valentine? Link</nav>
+      <h1>Will You Be My Valentine? Link Maker</h1>
+      <p class="lede">Write the question, copy the link, and send it in any chat. They open the envelope and answer. Free, with no sign-up and no app.</p>
+      <p class="notice" id="bad-link" hidden>That link looks incomplete, so it could not be opened. Ask the sender to copy it again, or make your own below.</p>
+    </div>
+
+    <section class="preview" aria-label="The card">
+      <div class="sticky">
+      <article class="stage vcard theme-rose" id="card">
+        <svg class="stage-heart" viewBox="0 0 64 58" aria-hidden="true"><path d="M32 56S4 39.500 4 19.500C4 10.400 11 4 19 4c5.400 0 10.200 2.800 13 7.200C34.800 6.800 39.600 4 45 4c8 0 15 6.400 15 15.500C60 39.500 32 56 32 56z"/></svg>
+
+        <div class="v-pane" id="pane-env" hidden>
+          <button type="button" class="env" id="env-open" aria-label="Open the envelope">
+            <span class="env-back"></span><span class="env-letter"></span><span class="env-front"></span><span class="env-flap"></span>
+            <span class="env-seal"><i class="seal"><svg viewBox="0 0 64 58" aria-hidden="true"><path d="M32 56S4 39.500 4 19.500C4 10.400 11 4 19 4c5.400 0 10.200 2.800 13 7.200C34.800 6.800 39.600 4 45 4c8 0 15 6.400 15 15.500C60 39.500 32 56 32 56z"/></svg></i></span>
+            <span class="env-name" id="env-name"></span>
+          </button>
+          <p class="env-cta" id="env-cta" aria-hidden="true">Tap to open</p>
+        </div>
+
+        <div class="v-pane" id="pane-ask">
+          <div class="sheet">
+            <p class="v-to" id="v-to"></p>
+            <h2 class="v-q" id="v-q" tabindex="-1">Will you be my Valentine?</h2>
+            <p class="v-from" id="v-from"></p>
+            <div class="v-btns" id="v-btns">
+              <button type="button" class="v-btn v-yes" id="v-yes">Yes!</button>
+              <span class="no-slot" id="no-slot"><button type="button" class="v-btn v-no" id="v-no">No</button></span>
+            </div>
+            <p class="v-hint" id="v-hint" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="v-pane" id="pane-yes" hidden>
+          <div class="sheet">
+            <h2 class="v-q" id="v-yes-title" tabindex="-1">Yay!</h2>
+            <p class="v-msg" id="v-yes-msg"></p>
+            <p class="v-plan" id="v-plan" hidden></p>
+            <div class="v-btns"><button type="button" class="v-btn v-yes" id="v-tell">Tell them</button></div>
+            <p class="v-hint" id="v-tell-note">This page does not send your answer. Tap the button to message it yourself.</p>
+          </div>
+        </div>
+
+        <div class="v-pane" id="pane-no" hidden>
+          <div class="sheet">
+            <h2 class="v-q" id="v-no-title" tabindex="-1">No hard feelings.</h2>
+            <p class="v-msg">Thanks for being honest. That takes more courage than tapping Yes.</p>
+            <div class="v-btns"><button type="button" class="v-btn v-ghost" id="v-back">Change my answer</button></div>
+          </div>
+        </div>
+
+        <div class="wipe" id="wipe" aria-hidden="true"></div>
+        <div class="v-hearts" id="v-hearts" aria-hidden="true"></div>
+      </article>
+      <p class="recipient-only own-link"><a href="./">Make your own link like this</a></p>
+      <p class="preview-tools maker-only"><button type="button" class="linklike" id="btn-replay">Play from the envelope</button><button type="button" class="linklike" id="btn-reset">Reset</button></p>
+      </div>
+    </section>
+
+    <form class="controls maker-only" id="controls" autocomplete="off" onsubmit="return false">
+      <fieldset>
+        <legend>Who is it for?</legend>
+        <div class="row2">
+          <label class="field">
+            <span>Their name <i>(optional)</i></span>
+            <input type="text" id="f-to" maxlength="24" placeholder="e.g. Sam" autocapitalize="words">
+          </label>
+          <label class="field">
+            <span>Your name <i>(optional)</i></span>
+            <input type="text" id="f-from" maxlength="24" placeholder="e.g. Alex" autocapitalize="words">
+          </label>
+        </div>
+        <label class="field">
+          <span>The question</span>
+          <input type="text" id="f-q" maxlength="80" value="Will you be my Valentine?">
+        </label>
+        <div class="ideas" id="ideas" role="group" aria-label="Other ways to ask">
+          <button type="button">Be my Valentine again?</button>
+          <button type="button">Be my Galentine?</button>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Make it yours</legend>
+        <div class="field">
+          <span id="lbl-no">The No button</span>
+          <div class="chips" role="radiogroup" aria-labelledby="lbl-no">
+            <label><input type="radio" name="no" value="run" checked><b>Runs away</b></label>
+            <label><input type="radio" name="no" value="shrink"><b>Yes keeps growing</b></label>
+            <label><input type="radio" name="no" value="plain"><b>Plain No</b></label>
+          </div>
+          <p class="hint" id="no-hint"></p>
+        </div>
+
+        <div class="field">
+          <span id="lbl-theme">Color</span>
+          <div class="swatches" role="radiogroup" aria-labelledby="lbl-theme">
+            <label><input type="radio" name="theme" value="rose" checked><span><i class="sw sw-rose"></i>Red</span></label>
+            <label><input type="radio" name="theme" value="berry"><span><i class="sw sw-berry"></i>Berry</span></label>
+            <label><input type="radio" name="theme" value="peach"><span><i class="sw sw-peach"></i>Peach</span></label>
+            <label><input type="radio" name="theme" value="night"><span><i class="sw sw-night"></i>Midnight</span></label>
+          </div>
+        </div>
+
+        <label class="field">
+          <span>Message after they say yes <i>(optional)</i></span>
+          <textarea id="f-yes" maxlength="140" rows="2" placeholder="e.g. I was hoping you would say that."></textarea>
+        </label>
+        <label class="field">
+          <span>The plan <i>(optional)</i></span>
+          <input type="text" id="f-plan" maxlength="80" placeholder="e.g. Dinner on Saturday at 7?">
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Send the link</legend>
+        <label class="field">
+          <span>Your link</span>
+          <input type="text" id="link-out" readonly aria-describedby="link-note">
+        </label>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="btn-copy">Copy link</button>
+          <button type="button" class="btn" id="btn-share" hidden>Share…</button>
+          <a class="btn" id="btn-open" href="#" target="_blank" rel="noopener">Open it as they will</a>
+        </div>
+        <p class="hint" id="copy-status" role="status" aria-live="polite"></p>
+        <p class="hint" id="link-note">The link updates as you type. Your words are kept inside the link, not on a server, so anyone who has the link can read them.</p>
+      </fieldset>
+    </form>
+  </div>
+
+  <!-- Ad slot placeholder: one unit below the tool, only on the maker view, never on the page the recipient sees. Leave empty until an ad account is approved. -->
+
+  <div class="wrap read maker-only">
+    <section>
+    <h2>How it works</h2>
+    <ol>
+      <li><b>Write the question.</b> Add both names if you like, or leave them out and keep it a mystery.</li>
+      <li><b>Pick the mood.</b> Choose a color and how the No button behaves.</li>
+      <li><b>Send the link.</b> Paste it into a text, a chat or an email. They see an envelope first, then your question. It opens as a normal web page, so there is nothing for them to install.</li>
+    </ol>
+
+    </section>
+    <section>
+    <h2>Three kinds of No button</h2>
+    <div class="kinds"><div>
+    <h3>Runs away</h3>
+    <p>The No button jumps out from under the cursor or the finger. After a few tries it gives up and holds still, so the choice stays real.</p>
+    </div><div>
+    <h3>Yes keeps growing</h3>
+    <p>Every tap on No makes the Yes button bigger and the No button more doubtful. The fifth tap is accepted as a real no.</p>
+    </div><div>
+    <h3>Plain No</h3>
+    <p>No tricks. Good for a first date, a new crush, or anyone who would rather be asked straight.</p>
+
+    </div></div>
+    </section>
+    <section class="tips"><div>
+    <h2>What to write</h2>
+    <ul>
+      <li><b>Use the name you actually call them.</b> A nickname does more than a full name.</li>
+      <li><b>Add the plan.</b> "Tacos on Friday?" turns a cute link into a date.</li>
+      <li><b>Keep the question short.</b> The classic line works. So does "Be my Valentine again?" for year ten.</li>
+      <li><b>Asking a friend?</b> Change the question to "Be my Galentine?" and pick the plain No button.</li>
+      <li><b>Asking from far away?</b> Put the video call time in the plan line.</li>
+    </ul>
+
+    </div><div>
+    <h2>When to send it</h2>
+    <p>Send it when they have a minute to play with it, not in the middle of a work day. If you want the answer before you book a table, send it a week ahead and leave the plan line open.</p>
+
+    </div></section>
+    <section>
+    <h2>Questions people ask</h2>
+    <details><summary>Is the valentine link free?</summary><p>Yes. You can make as many links as you like. There is no account and nothing to install.</p></details>
+    <details><summary>Does the other person need an app or an account?</summary><p>No. The link opens as a normal web page in any phone or computer browser.</p></details>
+    <details><summary>Will I be told when they answer?</summary><p>No. The page does not send anything back, so the answer stays on their screen. After they say yes, a button helps them send you a message with their answer.</p></details>
+    <details><summary>Can they actually say no?</summary><p>Yes. The No button can run away or shrink for a few tries, but it always works in the end. If you want no games at all, choose the plain No button.</p></details>
+    <details><summary>Where are the names and message stored?</summary><p>Inside the link itself, in the part of the address after the # sign. They are not uploaded to this site. Anyone who has the link can read them, so send it only to the person it is for.</p></details>
+    <details><summary>Does the link expire?</summary><p>No. There is no time limit and no limit on how many times it can be opened.</p></details>
+
+    </section>
+    <section>
+    <h2>More link makers</h2>
+    <ul>
+      <li><a href="../virtual-gender-reveal/">Virtual Gender Reveal</a>: share the news with a scratch-off, a countdown or balloons.</li>
+      <li><a href="../digital-scratch-card/">Digital Scratch Card</a>: hide any message under a scratch-off panel.</li>
+    </ul>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer maker-only">
+  <div class="wrap">
+    <span>© 2026 Surprise by Link. Free surprise links to send to someone.</span>
+    <span><a href="../">All link makers</a> · <a href="../about/">About</a> · <a href="../privacy/">Privacy</a></span>
+  </div>
+</footer>
+
+<script src="../assets/link.js"></script>
+<script src="../assets/motion.js"></script>
+<script src="tool.js"></script>
+</body>
+</html>

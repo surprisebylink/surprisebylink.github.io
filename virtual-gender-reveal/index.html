@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virtual Gender Reveal Link Maker (Free, No Sign-Up)</title>
+<meta name="description" content="Make a free virtual gender reveal link for family far away. Pick scratch-off, a 3-2-1 countdown or balloons, then send the link in any chat. No sign-up, no app.">
+
+<link rel="canonical" href="https://surprisebylink.github.io/virtual-gender-reveal/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="We have news for you">
+<meta property="og:description" content="Someone sent you a reveal. Tap to find out.">
+<meta property="og:url" content="https://surprisebylink.github.io/virtual-gender-reveal/">
+<meta property="og:image" content="https://surprisebylink.github.io/assets/og/virtual-gender-reveal.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Boy or girl? A question between blue and pink balloons">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="tool.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Virtual Gender Reveal Link Maker",
+      "url": "https://surprisebylink.github.io/virtual-gender-reveal/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Make a virtual gender reveal link with a scratch-off, a countdown or balloons, and send it to family and friends in any chat. Works in the browser with no account.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://surprisebylink.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Virtual Gender Reveal", "item": "https://surprisebylink.github.io/virtual-gender-reveal/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Is the virtual gender reveal free?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. You can make as many links as you like. There is no account and nothing to install." } },
+        { "@type": "Question", "name": "Do family and friends need an app or an account?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. The link opens as a normal web page in any phone or computer browser." } },
+        { "@type": "Question", "name": "Can someone find out the answer without playing?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Not by glancing at the link. The answer is stored inside the link in a scrambled form, so the address does not spell it out. It is encoded, not encrypted: a person with technical skills could decode it. If the secret has to be airtight, tell people in person or on a call instead." } },
+        { "@type": "Question", "name": "Will I see their reaction or know when they open it?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. The page does not send anything back to you, so it cannot tell you who opened the link or what they guessed. To see reactions, open the link together on a video call, or ask everyone to message you afterwards." } },
+        { "@type": "Question", "name": "Does the link expire?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. There is no time limit and no limit on how many times it can be opened. It works for as long as this site is online." } },
+        { "@type": "Question", "name": "Who can see the reveal?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Anyone who has the link. The names, the answer and your message are kept inside the link itself, in the part of the address after the # sign. They are not uploaded to this site. Send the link only to people you want to know." } },
+        { "@type": "Question", "name": "Can I use it for twins?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Choose two boys, two girls, or a boy and a girl. The guessing buttons change to match." } },
+        { "@type": "Question", "name": "Can everyone open it at the same moment?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The link does not sync between phones. Each person plays it on their own screen whenever they open it. To reveal together, send the link at an agreed time, or share your screen on a video call and play it once for everybody." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip maker-only" href="#tool">Skip to the link maker</a>
+
+<header class="site-header maker-only">
+  <div class="wrap">
+    <a class="brand" href="../">Surprise <span>by Link</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../">All link makers</a>
+      <a href="../about/">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="maker" id="tool">
+    <div class="side maker-only">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a> / Virtual Gender Reveal</nav>
+      <h1>Virtual Gender Reveal Link Maker</h1>
+      <p class="lede">Turn the big news into a link for family and friends who live far away. They tap it, play along, and find out. Free, with no sign-up and no app.</p>
+      <p class="notice" id="bad-link" hidden>That link looks incomplete, so it could not be opened. Ask the sender to copy it again, or make your own below.</p>
+    </div>
+
+    <section class="preview" aria-label="The reveal">
+      <div class="sticky">
+      <article class="stage gcard" id="card">
+        <div class="g-pane" id="pane-empty" hidden>
+          <h2 class="g-q">Boy or girl? Pick the answer first</h2>
+          <p class="g-sub">Then play the reveal here just as your family will see it.</p>
+        </div>
+
+        <div class="g-pane" id="pane-intro">
+          <p class="g-eyebrow" id="g-eyebrow"></p>
+          <h2 class="g-q" id="g-q" tabindex="-1">Boy or girl?</h2>
+          <p class="g-sub" id="g-guess-label">Take a guess first.</p>
+          <div class="g-btns" id="g-guesses"></div>
+          <p class="g-skip" id="g-skip-row"><button type="button" class="linklike" id="g-skip">Skip the guess</button></p>
+        </div>
+
+        <div class="g-pane" id="pane-scratch" hidden>
+          <h2 class="g-h" id="h-scratch" tabindex="-1">Scratch to find out</h2>
+          <div class="scratch-box g-scratch" id="g-scratch-box">
+            <div class="g-under" id="g-under" aria-hidden="true"></div>
+            <canvas id="g-canvas"></canvas>
+          </div>
+          <div class="g-btns">
+            <button type="button" class="g-btn g-ghost" id="g-scratch-reveal">Reveal without scratching</button>
+          </div>
+        </div>
+
+        <div class="g-pane" id="pane-count" hidden>
+          <h2 class="g-h" id="h-count" tabindex="-1">Ready?</h2>
+          <p class="g-count" id="g-count" aria-live="assertive" aria-atomic="true"></p>
+          <div class="g-btns">
+            <button type="button" class="g-btn" id="g-count-start">Start the countdown</button>
+          </div>
+        </div>
+
+        <div class="g-pane" id="pane-balloon" hidden>
+          <h2 class="g-h" id="h-balloon" tabindex="-1">Pop a balloon</h2>
+          <p class="g-sub">One of these three holds the answer.</p>
+          <div class="g-balloons" id="g-balloons">
+            <button type="button" class="g-balloon b1" aria-label="Balloon 1"><svg viewBox="0 0 60 92" aria-hidden="true"><path class="g-string" d="M30 66c-4 8 5 12 0 24"/><path d="M30 62l-5 7h10z"/><ellipse cx="30" cy="33" rx="24" ry="30"/><ellipse class="g-shine" cx="20" cy="20" rx="5" ry="9" transform="rotate(-24 20 20)"/></svg><i>Empty</i></button>
+            <button type="button" class="g-balloon b2" aria-label="Balloon 2"><svg viewBox="0 0 60 92" aria-hidden="true"><path class="g-string" d="M30 66c4 8-5 12 0 24"/><path d="M30 62l-5 7h10z"/><ellipse cx="30" cy="33" rx="24" ry="30"/><ellipse class="g-shine" cx="20" cy="20" rx="5" ry="9" transform="rotate(-24 20 20)"/></svg><i>Empty</i></button>
+            <button type="button" class="g-balloon b3" aria-label="Balloon 3"><svg viewBox="0 0 60 92" aria-hidden="true"><path class="g-string" d="M30 66c-4 8 5 12 0 24"/><path d="M30 62l-5 7h10z"/><ellipse cx="30" cy="33" rx="24" ry="30"/><ellipse class="g-shine" cx="20" cy="20" rx="5" ry="9" transform="rotate(-24 20 20)"/></svg><i>Empty</i></button>
+          </div>
+          <p class="g-hint" id="g-balloon-hint" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="g-pane" id="pane-result" hidden>
+          <h2 class="g-big" id="g-big" tabindex="-1"><span class="g-pre" id="g-pre"></span> <span class="g-word" id="g-word"></span></h2>
+          <p class="g-name" id="g-name" hidden></p>
+          <p class="g-due" id="g-due" hidden></p>
+          <p class="g-msg" id="g-msg" hidden></p>
+          <p class="g-guessline" id="g-guessline" hidden></p>
+          <div class="g-btns">
+            <button type="button" class="g-btn" id="g-congrats">Send congratulations</button>
+            <button type="button" class="g-btn g-ghost" id="g-again">Watch it again</button>
+          </div>
+          <p class="g-hint" id="g-note"></p>
+        </div>
+        <div class="wipe" id="wipe" aria-hidden="true"></div>
+      </article>
+      <p class="recipient-only own-link"><a href="./">Make your own reveal link</a></p>
+      <p class="preview-tools maker-only"><button type="button" class="linklike" id="btn-reset">Start the preview again</button></p>
+      </div>
+    </section>
+
+    <form class="controls maker-only" id="controls" autocomplete="off" onsubmit="return false">
+      <fieldset>
+        <legend>The news</legend>
+        <div class="field">
+          <span id="lbl-res">The answer</span>
+          <div class="chips" role="radiogroup" aria-labelledby="lbl-res">
+            <label><input type="radio" name="res" value="boy"><b>Boy</b></label>
+            <label><input type="radio" name="res" value="girl"><b>Girl</b></label>
+            <label><input type="radio" name="res" value="boys"><b>Twins: two boys</b></label>
+            <label><input type="radio" name="res" value="girls"><b>Twins: two girls</b></label>
+            <label><input type="radio" name="res" value="mix"><b>Twins: a boy and a girl</b></label>
+          </div>
+          <p class="hint">Nothing is picked for you, so you cannot send the wrong answer by accident.</p>
+        </div>
+        <label class="field">
+          <span>Parents' names <i>(optional)</i></span>
+          <input type="text" id="f-p" maxlength="40" placeholder="e.g. Mia &amp; Jonah" autocapitalize="words">
+        </label>
+        <div class="row2">
+          <label class="field">
+            <span>Baby's name <i>(optional)</i></span>
+            <input type="text" id="f-n" maxlength="40" placeholder="e.g. Leo" autocapitalize="words">
+          </label>
+          <label class="field">
+            <span>Due date <i>(optional)</i></span>
+            <input type="text" id="f-d" maxlength="30" placeholder="e.g. May 2027">
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>How they find out</legend>
+        <div class="field">
+          <span id="lbl-how">The reveal</span>
+          <div class="chips" role="radiogroup" aria-labelledby="lbl-how">
+            <label><input type="radio" name="how" value="scratch" checked><b>Scratch off</b></label>
+            <label><input type="radio" name="how" value="count"><b>3-2-1 countdown</b></label>
+            <label><input type="radio" name="how" value="balloon"><b>Pop a balloon</b></label>
+          </div>
+          <p class="hint" id="how-hint"></p>
+        </div>
+        <label class="check">
+          <input type="checkbox" id="f-guess" checked>
+          <span>Let them guess first</span>
+        </label>
+        <label class="field">
+          <span>A line to show after the reveal <i>(optional)</i></span>
+          <textarea id="f-msg" maxlength="140" rows="2" placeholder="e.g. We can't wait for you to meet him."></textarea>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Send the link</legend>
+        <label class="field">
+          <span>Your link</span>
+          <input type="text" id="link-out" readonly aria-describedby="link-note" placeholder="Choose the answer first">
+        </label>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="btn-copy">Copy link</button>
+          <button type="button" class="btn" id="btn-share" hidden>Share…</button>
+          <a class="btn" id="btn-open" href="#" target="_blank" rel="noopener">Open it as they will</a>
+        </div>
+        <p class="hint" id="copy-status" role="status" aria-live="polite"></p>
+        <p class="hint" id="link-note">The link updates as you type. The answer is kept inside the link, not on a server. It is scrambled so the address does not spell it out, but anyone who opens the link will see it.</p>
+      </fieldset>
+    </form>
+  </div>
+
+  <!-- Ad slot placeholder: one unit below the tool, only on the maker view, never on the page the recipient sees. Leave empty until an ad account is approved. -->
+
+  <div class="wrap read maker-only">
+    <section>
+    <h2>How it works</h2>
+    <ol>
+      <li><b>Choose the answer.</b> Boy, girl, or one of the three twin results. Add your names, the baby's name and the due date if you want them on the last screen.</li>
+      <li><b>Pick the reveal.</b> A scratch-off panel, a 3-2-1 countdown, or three balloons to pop.</li>
+      <li><b>Send the link.</b> Paste it into the family group chat, a text or an email. It opens as a normal web page, so nobody has to install anything.</li>
+    </ol>
+    </section>
+    <section>
+    <h2>Three ways to reveal</h2>
+    <div class="kinds">
+    <div>
+    <h3>Scratch off</h3>
+    <p>A gold panel hides the answer. They rub it away with a finger or a mouse, and once a little over half is gone the rest clears by itself. Good for grandparents: it works the way a lottery ticket does, and there is a button that reveals it without scratching.</p>
+    </div>
+    <div>
+    <h3>3-2-1 countdown</h3>
+    <p>One tap starts the count. Three seconds later the screen changes color and the answer is there. This is the one to choose when you plan to share your screen on a video call and want everybody to see it at the same instant.</p>
+    </div>
+    <div>
+    <h3>Pop a balloon</h3>
+    <p>Three balloons, and only one of them holds the answer. The other two are empty, so some people get it on the first tap and some need all three. It is the most playful of the three, and children like it.</p>
+    </div>
+    </div>
+    </section>
+    <section class="tips"><div>
+    <h2>A virtual gender reveal for family far away</h2>
+    <p>A party is lovely when everyone lives in the same town. When they do not, a link is the simplest way to let people take part. Three ways people use it:</p>
+    <ul>
+      <li><b>Everybody at once.</b> Start a video call, tell people to keep the link closed, count down together, and watch the faces.</li>
+      <li><b>One by one.</b> Send the link to each grandparent, aunt and friend on their own. You get a separate reaction from each of them over the next day or two.</li>
+      <li><b>After the party.</b> Had a reveal at home? Send the link to the people who could not come, so they still get a moment of suspense instead of a plain text.</li>
+    </ul>
+    </div><div>
+    <h2>Small things that make it better</h2>
+    <ul>
+      <li><b>Leave "Let them guess first" on.</b> A guess takes one tap and makes people care about the answer.</li>
+      <li><b>Write one warm line for the end.</b> "Your first grandson arrives in May" lands harder than the word alone.</li>
+      <li><b>Play it yourself first.</b> Use "Open it as they will" to see exactly what they will see, and check the answer is the right one before you send it.</li>
+      <li><b>Keep the chat message vague.</b> "We have news, open this when you have a minute" is enough. The preview that chat apps show for the link does not give the answer away.</li>
+      <li><b>Not sharing the name yet?</b> Leave that box empty. Only what you fill in is shown.</li>
+    </ul>
+    </div></section>
+    <section>
+    <h2>Questions people ask</h2>
+    <details><summary>Is the virtual gender reveal free?</summary><p>Yes. You can make as many links as you like. There is no account and nothing to install.</p></details>
+    <details><summary>Do family and friends need an app or an account?</summary><p>No. The link opens as a normal web page in any phone or computer browser.</p></details>
+    <details><summary>Can someone find out the answer without playing?</summary><p>Not by glancing at the link. The answer is stored inside the link in a scrambled form, so the address does not spell it out. It is encoded, not encrypted: a person with technical skills could decode it. If the secret has to be airtight, tell people in person or on a call instead.</p></details>
+    <details><summary>Will I see their reaction or know when they open it?</summary><p>No. The page does not send anything back to you, so it cannot tell you who opened the link or what they guessed. To see reactions, open the link together on a video call, or ask everyone to message you afterwards.</p></details>
+    <details><summary>Does the link expire?</summary><p>No. There is no time limit and no limit on how many times it can be opened. It works for as long as this site is online.</p></details>
+    <details><summary>Who can see the reveal?</summary><p>Anyone who has the link. The names, the answer and your message are kept inside the link itself, in the part of the address after the # sign. They are not uploaded to this site. Send the link only to people you want to know.</p></details>
+    <details><summary>Can I use it for twins?</summary><p>Yes. Choose two boys, two girls, or a boy and a girl. The guessing buttons change to match.</p></details>
+    <details><summary>Can everyone open it at the same moment?</summary><p>The link does not sync between phones. Each person plays it on their own screen whenever they open it. To reveal together, send the link at an agreed time, or share your screen on a video call and play it once for everybody.</p></details>
+    </section>
+    <section>
+    <h2>More link makers</h2>
+    <ul class="more-links">
+      <li><a href="../digital-scratch-card/">Digital Scratch Card</a>: hide any message under a scratch-off panel.</li>
+      <li><a href="../will-you-be-my-valentine/">Will You Be My Valentine? Link</a>: ask the question with a playful No button.</li>
+    </ul>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer maker-only">
+  <div class="wrap">
+    <span>© 2026 Surprise by Link. Free surprise links to send to someone.</span>
+    <span><a href="../">All link makers</a> · <a href="../about/">About</a> · <a href="../privacy/">Privacy</a></span>
+  </div>
+</footer>
+
+<script src="../assets/link.js"></script>
+<script src="../assets/scratch.js"></script>
+<script src="../assets/confetti.js"></script>
+<script src="../assets/motion.js"></script>
+<script src="tool.js"></script>
+</body>
+</html>

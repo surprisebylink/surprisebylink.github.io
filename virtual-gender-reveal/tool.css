@@ -1,0 +1,85 @@
+/* Virtual gender reveal. The page layout and the form come from ../assets/site.css.
+   Yellow gives nothing away; blue and pink only appear together until the reveal. */
+.gcard { --stage: #ffd23f; --on-stage: #1b1440; --c-ink: #1b1440; --blue: #1560c4; --pink: #cf2568; text-align: center; }
+@media (max-width: 959px) { .preview .gcard { min-height: 560px; } }
+.gcard.is-ticking { transition: background-color .12s; }
+.gcard.is-boy { background: var(--blue); --on-stage: #fff; transition: none; }
+.gcard.is-girl { background: var(--pink); --on-stage: #fff; transition: none; }
+.gcard.is-mix { background: linear-gradient(100deg, var(--blue) 50%, var(--pink) 50%); --on-stage: #fff; transition: none; }
+
+.g-pane { width: 100%; min-width: 0; max-width: 760px; padding: 34px 20px; color: var(--on-stage); }
+.g-eyebrow { margin: 0; font-size: 1.15rem; font-weight: 600; overflow-wrap: anywhere; }
+.g-q { font-size: clamp(3.1rem, 15vw, 6.2rem); line-height: .92; letter-spacing: -.05em; margin: 12px 0 18px; }
+.g-h { font-size: clamp(2rem, 8vw, 3.2rem); line-height: 1; margin: 0 0 20px; }
+#pane-empty .g-q { font-size: clamp(2.2rem, 9vw, 3.8rem); }
+.g-q:focus, .g-h:focus, .g-big:focus { outline: none; }
+.g-sub { margin: 0 auto; font-size: 1.15rem; max-width: 32ch; }
+.g-hint { font-size: 1rem; margin: 14px auto 0; min-height: 1.5em; max-width: 36ch; }
+.g-skip { margin: 8px 0 0; }
+
+.g-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 22px; }
+.g-btn {
+  min-height: 60px; min-width: 128px; max-width: 100%; padding: 8px 28px; border-radius: 999px;
+  font: 800 1.2rem var(--font-ui); cursor: pointer; touch-action: manipulation;
+  border: 0; background: #1b1440; color: #fff; transition: transform .25s var(--ease);
+}
+.g-btn:hover { transform: scale(1.05); }
+.g-btn:active { transform: scale(.97); }
+.g-btn:focus-visible { outline: 3px solid var(--on-stage); outline-offset: 3px; }
+.g-btn.is-boy { background: var(--blue); }
+.g-btn.is-girl { background: var(--pink); }
+.g-btn.is-mix { background: linear-gradient(100deg, var(--blue) 50%, var(--pink) 50%); }
+#pane-result .g-btn { background: #fff; color: #1b1440; }
+#pane-result .g-ghost { background: none; color: #fff; box-shadow: inset 0 0 0 2px #fff; }
+.g-ghost { background: none; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
+
+/* Scratch-off */
+.g-scratch { width: 100%; max-width: 480px; margin: 0 auto; border-radius: var(--radius); overflow: hidden; box-shadow: 0 24px 60px rgb(90 60 0 / .35); }
+.scratch-box:not(.scratch-ready) > :first-child { visibility: hidden; }
+.g-under { min-height: 260px; display: grid; place-items: center; padding: 18px 14px; font: 800 clamp(2.4rem, 11vw, 4rem)/1 var(--font-ui); letter-spacing: -.04em; overflow-wrap: anywhere; color: #fff; }
+.g-under.is-boy { background: var(--blue); }
+.g-under.is-girl { background: var(--pink); }
+.g-under.is-mix { background: linear-gradient(100deg, var(--blue) 50%, var(--pink) 50%); }
+
+/* Countdown */
+.g-count { font: 800 clamp(13rem, 62vw, 24rem)/.82 var(--font-ui); letter-spacing: -.07em; margin: 0; }
+.g-count:empty { display: none; }
+.g-count.is-tick { animation: tick .95s var(--ease); }
+@keyframes tick { 0% { transform: scale(2.2); opacity: 0; } 22% { opacity: 1; } 60% { transform: scale(1); } 100% { transform: scale(.94); } }
+
+/* Balloons */
+.g-balloons { display: flex; justify-content: center; gap: clamp(6px, 3vw, 18px); margin: 18px 0 0; }
+.g-balloon {
+  position: relative; flex: 0 1 132px; min-width: 0; aspect-ratio: 60 / 92; padding: 0;
+  background: none; border: 0; border-radius: 14px; cursor: pointer; color: inherit; font: inherit;
+  touch-action: manipulation;
+}
+.g-balloon:focus-visible { outline: 3px solid var(--c-ink); outline-offset: 3px; }
+.g-balloon svg { width: 100%; height: 100%; display: block; transform-origin: 50% 40%; transition: transform .28s ease, opacity .28s ease; animation: float 3s ease-in-out infinite; }
+.g-balloon.b2 svg { animation-delay: -1s; }
+.g-balloon.b3 svg { animation-delay: -2s; }
+.g-balloon ellipse, .g-balloon path { fill: var(--b); }
+.g-balloon .g-string { fill: none; stroke: var(--c-ink); stroke-width: 1.500; opacity: .5; }
+.g-balloon .g-shine { fill: #fff; opacity: .55; }
+.g-balloon.b1 { --b: #ff6b4a; } .g-balloon.b2 { --b: #1fa98f; } .g-balloon.b3 { --b: #5b4bd6; }
+.g-balloon:hover svg { transform: scale(1.06); }
+.g-balloon i { position: absolute; left: 0; right: 0; top: 30%; font-style: normal; font-weight: 700; font-size: .95rem; opacity: 0; }
+.g-balloon.is-empty { cursor: default; }
+.g-balloon.is-empty svg, .g-balloon.is-pop svg { transform: scale(1.5); opacity: 0; animation: none; }
+.g-balloon.is-empty i { opacity: .75; }
+@keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+
+/* Result: the balloons crowd the ceiling, so the words sit below them */
+#pane-result { padding-top: clamp(150px, 27vh, 230px); }
+@media (min-width: 700px) { body.is-recipient #pane-result { padding-top: 35vh; } }
+.g-big { margin: 0 0 14px; }
+.g-pre { display: block; font-size: clamp(1.5rem, 6vw, 2.2rem); letter-spacing: -.02em; }
+.g-word { display: block; font-size: clamp(5rem, 25vw, 9rem); line-height: .86; letter-spacing: -.055em; }
+.g-word.is-long { font-size: clamp(3.1rem, 14vw, 5.6rem); line-height: .92; letter-spacing: -.045em; word-spacing: .06em; }
+.g-name, .g-due, .g-msg, .g-guessline { margin: 8px auto 0; max-width: 34ch; overflow-wrap: anywhere; }
+.g-name { font-size: 1.5rem; font-weight: 800; }
+.g-due { font-size: 1.1rem; }
+.g-msg { font-size: 1.2rem; }
+.g-guessline { width: fit-content; margin-top: 16px; padding: 8px 18px; border-radius: 999px; background: rgb(0 0 0 / .28); font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) { .g-balloon svg, .g-count.is-tick { animation: none; } }

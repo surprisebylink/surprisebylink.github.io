@@ -1,0 +1,49 @@
+/* Digital scratch card. The page layout and the form come from ../assets/site.css. */
+.sw-silver { background: linear-gradient(135deg, #eef0f3, #8d95a2); }
+.sw-gold { background: linear-gradient(135deg, #fff0b8, #b98717); }
+.sw-rose { background: linear-gradient(135deg, #ffd3e1, #c9457a); }
+.sw-teal { background: linear-gradient(135deg, #c9f3ee, #1f8c82); }
+.sw-night { background: linear-gradient(135deg, #5a5391, #17122f); }
+.chips-emoji b { font-size: 1.3rem; padding: 0 12px; min-width: 50px; justify-content: center; }
+.chips-emoji label:first-child b { font-size: 1rem; }
+
+/* Each foil has its own stage */
+.scard { --stage: #1f55e0; --t-ink: #10204d; }
+.scard[data-foil="gold"] { --stage: #0c7a55; --t-ink: #0a3627; }
+.scard[data-foil="rose"] { --stage: #ffb0c6; --t-ink: #5a0d2c; }
+.scard[data-foil="teal"] { --stage: #0b4550; --t-ink: #06302f; }
+.scard[data-foil="night"] { --stage: #ffc93c; --t-ink: #1f1945; }
+.preview .scard { padding: 26px 14px; }
+
+/* A paper ticket: a notch on each side and a tear line above the buttons */
+.ticket {
+  --notch: 13px; --tear: 124px;
+  position: relative; width: 100%; max-width: 480px; padding: 30px 24px 22px;
+  color: var(--t-ink); text-align: center;
+  background:
+    radial-gradient(circle at 0 calc(100% - var(--tear)), transparent var(--notch), #fff calc(var(--notch) + .5px)) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% calc(100% - var(--tear)), transparent var(--notch), #fff calc(var(--notch) + .5px)) right / 51% 100% no-repeat;
+  border-radius: var(--radius);
+  filter: drop-shadow(0 26px 36px rgb(0 0 0 / .32));
+  transition: transform .25s ease-out;
+}
+.s-to { margin: 0 0 4px; font-size: 1.15rem; font-weight: 600; overflow-wrap: anywhere; }
+.s-to:empty { display: none; }
+.s-title { font-size: clamp(2rem, 9vw, 3rem); line-height: .98; letter-spacing: -.04em; margin: 0 0 20px; overflow-wrap: anywhere; }
+.s-box { width: 100%; border-radius: var(--radius); overflow: hidden; background: #f2f5fb; }
+.scratch-box:not(.scratch-ready) > :first-child { visibility: hidden; }
+.s-under { min-height: 230px; display: grid; align-content: center; justify-items: center; gap: 8px; padding: 18px 16px; }
+.s-under:focus { outline: none; }
+.s-under p { margin: 0; max-width: 100%; overflow-wrap: anywhere; }
+.s-emoji { font-size: clamp(3rem, 15vw, 4.2rem); line-height: 1.1; }
+.s-msg { font: 800 2.1rem/1.05 var(--font-ui); letter-spacing: -.03em; text-wrap: balance; }
+.s-msg.is-mid { font-size: 1.55rem; line-height: 1.12; }
+.s-msg.is-long { font-size: 1.2rem; line-height: 1.25; letter-spacing: -.01em; }
+.s-small { font-size: 1rem; font-weight: 600; }
+.s-hint { display: grid; place-content: center; height: 66px; margin: 14px -4px 0; padding-top: 14px; font-size: 1rem; }
+.s-hint::before { content: ""; position: absolute; left: 22px; right: 22px; bottom: 124px; border-top: 2px dashed color-mix(in srgb, var(--t-ink) 30%, transparent); }
+.s-btns { display: flex; justify-content: center; }
+.s-btn { min-height: 52px; min-width: 128px; padding: 8px 28px; border-radius: 999px; font: 800 1.1rem var(--font-ui); cursor: pointer; border: 0; background: var(--t-ink); color: #fff; touch-action: manipulation; }
+.s-btn:active { translate: 0 1px; }
+.s-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.s-ghost { background: none; color: var(--t-ink); box-shadow: inset 0 0 0 2px var(--t-ink); }

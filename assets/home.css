@@ -1,0 +1,32 @@
+/* Home page of Surprise by Link */
+.t-val { --t: #7c1450; --ti: #ffffff; }
+.t-gen { --t: #ffd23f; --ti: #1b1440; }
+.t-scr { --t: #1f55e0; --ti: #ffffff; }
+@media (min-width: 900px) {
+  .tiles { grid-template-columns: 1.25fr 1fr; }
+  .t-val { grid-row: span 2; }
+  .t-val .tile-art { flex: 1; }
+  .t-gen, .t-scr { flex-direction: row-reverse; align-items: stretch; }
+  .t-gen .tile-text, .t-scr .tile-text { flex: 1.25; margin: auto 0 0; }
+  .t-gen .tile-art, .t-scr .tile-art { flex: 1; }
+}
+
+.mini-env { position: relative; width: min(74%, 420px); aspect-ratio: 7 / 5; margin: 34px 0 0; background: linear-gradient(#f3cfe3, #fff7fc 62%); border-radius: var(--radius); box-shadow: 0 30px 60px rgb(30 0 20 / .45); rotate: -5deg; transition: rotate .5s var(--ease), translate .5s var(--ease); }
+.mini-env i { position: absolute; inset: 0 0 40% 0; filter: drop-shadow(0 3px 5px rgb(60 0 40 / .3)); }
+.mini-env i::before { content: ""; position: absolute; inset: 0; background: linear-gradient(#fff7fc, #f7deeb); clip-path: polygon(0 0, 100% 0, 53% 96%, 50% 98%, 47% 96%); border-radius: var(--radius) var(--radius) 0 0; }
+.mini-env span { position: absolute; left: 50%; top: 57%; width: 23%; translate: -50% -50%; }
+.mini-env svg { display: block; width: 100%; fill: #c9156f; filter: drop-shadow(0 4px 5px rgb(60 0 40 / .4)); }
+.t-val:hover .mini-env { rotate: 2deg; translate: 0 -8px; }
+
+.t-gen .tile-art { display: flex; align-items: center; justify-content: center; gap: 4px; padding: 26px 16px 0; }
+.t-gen svg { width: 118px; min-width: 0; transition: translate .6s var(--ease); }
+.t-gen ellipse, .t-gen path { fill: var(--b); }
+.t-gen .st { fill: none; stroke: #1b1440; stroke-width: 1.2; opacity: .5; }
+.t-gen .sh { fill: #fff; opacity: .55; }
+.t-gen .b1 { --b: #1560c4; translate: 0 18px; } .t-gen .b2 { --b: #cf2568; translate: 0 -10px; }
+.t-gen:hover .b1 { translate: 0 -12px; } .t-gen:hover .b2 { translate: 0 14px; }
+
+.t-scr .tile-art { padding: 24px; }
+.mini-foil { width: 100%; max-width: 300px; aspect-ratio: 4 / 3; border-radius: var(--radius); overflow: hidden; background: #fff; box-shadow: 0 20px 44px rgb(0 10 60 / .4); }
+.mini-foil p { margin: 0; height: 100%; max-width: none; display: grid; place-items: center; padding: 16px; font: 800 1.6rem/1.05 var(--font-ui); letter-spacing: -.03em; color: #10204d; text-align: center; }
+.scratch-box:not(.scratch-ready) > :first-child { visibility: hidden; }
