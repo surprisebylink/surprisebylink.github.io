@@ -112,3 +112,8 @@
 .is-still #ink { height: 100svh; }
 .is-still .scroll, .is-still .t-tip, .is-still .view::after { display: none; }
 @media (prefers-reduced-motion: reduce) { .reply, .shot, .shot video, .say { transition: none; } .reply { opacity: 1; scale: 1; } }
+
+/* Language menu: white list on a dark page. */
+.top .lang summary { color: #fff; padding: 10px 0; }
+.top .lang li a { display: block; padding: 10px 16px; font-weight: 500; color: #2a0a12; }
+@media (max-width: 480px) { .top nav > a[href$="about/"] { display: none; } }

@@ -217,3 +217,6 @@ body.is-recipient .preview .stage { min-height: 100vh; min-height: 100dvh; borde
 
 .contact { padding: 0; }
 .contact .actions .btn { flex: 0 1 auto; }
+
+/* Long menu entries still fit the smallest phones. */
+@media (max-width: 359px) { header .lang li a { font-size: .84rem; padding-left: 10px !important; padding-right: 10px !important; } .site-header:has(.lang) .brand { font-size: 1.02rem; white-space: nowrap; } .site-nav:has(.lang), .site-nav .lang { font-size: .88rem; } .site-nav:has(.lang) { gap: 12px; } }
