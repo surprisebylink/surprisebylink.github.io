@@ -1,0 +1,61 @@
+/* The idea wall: everything side by side, the one you point at plays. */
+.wall { --night: #1d0f45; --cream: #fff3c4; --soft: #d6c8ee; background: var(--night); color: #fff; }
+.wall :focus-visible { outline-color: var(--cream); }
+.bar, .head, .filters, .grid, .foot { padding-left: clamp(14px, 3vw, 44px); padding-right: clamp(14px, 3vw, 44px); }
+.bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 14px; padding-bottom: 14px; }
+.bar a { color: #fff; text-decoration: none; white-space: nowrap; }
+.bar nav { display: flex; gap: 20px; font-weight: 600; }
+.bar nav a { padding: 10px 0; }
+.bar a:hover, .bar [aria-current] { text-decoration: underline; text-underline-offset: 5px; }
+
+.head { padding-top: clamp(20px, 4vh, 44px); }
+.head h1 { font-size: clamp(2.5rem, 6.4vw, 5.6rem); line-height: .92; letter-spacing: -.05em; margin: 0 0 .28em; }
+.head p { color: var(--soft); font-size: 1.12rem; line-height: 1.45; max-width: 56ch; margin: 0; }
+.hover-only { display: none; }
+@media (hover: hover) and (pointer: fine) { .hover-only { display: inline; } }
+
+.filters { position: sticky; z-index: 5; top: 0; display: flex; flex-wrap: wrap; gap: 12px 40px; padding-top: 22px; padding-bottom: 16px; background: var(--night); }
+.filters fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.filters legend { padding: 0; margin: 0 0 7px; font-size: .95rem; font-weight: 600; color: var(--soft); }
+.filters b { min-height: 44px; border-color: #6d5a9e; color: #fff; font-size: .98rem; white-space: nowrap; transition: background-color .2s, color .2s; }
+.filters label:hover b { border-color: #fff; }
+.filters input:checked + b { background: var(--cream); border-color: var(--cream); color: var(--night); }
+.filters input:focus-visible + b { outline-color: #fff; }
+.filters input:disabled { cursor: default; }
+.filters input:disabled + b { border-color: #43346f; border-style: dashed; color: #9a8bbf; }
+
+.grid { list-style: none; margin: 0; padding-top: 10px; padding-bottom: 80px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 44vw), 1fr)); gap: 30px 18px; align-items: start; }
+.idea { min-width: 0; }
+.idea a { display: block; color: #fff; text-decoration: none; border-radius: 14px; }
+.show { position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 3; border-radius: 14px; background: #2c1a5e; transition: scale .5s var(--ease), box-shadow .4s; }
+.show video, .show img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.show img { transition: opacity .3s; }
+.on .show img { opacity: 0; }
+.name, .what { position: relative; }
+.name { display: block; margin: 12px 2px 0; font-size: 1.22rem; font-weight: 800; line-height: 1.12; letter-spacing: -.025em; text-wrap: balance; }
+.what { display: block; margin: 5px 2px 0; font-size: .98rem; line-height: 1.38; color: var(--soft); }
+.idea a:hover .name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) {
+  .idea { transition: opacity .35s; }
+  .grid:has(a:hover) .idea:not(:hover) { opacity: .5; }
+  .idea a:hover .show { scale: 1.045; transform-origin: 50% 100%; box-shadow: 0 0 0 3px var(--cream), 0 14px 50px #0b0422; }
+  .idea:hover { z-index: 2; position: relative; }
+}
+
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 24px; padding-bottom: 34px; font-size: .95rem; color: var(--soft); }
+.foot a { color: #fff; }
+
+/* Phones: filters become two rows you slide, so the wall starts high up. */
+@media (max-width: 760px) {
+  .filters { gap: 8px; padding-top: 14px; padding-bottom: 10px; }
+  .filters fieldset { width: 100%; }
+  .filters legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .filters .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * clamp(14px, 3vw, 44px)); padding: 3px clamp(14px, 3vw, 44px); }
+  .filters label { flex: none; }
+  .grid { gap: 22px 12px; }
+  .name { font-size: 1.04rem; margin-top: 9px; }
+  .what { display: none; }
+}
+@media (max-width: 360px) { .bar nav { gap: 12px; font-size: .92rem; } .bar .brand { font-size: 1rem; } }
+@media (max-height: 560px) { .filters { position: static; } }
+@media (prefers-reduced-motion: reduce) { .show, .show img, .idea { transition: none; } }
