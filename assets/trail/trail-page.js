@@ -1,0 +1,336 @@
+/* The card page: write on the ground, pick a scene, send the link, ride it.
+   Shared by every occasion. A page sets its own start values on <body>: data-scene, data-draw, data-note, data-color. */
+(function () {
+  'use strict';
+  var L = window.SurpriseLink, M = window.Motion, S = window.Strokes;
+  var here = document.currentScript.src.replace(/[^/]*$/, '');
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* Add a new look here and in scenes.js; `sky` is the plain background used when 3D is off. */
+  var SCENES = [
+    { id: 'snow', name: 'Snowy dusk', what: 'hearts', sky: 'linear-gradient(#5a2a80, #a86bb5)', line: '#fff3c4' },
+    { id: 'sea', name: 'Lantern sea', what: 'stars', sky: 'linear-gradient(#073a5a, #0c6a80)', line: '#e9fff2' },
+    { id: 'sky', name: 'Above the clouds', what: 'stars', sky: 'linear-gradient(#b9d6f7, #fff0e4)', line: '#e01f45' }
+  ];
+  var COLORS = ['#e2203c', '#ff8a1f', '#1f9d6b', '#1f6fe0', '#7a45d6', '#22253f'];
+  var MOST = 1300;
+
+  var body = document.body, stage = $('stage'), pad = $('pad'), ctx = pad.getContext('2d');
+  var state = { s: body.dataset.scene || 'snow', c: +body.dataset.color || 0, t: '', m: '', f: '' };
+  var strokes = [], example = true, current = null, trail = null, playing = false, recipient = false, seconds = 0, ready = false;
+  var W = 1, H = 1;
+
+  function scene() { return SCENES.find(function (x) { return x.id === state.s; }) || SCENES[0]; }
+
+  /* ---------- Sound: a few soft notes made on the spot ---------- */
+  var audio = null, muted = false, step = 0, SCALE = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24];
+  function wake() { if (audio || muted) return; try { audio = new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch (e) { audio = null; } }
+  function note(n, when, long, loud) {
+    if (!audio || muted) return;
+    var t = audio.currentTime + (when || 0), o = audio.createOscillator(), o2 = audio.createOscillator(), g = audio.createGain();
+    o.type = 'sine'; o2.type = 'triangle';
+    o.frequency.value = 392 * Math.pow(2, n / 12); o2.frequency.value = o.frequency.value * 2;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(loud || .09, t + .012); g.gain.exponentialRampToValueAtTime(.0004, t + (long || .7));
+    var soft = audio.createGain(); soft.gain.value = .22;
+    o.connect(g); o2.connect(soft); soft.connect(g); g.connect(audio.destination);
+    o.start(t); o2.start(t); o.stop(t + (long || .7) + .05); o2.stop(t + (long || .7) + .05);
+  }
+
+  /* ---------- The writing area ---------- */
+  function measure() {
+    var w = pad.clientWidth, h = pad.clientHeight, d = Math.min(window.devicePixelRatio || 1, 2);
+    if (!w || !h) return;
+    W = w; H = h; pad.width = w * d; pad.height = h * d;
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+    paint();
+  }
+  function unit() { return Math.sqrt(17500 / (W * H)); }
+  function area() { var k = unit(); return [W * k, H * k]; }
+
+  function line(s, k, ox, oz) {
+    ctx.beginPath();
+    /* Soft curves through the points, so a shortened drawing still looks hand-made. */
+    var q = s.map(function (p) { return [(p[0] - ox) / k + W / 2, (p[1] - oz) / k + H / 2]; });
+    ctx.moveTo(q[0][0], q[0][1]);
+    for (var i = 1; i < q.length - 1; i++) ctx.quadraticCurveTo(q[i][0], q[i][1], (q[i][0] + q[i + 1][0]) / 2, (q[i][1] + q[i + 1][1]) / 2);
+    if (q.length > 1) ctx.lineTo(q[q.length - 1][0], q[q.length - 1][1]);
+    if (s.length === 1) ctx.lineTo((s[0][0] - ox) / k + W / 2 + .1, (s[0][1] - oz) / k + H / 2);
+    ctx.stroke();
+  }
+
+  /* With 3D on, only the stroke under the finger is drawn here. Without it, everything is. */
+  function paint() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineCap = ctx.lineJoin = 'round';
+    ctx.strokeStyle = scene().line;
+    var k = unit(), ox = 0, oz = 0;
+    if (!trail) {
+      if (recipient && !playing) return;
+      if (playing && strokes.length) {
+        var b = S.box(strokes), low = $('end').hidden ? 0 : $('end').offsetHeight + 60;
+        k = Math.max((b[2] - b[0]) / (W * .84), (b[3] - b[1]) / ((H - low) * .8), .05);
+        ox = (b[0] + b[2]) / 2; oz = (b[1] + b[3]) / 2 + low / 2 * k;
+      }
+      ctx.lineWidth = 1.7 / k;
+      strokes.forEach(function (s) { line(s, k, ox, oz); });
+    }
+    if (current) {
+      ctx.lineWidth = 1.7 / k;
+      ctx.shadowColor = scene().line; ctx.shadowBlur = 16;
+      line(current, k, ox, oz);
+      ctx.shadowBlur = 0;
+    }
+  }
+
+  function changed(quiet) {
+    seconds = trail ? trail.setStrokes(strokes) : S.length(strokes) / 14;
+    paint();
+    if (recipient) return;
+    var empty = !strokes.length;
+    $('btn-ride').disabled = $('btn-undo').disabled = $('btn-clear').disabled = empty;
+    $('btn-copy').disabled = $('btn-share').disabled = empty;
+    $('pad-note').textContent = empty ? 'Write or draw here' : example ? 'This is an example. Draw over it' : 'The ride takes about ' + Math.max(9, Math.round(seconds)) + ' seconds';
+    if (!quiet) sync();
+  }
+
+  function at(e) { var b = pad.getBoundingClientRect(), k = unit(); return [(e.clientX - b.left - W / 2) * k, (e.clientY - b.top - H / 2) * k]; }
+  var used = 0;
+  pad.addEventListener('pointerdown', function (e) {
+    if (playing || recipient || e.button) return;
+    e.preventDefault();
+    if (example) { strokes = []; example = false; $('f-type').value = ''; changed(); }
+    used = S.length(strokes);
+    if (used > MOST || strokes.length >= 60) { full(); return; }
+    pad.setPointerCapture(e.pointerId);
+    current = [at(e)];
+    paint();
+  });
+  pad.addEventListener('pointermove', function (e) {
+    if (!current) return;
+    (e.getCoalescedEvents && e.getCoalescedEvents().length ? e.getCoalescedEvents() : [e]).forEach(function (q) {
+      var p = at(q), l = current[current.length - 1], d = Math.hypot(p[0] - l[0], p[1] - l[1]);
+      if (d > .7 && used < MOST) { used += d; current.push(p); }
+    });
+    paint();
+  });
+  function lift() {
+    if (!current) return;
+    strokes.push(current); current = null;
+    changed();
+    if (used >= MOST) full();
+  }
+  pad.addEventListener('pointerup', lift);
+  pad.addEventListener('pointercancel', lift);
+  function full() { $('pad-note').textContent = 'That is a full ride. Undo a line to change it'; }
+
+  /* ---------- Riding ---------- */
+  function show(id, on) { $(id).hidden = !on; }
+  function hud(on) { show('hud', on); body.classList.toggle('riding', on); }
+
+  function fill() {
+    $('end-to').textContent = state.t ? state.t + ',' : '';
+    show('end-to', !!state.t);
+    M.setLine($('end-note'), state.m || body.dataset.note);
+    $('end-from').textContent = state.f;
+    show('end-from', !!state.f);
+    $('intro-title').textContent = state.t ? state.t + ', someone left you a trail' : 'Someone left you a trail';
+  }
+
+  var hooks = {
+    pick: function (n, all) { $('count').textContent = n + ' of ' + all; note(SCALE[step++ % SCALE.length], 0, .6, .08); },
+    jump: function () { $('tip').textContent = 'Tap to spin'; },
+    land: function () { $('tip').textContent = ''; note(-12, 0, .3, .08); },
+    progress: function (k) { $('bar').style.transform = 'scaleX(' + k + ')'; if (k > .16 && $('tip').dataset.first) { $('tip').dataset.first = ''; $('tip').textContent = ''; } },
+    rise: function () {
+      hud(false);
+      /* The words wait at the bottom, so the camera knows how much room to leave. */
+      $('end').hidden = false; $('end').classList.add('is-off');
+      trail.inset(Math.min(.5, ($('end').offsetHeight + 40) / stage.clientHeight));
+      [0, 4, 7, 12, 16, 19].forEach(function (n, i) { note(n, .5 + i * .28, 1.8, .06); });
+    },
+    reveal: function (n, all) {
+      $('end').classList.remove('is-off');
+      $('end-count').textContent = 'You picked up ' + n + ' of ' + all + ' ' + scene().what + '.';
+      $('live').textContent = 'The trail is a drawing made for you. ' + (state.m || body.dataset.note);
+      M.sequence().line($('end-note'), 100);
+      if (recipient) $('end').focus({ preventScroll: true });
+    }
+  };
+
+  function ride() {
+    if (!strokes.length) return;
+    playing = true; step = 0;
+    fill();
+    show('intro', false); show('end', false); show('pad-ui', false);
+    body.classList.add('playing');
+    if (!trail) { show('end', true); show('btn-again', false); $('end-count').textContent = ''; paint(); return; }
+    show('btn-again', true);
+    wake();
+    $('count').textContent = '0'; $('bar').style.transform = 'scaleX(0)';
+    $('tip').textContent = matchMedia('(pointer: coarse)').matches ? 'Slide a finger to steer' : 'Move the mouse or use the arrow keys';
+    $('tip').dataset.first = '1';
+    hud(true);
+    trail.inset(0);
+    trail.ride(hooks);
+  }
+
+  function stopRide() {
+    playing = false;
+    body.classList.remove('playing');
+    hud(false); show('end', false); show('pad-ui', true);
+    if (trail) trail.write();
+    paint();
+  }
+
+  $('btn-ride').addEventListener('click', ride);
+  $('btn-start').addEventListener('click', ride);
+  $('btn-again').addEventListener('click', ride);
+  $('btn-back').addEventListener('click', stopRide);
+  $('btn-skip').addEventListener('click', function () { if (trail) trail.skip(); });
+  $('btn-mute').addEventListener('click', function () {
+    muted = !muted;
+    this.setAttribute('aria-pressed', muted);
+    this.textContent = muted ? 'Sound off' : 'Sound on';
+    if (!muted) wake();
+  });
+
+  /* Touch: slide from where the finger lands. Mouse: position on the stage. Keys: left and right. */
+  var grab = null, base = 0, aim = 0, moved = 0;
+  stage.addEventListener('pointerdown', function (e) {
+    if (!playing || !trail || e.target.closest('button, a')) return;
+    grab = e.clientX; base = aim; moved = 0;
+    if (trail.trick()) note(19, 0, .4, .06);
+  });
+  window.addEventListener('pointermove', function (e) {
+    if (!playing || !trail) return;
+    if (e.pointerType === 'mouse') { var b = stage.getBoundingClientRect(); aim = -((e.clientX - b.left) / b.width * 2 - 1) * 1.5; }
+    else if (grab !== null) aim = Math.max(-1, Math.min(1, base - (e.clientX - grab) / Math.min(120, stage.clientWidth * .28)));
+    else return;
+    trail.steer(aim);
+  });
+  window.addEventListener('pointerup', function () { grab = null; });
+  window.addEventListener('pointercancel', function () { grab = null; });
+  window.addEventListener('keydown', function (e) {
+    if (!playing || !trail || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+    if (e.key === 'ArrowLeft') trail.keys(1); else if (e.key === 'ArrowRight') trail.keys(-1);
+    else if (e.key === ' ' && e.target.tagName !== 'BUTTON') { if (trail.trick()) note(19, 0, .4, .06); } else return;
+    e.preventDefault();
+  });
+  window.addEventListener('keyup', function (e) { if (trail && /^Arrow(Left|Right)$/.test(e.key)) trail.keys(0); });
+  stage.addEventListener('touchmove', function (e) { if (playing && !$('hud').hidden) e.preventDefault(); }, { passive: false });
+
+  /* ---------- Maker ---------- */
+  function choices(box, name, list, on) {
+    list.forEach(function (o, i) {
+      var l = document.createElement('label'), r = document.createElement('input');
+      r.type = 'radio'; r.name = name; r.value = o.value; r.checked = o.checked;
+      r.addEventListener('change', function () { on(o.value); });
+      l.appendChild(r);
+      l.insertAdjacentHTML('beforeend', o.html);
+      box.appendChild(l);
+    });
+  }
+
+  function applyScene() {
+    stage.dataset.scene = state.s;
+    stage.style.background = scene().sky;
+    $('pick-icon').textContent = scene().what === 'hearts' ? '\u2665' : '\u2605';
+    if (trail) trail.setScene(state.s);
+    paint();
+  }
+
+  function link() { return L.url('g', { v: 1, s: state.s, c: state.c, t: state.t, m: state.m, f: state.f }) + '&d=' + S.pack(strokes); }
+  function sync() {
+    if (recipient) return;
+    var has = strokes.length > 0, u = has ? link() : '';
+    $('link-out').value = u || 'Draw something first';
+    $('btn-open').href = u || '#';
+    $('btn-open').toggleAttribute('aria-disabled', !has);
+    $('copy-status').textContent = '';
+  }
+
+  function typed(text) {
+    var a = area();
+    example = false;
+    strokes = S.write(text, a[0] * .82, a[1] * .58);
+    $('type-note').textContent = S.can(text) ? '' : 'Only the letters A to Z and numbers can be typed. For anything else, write it by hand.';
+    changed();
+  }
+
+  function maker() {
+    choices($('scene-list'), 'scene', SCENES.map(function (s) { return { value: s.id, checked: s.id === state.s, html: '<b>' + s.name + '</b>' }; }), function (v) {
+      state.s = v; if (playing) stopRide(); applyScene(); sync();
+    });
+    choices($('color-list'), 'color', COLORS.map(function (c, i) { return { value: i, checked: i === state.c, html: '<span><i class="sw" style="background:' + c + '"></i><span class="sr">' + ['Red', 'Orange', 'Green', 'Blue', 'Purple', 'Navy'][i] + '</span></span>' }; }), function (v) {
+      state.c = +v; if (trail) trail.setCoat(COLORS[state.c]); sync();
+    });
+    $('f-type').addEventListener('input', function () { if (playing) stopRide(); typed(this.value); });
+    document.querySelectorAll('[data-shape]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (playing) stopRide();
+        var a = area();
+        example = false; $('f-type').value = ''; $('type-note').textContent = '';
+        strokes = S.shape(b.dataset.shape, a[0] * .7, a[1] * .58); changed();
+      });
+    });
+    [['f-to', 't', 24], ['f-note', 'm', 140], ['f-from', 'f', 40]].forEach(function (f) {
+      $(f[0]).addEventListener('input', function () { state[f[1]] = L.clean(this.value, f[2]); if (playing) fill(); sync(); });
+    });
+    $('btn-undo').addEventListener('click', function () { example = false; strokes = strokes.slice(0, -1); $('f-type').value = ''; changed(); });
+    $('btn-clear').addEventListener('click', function () { example = false; strokes = []; $('f-type').value = ''; changed(); });
+    $('btn-copy').addEventListener('click', function () {
+      L.copy(link()).then(function (ok) { $('copy-status').textContent = ok ? 'Copied. Paste it into any chat.' : 'Could not copy. Select the link above and copy it by hand.'; });
+    });
+    if (L.canShare) {
+      $('btn-share').hidden = false;
+      $('btn-share').addEventListener('click', function () { L.share({ title: 'Someone left you a trail', url: link() }); });
+    }
+    $('btn-open').addEventListener('click', function (e) { if (!strokes.length) e.preventDefault(); });
+  }
+
+  /* ---------- Start ---------- */
+  function fromLink() {
+    var hash = location.hash.replace(/^#/, '');
+    if (!hash) return;
+    var g = L.read('g'), d = /(?:^|&)d=([^&]+)/.exec(hash), s = d && S.unpack(d[1]);
+    if (!g || !s) { $('bad-link').hidden = false; return; }
+    recipient = true; strokes = s; example = false;
+    state = { s: SCENES.some(function (x) { return x.id === g.s; }) ? g.s : 'snow', c: COLORS[g.c] ? +g.c : 0, t: L.clean(g.t, 24), m: L.clean(g.m, 140), f: L.clean(g.f, 40) };
+    body.classList.add('is-recipient');
+    document.title = 'Someone left you a trail';
+    fill();
+    show('intro', true); show('pad-ui', false);
+  }
+
+  fromLink();
+  if (!recipient) maker();
+  applyScene();
+  measure();
+  if (!recipient) { var a0 = area(); strokes = S.write(body.dataset.draw, a0[0] * .8, a0[1] * .56); changed(); }
+  new ResizeObserver(measure).observe(pad);
+
+  function flat() {
+    trail = null;
+    stage.classList.add('is-flat');
+    $('btn-start').disabled = false; $('btn-start').textContent = 'Open it';
+    $('btn-ride').textContent = 'See it';
+    $('intro-line').textContent = 'Open it to see what it says.';
+    paint();
+  }
+  function load() {
+    if (M.reduce || !window.WebGLRenderingContext) { flat(); return; }
+    var s = document.createElement('script');
+    s.src = here + 'trail3d.min.js';
+    s.onerror = flat;
+    s.onload = function () {
+      try { trail = window.Trail3D.create(stage, { scene: state.s, coat: COLORS[state.c] }); } catch (e) { flat(); return; }
+      stage.classList.add('has-3d');
+      window.__trail = trail;
+      $('btn-start').disabled = false;
+      if (recipient) { trail.setStrokes(strokes); trail.wait(); } else { changed(true); trail.write(); }
+      paint();
+    };
+    document.head.appendChild(s);
+  }
+  if (document.readyState === 'complete') load(); else window.addEventListener('load', load);
+})();

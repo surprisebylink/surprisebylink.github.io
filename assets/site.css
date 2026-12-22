@@ -103,7 +103,7 @@ p { margin: 0 0 1em; }
 .field { display: block; margin: 16px 0 0; }
 .field > span { display: block; font-size: .95rem; font-weight: 600; margin-bottom: 7px; }
 .field > span i { font-weight: 400; font-style: normal; color: var(--ink-soft); }
-.field input[type="text"], .field input[type="date"], .field select, .field textarea {
+.field input[type="text"], .field input[type="email"], .field input[type="date"], .field select, .field textarea {
   width: 100%; min-height: 52px; padding: 0 16px; border: 1.5px solid var(--edge); border-radius: var(--radius);
   background: #fff; color: var(--ink); font: 500 1.05rem var(--font-ui);
 }
@@ -205,3 +205,6 @@ body.is-recipient .preview .stage { min-height: 100vh; min-height: 100dvh; borde
 .own-link a { pointer-events: auto; display: inline-block; padding: 9px 16px; border-radius: 999px; background: #fff; color: var(--ink); font-size: .95rem; font-weight: 600; text-decoration: none; }
 .own-link a:hover { text-decoration: underline; }
 .wipe { position: absolute; inset: 0; z-index: 4; visibility: hidden; pointer-events: none; }
+
+.contact { padding: 0; }
+.contact .actions .btn { flex: 0 1 auto; }
