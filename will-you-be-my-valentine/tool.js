@@ -11,17 +11,31 @@
   var LIMITS = { to: 24, from: 24, q: 80, yes: 140, plan: 80 };
   var THEMES = ['rose', 'berry', 'peach', 'night'];
   var NO_MODES = ['run', 'shrink', 'plain'];
-  var DEFAULT_Q = 'Will you be my Valentine?';
+  /* Every word the script writes. A page in another language sets window.CARD_TEXT before this file loads. "@" stands for a name. */
+  var T = Object.assign({
+    q: 'Will you be my Valentine?',
+    run: ['No', 'Are you sure?', 'Really sure?', 'Think again', 'Last chance', 'Almost had it', 'Okay, I will hold still'],
+    shrink: ['No', 'Are you sure?', 'Really sure?', 'Pretty please?', 'Final answer?'],
+    hintRun: 'The No button jumps away for the first few tries, then holds still.',
+    hintShrink: 'Each tap on No makes the Yes button bigger. The fifth tap counts as a real no.',
+    hintPlain: 'No tricks. One tap on No is a no.',
+    forName: 'For @', forYou: 'For you', open: 'Open the envelope', openFor: 'Open the envelope for @', from: 'From @',
+    yay: 'Yay!', yayName: 'Yay, @!', made: 'You just made someone\u2019s day.', madeName: 'You just made @\u2019s day.',
+    tell: 'Tell them', tellName: 'Tell @', tellNote: 'This page does not send your answer. Tap the button to message it yourself.',
+    stopped: 'The No button has stopped running. It works now.', oneMore: 'One more tap on No and it counts.',
+    said: 'I said YES! \uD83D\uDC98', saidPlan: 'I said YES! \uD83D\uDC98 @ Sounds perfect.',
+    told: 'Copied: \u201C@\u201D. Paste it in a message.', toldName: 'Copied: \u201C@\u201D. Paste it in a message to #.', toldBad: 'Could not copy. Send a message that says: @',
+    copied: 'Link copied. Paste it into a message.', copyBad: 'Could not copy. Select the link above and copy it by hand.',
+    title: 'A question for you', share: 'I have a question for you.'
+  }, window.CARD_TEXT);
+  var say = function (line, name) { return line.split('@').join(name); };
+  var DEFAULT_Q = T.q;
   var RUN_LIMIT = 6;      // dodges before the No button holds still
   var SHRINK_LIMIT = 4;   // taps on No that grow Yes; the next tap is a real no
 
-  var RUN_LINES = ['No', 'Are you sure?', 'Really sure?', 'Think again', 'Last chance', 'Almost had it', 'Okay, I will hold still'];
-  var SHRINK_LINES = ['No', 'Are you sure?', 'Really sure?', 'Pretty please?', 'Final answer?'];
-  var NO_HINTS = {
-    run: 'The No button jumps away for the first few tries, then holds still.',
-    shrink: 'Each tap on No makes the Yes button bigger. The fifth tap counts as a real no.',
-    plain: 'No tricks. One tap on No is a no.'
-  };
+  var RUN_LINES = T.run;
+  var SHRINK_LINES = T.shrink;
+  var NO_HINTS = { run: T.hintRun, shrink: T.hintShrink, plain: T.hintPlain };
 
   var $ = function (id) { return document.getElementById(id); };
   var card = $('card');
@@ -240,7 +254,7 @@
     noBtn.style.left = '';
     noBtn.style.top = '';
     noBtn.style.transform = '';
-    noBtn.textContent = 'No';
+    noBtn.textContent = RUN_LINES[0];
     yesBtn.style.removeProperty('--grow');
     hint.textContent = '';
     $('v-hearts').textContent = '';
@@ -252,16 +266,16 @@
     $('v-to').textContent = state.to ? state.to + ',' : '';
     setLine($('v-q'), state.q);
     $('v-q').classList.toggle('is-long', state.q.length > 34);
-    $('env-name').textContent = state.to ? 'For ' + state.to : 'For you';
-    env.setAttribute('aria-label', 'Open the envelope' + (state.to ? ' for ' + state.to : ''));
-    $('v-from').textContent = state.from ? 'From ' + state.from : '';
+    $('env-name').textContent = state.to ? say(T.forName, state.to) : T.forYou;
+    env.setAttribute('aria-label', state.to ? say(T.openFor, state.to) : T.open);
+    $('v-from').textContent = state.from ? say(T.from, state.from) : '';
 
-    setLine($('v-yes-title'), state.to ? 'Yay, ' + state.to + '!' : 'Yay!');
+    setLine($('v-yes-title'), state.to ? say(T.yayName, state.to) : T.yay);
     if (hearts) hearts.setColors(TONES[state.theme]);
-    $('v-yes-msg').textContent = state.yes || (state.from ? 'You just made ' + state.from + '\u2019s day.' : 'You just made someone\u2019s day.');
+    $('v-yes-msg').textContent = state.yes || (state.from ? say(T.madeName, state.from) : T.made);
     $('v-plan').textContent = state.plan;
     $('v-plan').hidden = !state.plan;
-    $('v-tell').textContent = state.from ? 'Tell ' + state.from : 'Tell them';
+    $('v-tell').textContent = state.from ? say(T.tellName, state.from) : T.tell;
   }
 
   function moveNoButton() {
@@ -302,7 +316,7 @@
     tries++;
     noBtn.textContent = RUN_LINES[Math.min(tries, RUN_LINES.length - 1)];
     /* Write the hint first: it can move Yes, and the No button must land clear of it. */
-    if (tries >= RUN_LIMIT) hint.textContent = 'The No button has stopped running. It works now.';
+    if (tries >= RUN_LIMIT) hint.textContent = T.stopped;
     moveNoButton();
   }
 
@@ -340,7 +354,7 @@
       noBtn.style.transform = 'scale(' + (1 - tries * 0.1) + ')';
       noBtn.textContent = SHRINK_LINES[Math.min(tries, SHRINK_LINES.length - 1)];
       if (hearts) hearts.poke.apply(null, middle(yesBtn).concat(4 + tries * 2));
-      if (tries >= SHRINK_LIMIT) hint.textContent = 'One more tap on No and it counts.';
+      if (tries >= SHRINK_LIMIT) hint.textContent = T.oneMore;
       return;
     }
 
@@ -351,7 +365,7 @@
 
   yesBtn.addEventListener('click', function () {
     if (!wipe.getAnimations || wipe.getAnimations().length) return;
-    $('v-tell-note').textContent = 'This page does not send your answer. Tap the button to message it yourself.';
+    $('v-tell-note').textContent = T.tellNote;
     sayYes();
   });
 
@@ -390,14 +404,14 @@
   }
 
   $('v-tell').addEventListener('click', function () {
-    var text = 'I said YES! \uD83D\uDC98' + (state.plan ? ' ' + state.plan + ' Sounds perfect.' : '');
+    var text = state.plan ? say(T.saidPlan, state.plan) : T.said;
     var note = $('v-tell-note');
     L.share({ text: text }).then(function (shared) {
       if (shared) return;
       return L.copy(text).then(function (ok) {
         note.textContent = ok
-          ? 'Copied: \u201C' + text + '\u201D. Paste it in a message' + (state.from ? ' to ' + state.from : '') + '.'
-          : 'Could not copy. Send a message that says: ' + text;
+          ? (state.from ? T.toldName.split('#').join(state.from) : T.told).split('@').join(text)
+          : say(T.toldBad, text);
       });
     });
   });
@@ -463,7 +477,7 @@
     $('btn-copy').addEventListener('click', function () {
       L.copy(currentLink()).then(function (ok) {
         if (ok && hearts) hearts.poke.apply(null, middle(card).concat(14));
-        $('copy-status').textContent = ok ? 'Link copied. Paste it into a message.' : 'Could not copy. Select the link above and copy it by hand.';
+        $('copy-status').textContent = ok ? T.copied : T.copyBad;
         if (!ok) $('link-out').select();
       });
     });
@@ -471,7 +485,7 @@
     if (L.canShare) {
       $('btn-share').hidden = false;
       $('btn-share').addEventListener('click', function () {
-        L.share({ title: 'A question for you', text: 'I have a question for you.', url: currentLink() });
+        L.share({ title: T.title, text: T.share, url: currentLink() });
       });
     }
 
@@ -497,7 +511,7 @@
 
     if (isRecipient) {
       state = normalize(data);
-      document.title = 'A question for you';
+      document.title = T.title;
       renderCard();
       resetCard();
       show('env');
