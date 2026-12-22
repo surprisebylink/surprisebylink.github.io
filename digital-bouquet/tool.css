@@ -1,0 +1,58 @@
+/* The bouquet that has to be watered. The page layout and the form come from ../assets/site.css. */
+#stage { --stage: #16305c; align-items: stretch; justify-items: stretch; user-select: none; -webkit-user-select: none; }
+@media (max-width: 959px) { .stage.bq { min-height: 520px; } }
+#scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+[data-mode="rain"] #scene { touch-action: none; cursor: none; }
+
+#line { position: absolute; z-index: 2; top: clamp(18px, 5vh, 46px); left: 50%; translate: -50% 0; width: min(92%, 820px); margin: 0; text-align: center; color: #fff; font-size: clamp(1.7rem, 7.4vw, 3rem); font-weight: 800; line-height: 1.06; letter-spacing: -.035em; overflow-wrap: anywhere; text-wrap: balance; pointer-events: none; text-shadow: 0 2px 18px rgb(20 14 60 / .55); }
+#line.is-long { font-size: clamp(1.35rem, 5.6vw, 2.3rem); line-height: 1.12; }
+#line span { opacity: 0; }
+#line span.in { opacity: 1; }
+[data-mode="rain"] #line { top: clamp(68px, 9vh, 84px); }
+[data-mode="gather"] #line, [data-mode="end"] #line { top: clamp(68px, 9vh, 84px); }
+[data-mode="intro"] #line { visibility: hidden; }
+.fly { position: absolute; z-index: 4; left: 0; top: 0; max-width: 92%; color: #fff; font-weight: 800; line-height: 1.06; letter-spacing: -.035em; pointer-events: none; text-shadow: 0 2px 14px rgb(10 14 50 / .8); }
+
+#intro { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; padding: clamp(40px, 9vh, 84px) 20px 76px; color: #fff; pointer-events: none; }
+#intro h2 { font-size: clamp(2.2rem, 8.5vw, 4.2rem); line-height: .98; letter-spacing: -.04em; max-width: 14ch; margin: 0 auto .3em; overflow-wrap: anywhere; text-shadow: 0 2px 20px rgb(8 14 44 / .7); }
+#intro p { font-size: 1.15rem; margin: 0; text-shadow: 0 1px 12px rgb(8 14 44 / .8); }
+#intro .btn { pointer-events: auto; min-height: 60px; padding: 0 38px; font-size: 1.2rem; border-color: transparent; }
+
+#hud { position: absolute; z-index: 4; inset: 12px 12px auto; display: flex; justify-content: space-between; flex-direction: row-reverse; gap: 8px; pointer-events: none; }
+.pill { pointer-events: auto; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: rgb(12 18 52 / .72); color: #fff; font: 600 .98rem var(--font-ui); cursor: pointer; }
+.pill:hover { background: rgb(12 18 52 / .94); }
+#stage :focus-visible { outline-color: #ffe08a; }
+#hint { position: absolute; z-index: 3; left: 50%; bottom: 22px; translate: -50% 0; margin: 0; width: max-content; max-width: 92%; padding: 9px 18px; border-radius: 999px; background: rgb(12 18 52 / .78); color: #fff; font-weight: 600; text-align: center; pointer-events: none; }
+#hint:empty { display: none; }
+
+#end { position: absolute; z-index: 3; left: 50%; bottom: 16px; translate: -50% 0; width: min(94%, 540px); padding: 16px 20px 10px; border-radius: var(--radius); background: #fff; color: var(--ink); text-align: center; transition: translate .7s var(--ease), opacity .4s; }
+.is-beside #end { left: auto; right: 5%; bottom: auto; top: 54%; translate: 0 -50%; width: min(42%, 440px); padding: 26px 24px 16px; }
+#stage.is-beside #end.is-off { translate: 0 calc(-50% + 40px); }
+#end.is-off { translate: -50% 40px; opacity: 0; visibility: hidden; }
+#end:focus { outline: none; }
+#end p { margin: 0; overflow-wrap: anywhere; }
+#end-to, #end-from { font-weight: 600; }
+#end-note { font-size: 1.18rem; line-height: 1.35; margin: 2px 0 4px !important; }
+#end .btn { margin-top: 10px; }
+#end .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 20px; margin-top: 4px; }
+#end p + .row, #end .btn + .row { margin-top: 6px; }
+
+/* ---------- Form ---------- */
+#kinds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+#kinds button, #picked button { border: 0; background: var(--tint); border-radius: var(--radius); cursor: pointer; font: 600 .92rem var(--font-ui); color: var(--ink); }
+#kinds button { display: grid; justify-items: center; gap: 2px; padding: 8px 2px 9px; min-width: 0; }
+#kinds button:hover:enabled, #picked button:hover:enabled { background: #ffdfe4; }
+#kinds button:active:enabled { scale: .96; }
+#kinds button:disabled { opacity: .45; cursor: not-allowed; }
+#picked { display: flex; flex-wrap: wrap; gap: 6px; min-height: 54px; }
+#picked button { padding: 4px; line-height: 0; border-radius: 999px; }
+#picked button:disabled { cursor: default; }
+.sw-kraft { background: linear-gradient(135deg, #e6bf90, #a87544); }
+.sw-blush { background: linear-gradient(135deg, #ffe0e5, #e58ea0); }
+.sw-sage { background: linear-gradient(135deg, #d3e5cc, #7fa57e); }
+.sw-night { background: linear-gradient(135deg, #5a63a8, #1c2050); }
+/* A phone held sideways */
+@media (max-height: 480px) and (min-width: 560px) { body.is-recipient #line { top: 14px !important; width: 60%; font-size: 1.5rem; } #intro { padding-top: 24px; padding-bottom: 24px; } #intro h2 { font-size: 2.2rem; max-width: none; } .is-beside #end { right: 2%; top: 50%; padding: 12px 16px 4px; } .is-beside #hud { display: none; } body.is-recipient .is-beside #line { left: 30%; width: 50%; font-size: 1.3rem; } }
+/* Small phones: the bouquet needs the room more than the card does. Their name was on the first screen. */
+@media (max-height: 700px) { #end-to { display: none; } #end-note { font-size: 1rem; max-height: 4.1em; overflow: auto; } #end-from { font-size: .95rem; line-height: 1.3; } #end .btn { min-height: 44px; margin-top: 8px; } #end { padding: 12px 16px 4px; } #end .btn + .row { margin-top: 0; } }
+@media (max-width: 380px) { #kinds button { font-size: .8rem; } }
