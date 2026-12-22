@@ -37,6 +37,15 @@ a:hover { text-decoration-thickness: 2px; }
 .brand span { color: var(--accent); }
 .site-nav { display: flex; gap: 18px; font-size: .95rem; }
 .site-nav a { color: var(--ink-soft); text-decoration: none; padding: 9px 0; }
+.lang { position: relative; border: 0; }
+.lang summary { cursor: pointer; padding: 9px 0; list-style: none; color: var(--ink-soft); white-space: nowrap; font-size: inherit; font-weight: inherit; }
+.lang summary::-webkit-details-marker { display: none; }
+.lang summary::after { content: " \25BE"; }
+.lang ul { position: absolute; right: 0; top: 100%; z-index: 20; margin: 0; padding: 6px; list-style: none; background: #fff; border-radius: 10px; box-shadow: 0 8px 30px rgb(0 0 0 / .16); }
+.lang li { margin: 0; }
+.site-nav .lang li a { display: block; padding: 10px 16px; white-space: nowrap; color: var(--ink); }
+/* Phones: the footer has these links too. */
+@media (max-width: 480px) { .site-nav > a { white-space: nowrap; } .site-nav:has(.lang) > a[href$="about/"], .site-nav.is-abroad > a { display: none; } }
 .site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--ink); text-decoration: underline; }
 
 h1, h2, h3 { font-weight: 800; letter-spacing: -.025em; line-height: 1.08; text-wrap: balance; margin: 0 0 .5em; }

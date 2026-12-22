@@ -7,6 +7,17 @@
   var here = document.currentScript.src.replace(/[^/]*$/, '');
   var $ = function (id) { return document.getElementById(id); };
 
+  /* Every word this file writes. A page in another language sets window.CARD_TEXT first. "@" and "#" stand for numbers. */
+  var X = Object.assign({
+    write: 'Write or draw here', example: 'This is an example. Draw over it', takes: 'The ride takes about @ seconds', full: 'That is a full ride. Undo a line to change it',
+    of: '@ of #', spin: 'Tap to spin', wish: 'The trail is a drawing made for you, in candles. Make a wish and blow them out.',
+    all: 'You played every note.', some: 'You played @ of # notes.', hearts: 'You picked up @ of # hearts.', stars: 'You picked up @ of # stars.', made: 'The trail is a drawing made for you.',
+    slide: 'Slide a finger to steer', keys: 'Move the mouse or use the arrow keys', song: 'Play the birthday song', stop: 'Stop the song', soundOn: 'Sound on', soundOff: 'Sound off',
+    nothing: 'Draw something first', letters: 'Only letters and numbers can be typed. For anything else, write it by hand.', colors: ['Red', 'Orange', 'Green', 'Blue', 'Purple', 'Navy'], scenes: null,
+    copied: 'Copied. Paste it into any chat.', copyBad: 'Could not copy. Select the link above and copy it by hand.', openIt: 'Open it', seeIt: 'See it', openLine: 'Open it to see what it says.'
+  }, window.CARD_TEXT);
+  function say(line, a, b) { return line.split('@').join(a).split('#').join(b); }
+
   /* Add a new look here and in scenes.js; `sky` is the plain background used when 3D is off. */
   var SCENES = [
     { id: 'snow', name: 'Snowy dusk', what: 'hearts', sky: 'linear-gradient(#5a2a80, #a86bb5)', line: '#fff3c4' },
@@ -14,6 +25,7 @@
     { id: 'sky', name: 'Above the clouds', what: 'stars', sky: 'linear-gradient(#b9d6f7, #fff0e4)', line: '#e01f45' },
     { id: 'cake', name: 'Birthday cake', what: 'stars', sky: 'linear-gradient(#3a2f86, #c0356f)', line: '#fff8df', only: true }
   ];
+  if (X.scenes) SCENES.forEach(function (s, i) { s.name = X.scenes[i]; });
   /* A page can choose its own scenes with data-scenes. Links open with any scene. */
   var OFFER = document.body.dataset.scenes ? document.body.dataset.scenes.split(' ').map(function (id) { return SCENES.find(function (s) { return s.id === id; }); }) : SCENES.filter(function (s) { return !s.only; });
   var COLORS = ['#e2203c', '#ff8a1f', '#1f9d6b', '#1f6fe0', '#7a45d6', '#22253f'];
@@ -116,7 +128,7 @@
     var empty = !strokes.length;
     $('btn-ride').disabled = $('btn-undo').disabled = $('btn-clear').disabled = empty;
     $('btn-copy').disabled = $('btn-share').disabled = empty;
-    $('pad-note').textContent = empty ? 'Write or draw here' : example ? 'This is an example. Draw over it' : 'The ride takes about ' + Math.max(9, Math.round(seconds)) + ' seconds';
+    $('pad-note').textContent = empty ? X.write : example ? X.example : say(X.takes, Math.max(9, Math.round(seconds)));
     if (!quiet) sync();
   }
 
@@ -148,7 +160,7 @@
   }
   pad.addEventListener('pointerup', lift);
   pad.addEventListener('pointercancel', lift);
-  function full() { $('pad-note').textContent = 'That is a full ride. Undo a line to change it'; }
+  function full() { $('pad-note').textContent = X.full; }
 
   /* ---------- Riding ---------- */
   function show(id, on) { $(id).hidden = !on; }
@@ -164,9 +176,9 @@
   }
 
   var hooks = {
-    pick: function (n, all, p) { $('count').textContent = n + ' of ' + all; if (T) T.star(p.note, p.round, true); else note(SCALE[step++ % SCALE.length], 0, .6, .08); },
+    pick: function (n, all, p) { $('count').textContent = say(X.of, n, all); if (T) T.star(p.note, p.round, true); else note(SCALE[step++ % SCALE.length], 0, .6, .08); },
     miss: function (p) { T.star(p.note, p.round, false); },
-    jump: function () { $('tip').textContent = 'Tap to spin'; },
+    jump: function () { $('tip').textContent = X.spin; },
     land: function () { $('tip').textContent = ''; if (!T) note(-12, 0, .3, .08); },
     progress: function (k) { $('bar').style.transform = 'scaleX(' + k + ')'; if (k > .16 && $('tip').dataset.first) { $('tip').dataset.first = ''; $('tip').textContent = ''; } },
     rise: function () {
@@ -178,7 +190,7 @@
     },
     wish: function () {
       show('wish', true);
-      $('live').textContent = 'The trail is a drawing made for you, in candles. Make a wish and blow them out.';
+      $('live').textContent = X.wish;
       $('btn-blow').focus({ preventScroll: true });
       /* Nobody has to press anything to reach the note. */
       waiting = setTimeout(function () { blow(); }, 15000);
@@ -186,8 +198,8 @@
     reveal: function (n, all) {
       if (T) T.finale();
       $('end').classList.remove('is-off');
-      $('end-count').textContent = T ? (n === all ? 'You played every note.' : 'You played ' + n + ' of ' + all + ' notes.') : 'You picked up ' + n + ' of ' + all + ' ' + scene().what + '.';
-      $('live').textContent = 'The trail is a drawing made for you. ' + (state.m || body.dataset.note);
+      $('end-count').textContent = T ? (n === all ? X.all : say(X.some, n, all)) : say(X[scene().what], n, all);
+      $('live').textContent = X.made + ' ' + (state.m || body.dataset.note);
       M.sequence().line($('end-note'), 100);
       if (recipient) $('end').focus({ preventScroll: true });
     }
@@ -214,7 +226,7 @@
     show('btn-again', true);
     wake();
     $('count').textContent = '0'; $('bar').style.transform = 'scaleX(0)';
-    $('tip').textContent = matchMedia('(pointer: coarse)').matches ? 'Slide a finger to steer' : 'Move the mouse or use the arrow keys';
+    $('tip').textContent = matchMedia('(pointer: coarse)').matches ? X.slide : X.keys;
     $('tip').dataset.first = '1';
     hud(true);
     trail.inset(0);
@@ -234,13 +246,13 @@
   $('btn-start').addEventListener('click', ride);
   if (T) {
     var song = $('btn-song'), ends = 0;
-    var ended = function () { clearTimeout(ends); ends = 0; song.textContent = 'Play the birthday song'; };
+    var ended = function () { clearTimeout(ends); ends = 0; song.textContent = X.song; };
     $('btn-quiet').addEventListener('click', function () { if (!muted) $('btn-mute').click(); ride(); });
     $('btn-blow').addEventListener('click', function () { var b = stage.getBoundingClientRect(), r = this.getBoundingClientRect(); blow(r.left + r.width / 2 - b.left, r.top - b.top); });
     song.addEventListener('click', function () {
       if (ends) { T.stop(); ended(); return; }
       ends = setTimeout(ended, T.whole() * 1000);
-      song.textContent = 'Stop the song';
+      song.textContent = X.stop;
     });
     $('btn-back').addEventListener('click', ended);
   }
@@ -250,7 +262,7 @@
   $('btn-mute').addEventListener('click', function () {
     muted = !muted;
     this.setAttribute('aria-pressed', muted);
-    this.textContent = muted ? 'Sound off' : 'Sound on';
+    this.textContent = muted ? X.soundOff : X.soundOn;
     if (T) T.mute(muted); else if (!muted) wake();
   });
 
@@ -305,7 +317,7 @@
   function sync() {
     if (recipient) return;
     var has = strokes.length > 0, u = has ? link() : '';
-    $('link-out').value = u || 'Draw something first';
+    $('link-out').value = u || X.nothing;
     $('btn-open').href = u || '#';
     $('btn-open').toggleAttribute('aria-disabled', !has);
     $('copy-status').textContent = '';
@@ -315,7 +327,7 @@
     var a = area();
     example = false;
     strokes = S.write(text, a[0] * .82, a[1] * .58);
-    $('type-note').textContent = S.can(text) ? '' : 'Only the letters A to Z and numbers can be typed. For anything else, write it by hand.';
+    $('type-note').textContent = S.can(text) ? '' : X.letters;
     changed();
   }
 
@@ -323,7 +335,7 @@
     choices($('scene-list'), 'scene', OFFER.map(function (s) { return { value: s.id, checked: s.id === state.s, html: '<b>' + s.name + '</b>' }; }), function (v) {
       state.s = v; if (playing) stopRide(); applyScene(); sync();
     });
-    choices($('color-list'), 'color', COLORS.map(function (c, i) { return { value: i, checked: i === state.c, html: '<span><i class="sw" style="background:' + c + '"></i><span class="sr">' + ['Red', 'Orange', 'Green', 'Blue', 'Purple', 'Navy'][i] + '</span></span>' }; }), function (v) {
+    choices($('color-list'), 'color', COLORS.map(function (c, i) { return { value: i, checked: i === state.c, html: '<span><i class="sw" style="background:' + c + '"></i><span class="sr">' + X.colors[i] + '</span></span>' }; }), function (v) {
       state.c = +v; if (trail) trail.setCoat(COLORS[state.c]); sync();
     });
     $('f-type').addEventListener('input', function () { if (playing) stopRide(); typed(this.value); });
@@ -341,7 +353,7 @@
     $('btn-undo').addEventListener('click', function () { example = false; strokes = strokes.slice(0, -1); $('f-type').value = ''; changed(); });
     $('btn-clear').addEventListener('click', function () { example = false; strokes = []; $('f-type').value = ''; changed(); });
     $('btn-copy').addEventListener('click', function () {
-      L.copy(link()).then(function (ok) { $('copy-status').textContent = ok ? 'Copied. Paste it into any chat.' : 'Could not copy. Select the link above and copy it by hand.'; });
+      L.copy(link()).then(function (ok) { $('copy-status').textContent = ok ? X.copied : X.copyBad; });
     });
     if (L.canShare) {
       $('btn-share').hidden = false;
@@ -383,9 +395,9 @@
     trail = null;
     if (T) show('btn-quiet', false);
     stage.classList.add('is-flat');
-    $('btn-start').disabled = false; $('btn-start').textContent = 'Open it';
-    $('btn-ride').textContent = 'See it';
-    $('intro-line').textContent = 'Open it to see what it says.';
+    $('btn-start').disabled = false; $('btn-start').textContent = X.openIt;
+    $('btn-ride').textContent = X.seeIt;
+    $('intro-line').textContent = X.openLine;
     paint();
   }
   function load() {

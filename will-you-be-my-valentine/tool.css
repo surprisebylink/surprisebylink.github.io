@@ -98,5 +98,3 @@
 
 @media (prefers-reduced-motion: reduce) { .v-hearts { display: none; } }
 
-/* Room for the language switch on phones. About is also in the footer. */
-@media (max-width: 480px) { .site-nav a { white-space: nowrap; } .site-nav a[href="../about/"] { display: none; } }

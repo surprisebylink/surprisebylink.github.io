@@ -19,6 +19,8 @@
     '\u2665': 'M5.500 10C-6 3 1-3.500 5.500 2.500C10-3.500 17 3 5.500 10', '!': 'M0 0L0 6.500M0 9.200L0 10', '?': 'M0 2C.5-1 7-1 6.500 3C6 5 3.500 4.500 3.500 7M3.500 9.200L3.500 10',
     '&': 'M8 10L1.500 3C-.5-1 6-1 5 2.500C4 4.500 0 5 0 7.500C.5 11 6 10.500 7.500 6', '+': 'M3 3L3 9M0 6L6 6', '-': 'M0 5.500L4 5.500', '.': 'M0 9.200L0 10', "'": 'M0 0L0 2.200'
   };
+  /* Accents sit above (or under) a capital. x is counted from the middle of the letter. */
+  var MARKS = { '\u0301': 'M-1-1.800L1.500-4.200', '\u0300': 'M1-1.800L-1.500-4.200', '\u0302': 'M-2-1.800L0-4L2-1.800', '\u0308': 'M-1.800-4.200L-1.800-2.200M1.800-4.200L1.800-2.200', '\u0303': 'M-2.600-2C-1.500-4 1-1 2.600-3', '\u0327': 'M.3 10.500C2.500 11 2 13.200-.8 12.800', '\u030a': 'M0-1.800C-2-1.800-2-4.400 0-4.400C2-4.400 2-1.800 0-1.800' };
   var SHAPES = {
     heart: 'M50 92C-55 28 8-32 50 24C92-32 155 28 50 92',
     star: 'M50 0L79 90L2 34L98 34L21 90L50 0',
@@ -52,21 +54,27 @@
     return strokes.map(function (s) { return s.map(function (p) { return [(p[0] - (b[0] + b[2]) / 2) * k, (p[1] - (b[1] + b[3]) / 2) * k]; }); });
   }
 
-  function lettersOnly(text) { return text.toUpperCase().replace(/<3|\u2764\ufe0f?|\u2661|\u{1F497}|\u{1F495}/gu, '\u2665').replace(/[\u2018\u2019]/g, "'"); }
+  function lettersOnly(text) { return text.toUpperCase().replace(/<3|\u2764\ufe0f?|\u2661|\u{1F497}|\u{1F495}/gu, '\u2665').replace(/[\u2018\u2019]/g, "'").normalize('NFC').replace(/\u0152/g, 'OE').replace(/\u00c6/g, 'AE'); }
+  /* One written letter: the plain letter first, then its accents. */
+  function parts(c) { return FONT[c] ? [c] : Array.from(c.normalize('NFD')); }
+  function known(c) { var p = parts(c); return !!FONT[p[0]] && p.slice(1).every(function (m) { return MARKS[m]; }); }
 
   /* Breaks words into as many lines as fill the area best. */
   function write(text, w, h) {
-    var words = lettersOnly(text).split(/\s+/).map(function (t) { return Array.from(t).filter(function (c) { return FONT[c]; }); }).filter(function (t) { return t.length; });
+    var words = lettersOnly(text).split(/\s+/).map(function (t) { return Array.from(t).filter(known); }).filter(function (t) { return t.length; });
     if (!words.length) return [];
     var made = words.map(function (word) {
       var x = 0, all = [];
       word.forEach(function (c) {
-        var g = trace(FONT[c], .5), b = box(g);
+        var part = parts(c), g = trace(FONT[part[0]], .5), b = box(g);
         g.forEach(function (s) { all.push(s.map(function (p) { return [p[0] - b[0] + x, p[1]]; })); });
+        part.slice(1).forEach(function (m) { trace(MARKS[m], .5).forEach(function (s) { all.push(s.map(function (p) { return [p[0] + (b[2] - b[0]) / 2 + x, p[1]]; })); }); });
         x += b[2] - b[0] + 3;
       });
       return { s: all, w: x - 3 };
     });
+    /* Lines with accents need more air. */
+    var pitch = words.some(function (w) { return w.some(function (c) { return parts(c).length > 1; }); }) ? 18 : 14.500;
     var best = null;
     for (var lines = 1; lines <= Math.min(4, made.length); lines++) {
       var total = made.reduce(function (a, m) { return a + m.w + 6; }, 0), limit = total / lines, rows = [[]], at = 0;
@@ -75,9 +83,9 @@
       rows.forEach(function (row, r) {
         var width = row.reduce(function (a, m) { return a + m.w + 6; }, -6), x = -width / 2;
         wide = Math.max(wide, width);
-        row.forEach(function (m) { m.s.forEach(function (s) { out.push(s.map(function (p) { return [p[0] + x, p[1] + r * 14.500]; })); }); x += m.w + 6; });
+        row.forEach(function (m) { m.s.forEach(function (s) { out.push(s.map(function (p) { return [p[0] + x, p[1] + r * pitch]; })); }); x += m.w + 6; });
       });
-      var k = Math.min(w / wide, h / (rows.length * 14.500 - 4.500));
+      var k = Math.min(w / wide, h / (rows.length * pitch - pitch + 10));
       if (!best || k > best.k * 1.05) best = { k: k, out: out };
     }
     return fit(best.out, w, h, 4.500);
@@ -136,5 +144,5 @@
     return strokes.reduce(function (sum, s) { for (var i = 1; i < s.length; i++) sum += Math.hypot(s[i][0] - s[i - 1][0], s[i][1] - s[i - 1][1]); return sum; }, 0);
   }
 
-  window.Strokes = { write: write, shape: shape, fit: fit, box: box, pack: pack, unpack: unpack, length: length, can: function (t) { return Array.from(lettersOnly(t)).every(function (c) { return /\s/.test(c) || FONT[c]; }); } };
+  window.Strokes = { write: write, shape: shape, fit: fit, box: box, pack: pack, unpack: unpack, length: length, can: function (t) { return Array.from(lettersOnly(t)).every(function (c) { return /\s/.test(c) || known(c); }); } };
 })();
