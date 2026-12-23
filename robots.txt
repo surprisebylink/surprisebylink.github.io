@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 
-Sitemap: https://surprisebylink.github.io/sitemap.xml
+Sitemap: https://surprisebylink.com/sitemap.xml
