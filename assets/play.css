@@ -1,0 +1,23 @@
+/* The cat, shadow and train pages. The stage has one drawing that fills it; words and buttons sit on top.
+   Sizes follow the stage, not the window, so the small preview and the full screen use the same rules. */
+.studio .stage.view { --stage: #2f6f5e; --on-stage: #fff; --say: #fff; container-type: size; overflow: hidden; }
+.studio.wide:not(.is-recipient) .preview .stage.view { height: 100%; min-height: 640px; padding: 0; }
+.studio.is-recipient .preview .stage.view { height: 100vh; height: 100dvh; min-height: 0; padding: 0; }
+.view .art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.view .say { position: absolute; z-index: 3; left: 16px; right: 16px; top: 18px; margin: 0; color: var(--say); font: 800 clamp(1.35rem, min(6.4cqw, 4cqh), 2.3rem)/1.05 var(--font-ui); letter-spacing: -.04em; text-align: center; text-wrap: balance; overflow-wrap: anywhere; pointer-events: none; }
+.is-recipient .view .say { top: 62px; }
+.view .mute { position: absolute; z-index: 5; top: 10px; right: 10px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: rgb(0 0 0 / .3); color: #fff; font: 600 .95rem var(--font-ui); cursor: pointer; }
+body:not(.is-recipient) .view :is(.mute, .end) { display: none; }
+.view .btn { min-height: 50px; padding: 0 24px; border: 0; border-radius: 999px; background: #fff; color: #1c1222; font: 700 1.05rem var(--font-ui); cursor: pointer; box-shadow: 0 6px 18px rgb(0 0 0 / .2); }
+.view .btn.quiet { background: rgb(0 0 0 / .32); color: #fff; box-shadow: none; }
+.view .btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.view .help { position: absolute; z-index: 4; left: 50%; bottom: 14px; translate: -50% 0; white-space: nowrap; }
+.view .help.is-shy:not(:focus-visible) { width: 1px; height: 1px; min-height: 0; padding: 0; overflow: hidden; clip-path: inset(50%); }
+.view .end { position: absolute; z-index: 4; left: 8px; right: 8px; bottom: 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.view [hidden] { display: none; }
+.is-over .own-link, .is-late .own-link { display: none !important; }
+.studio .under > .rack { color: var(--rack-ink, #2a1600); --soft: var(--rack-soft, #543a10); --strong: var(--rack-ink, #2a1600); background: var(--rack, #ffc93c); }
+.studio .top-split { align-items: start; }
+.studio .fill .field.main textarea { min-height: 52px; overflow: hidden; border: 0; box-shadow: inset 0 0 0 2px #a79bb0; }
+@container (max-width: 350px) { .view .btn { padding: 0 16px; font-size: .98rem; } }
+@media (max-width: 900px) { .studio.wide:not(.is-recipient) .preview .stage.view { height: 640px; } }

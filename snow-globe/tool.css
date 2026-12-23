@@ -1,0 +1,6 @@
+/* Snow globe */
+.p-globe { --deep: #0f2145; --pop: #ffd23f; --pop-ink: #2a1600; --soft: #c5d3ec; }
+.p-globe .fill { --act: #274a94; }
+.studio .stage.view { --stage: #16305c; }
+.p-globe .lines { --line: #a9c4f2; --line-bg: #fff; --line-on: #0f2145; }
+.sw-red { background: #b3202c; } .sw-green { background: #1f6a4c; } .sw-gold { background: #c98d1e; }

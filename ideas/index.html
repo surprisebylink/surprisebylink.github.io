@@ -63,8 +63,8 @@
     <p><span class="hover-only">Point at one to watch it. </span>Pick one and it opens half finished. Change the words, copy the link, paste it in a chat.</p>
   </div>
   <form class="filters" id="filters" hidden onsubmit="return false">
-    <fieldset><legend>It is for</legend><div class="chips"><label><input type="radio" name="when" value="" checked><b>Everything</b></label><label><input type="radio" name="when" value="valentine"><b>Valentine’s Day</b></label><label><input type="radio" name="when" value="birthday"><b>Birthday</b></label><label><input type="radio" name="when" value="baby"><b>Baby news</b></label><label><input type="radio" name="when" value="ask"><b>A big question</b></label><label><input type="radio" name="when" value="just"><b>Just because</b></label></div></fieldset>
-    <fieldset><legend>They get to</legend><div class="chips"><label><input type="radio" name="how" value="" checked><b>Any way</b></label><label><input type="radio" name="how" value="open"><b>Open an envelope</b></label><label><input type="radio" name="how" value="ride"><b>Ride a trail</b></label><label><input type="radio" name="how" value="scratch"><b>Scratch it off</b></label><label><input type="radio" name="how" value="pop"><b>Count down or pop</b></label><label><input type="radio" name="how" value="grow"><b>Make it rain</b></label><label><input type="radio" name="how" value="unlock"><b>Pick the right key</b></label></div></fieldset>
+    <fieldset><legend>It is for</legend><div class="chips"><label><input type="radio" name="when" value="" checked><b>Everything</b></label><label><input type="radio" name="when" value="christmas"><b>Christmas</b></label><label><input type="radio" name="when" value="valentine"><b>Valentine’s Day</b></label><label><input type="radio" name="when" value="birthday"><b>Birthday</b></label><label><input type="radio" name="when" value="baby"><b>Baby news</b></label><label><input type="radio" name="when" value="ask"><b>A big question</b></label><label><input type="radio" name="when" value="just"><b>Just because</b></label></div></fieldset>
+    <fieldset><legend>They get to</legend><div class="chips"><label><input type="radio" name="how" value="" checked><b>Any way</b></label><label><input type="radio" name="how" value="open"><b>Open an envelope</b></label><label><input type="radio" name="how" value="ride"><b>Ride a trail</b></label><label><input type="radio" name="how" value="scratch"><b>Scratch it off</b></label><label><input type="radio" name="how" value="pop"><b>Count down or pop</b></label><label><input type="radio" name="how" value="grow"><b>Make it rain</b></label><label><input type="radio" name="how" value="game"><b>Play a little game</b></label></div></fieldset>
   </form>
   <p class="sr" id="found" role="status"></p>
   <ul class="grid" id="ideas">
@@ -75,7 +75,14 @@
           <span class="what">The No button runs when they reach for it.</span>
         </a>
       </li>
-      <li class="idea" data-when="just valentine" data-how="unlock">
+      <li class="idea" data-when="christmas just" data-how="game">
+        <a href="../snow-globe/">
+          <span class="show"><video muted loop playsinline preload="none" data-src="../assets/ideas/snow-globe.mp4" width="480" height="360" aria-hidden="true" tabindex="-1"></video><img src="../assets/ideas/snow-globe.webp" width="480" height="360" alt=""></span>
+          <span class="name">Shake it, and the snow writes</span>
+          <span class="what">A snow globe with up to three secret lines inside.</span>
+        </a>
+      </li>
+      <li class="idea" data-when="just valentine" data-how="game">
         <a href="../how-well-do-you-know-me/">
           <span class="show"><video muted loop playsinline preload="none" data-src="../assets/ideas/three-locks.mp4" width="480" height="360" aria-hidden="true" tabindex="-1"></video><img src="../assets/ideas/three-locks.webp" width="480" height="360" alt=""></span>
           <span class="name">Three locks, one message</span>
@@ -119,7 +126,7 @@
       </li>
       <li class="idea" data-when="just valentine" data-how="scratch">
         <a href="../digital-scratch-card/#idea=dinner">
-          <span class="show"><video muted loop playsinline preload="none" data-src="../assets/ideas/dinner.mp4" width="480" height="360" aria-hidden="true" tabindex="-1"></video><img src="../assets/ideas/dinner.webp" width="480" height="360" alt=""></span>
+          <span class="show"><video muted loop playsinline preload="none" data-src="../assets/ideas/dinner.mp4" width="480" height="360" aria-hidden="true" tabindex="-1"></video><img src="../assets/ideas/dinner.webp" width="480" height="360" alt="" loading="lazy"></span>
           <span class="name">Dinner is on me tonight</span>
           <span class="what">A small good thing for an ordinary day.</span>
         </a>
