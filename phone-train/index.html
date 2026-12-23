@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday Train: One Link Across All Your Phones</title>
+<meta name="description" content="Everyone opens the same link and lays their phones in a row. A train carries your words from one screen to the next. Free, no app, no sign-up.">
+
+<link rel="canonical" href="https://surprisebylink.com/phone-train/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A train is coming">
+<meta property="og:description" content="Everyone open this and put your phones in a row.">
+<meta property="og:url" content="https://surprisebylink.com/phone-train/">
+<meta property="og:image" content="https://surprisebylink.com/assets/og/phone-train.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A steam train crossing three phones that lie side by side">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1a1f52">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/studio.css">
+<link rel="stylesheet" href="../assets/fill.css">
+<link rel="stylesheet" href="../assets/play.css">
+<link rel="stylesheet" href="tool.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "Phone Train Maker",
+   "url": "https://surprisebylink.com/phone-train/",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any",
+   "browserRequirements": "Requires JavaScript",
+   "description": "Everyone opens the same link and lays their phones in a row. A train carries your words from one screen to the next. Free, no app, no sign-up.",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://surprisebylink.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Phone Train",
+     "item": "https://surprisebylink.com/phone-train/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is it free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Make as many as you like. There is no account and nothing to install."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does the other person need an app?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The link opens as a normal web page on a phone or a computer."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do the phones stay together?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "They do not talk to each other. Every phone knows its place in the row and reads the time from its own clock. If a clock is clearly off, the page corrects it with the time from our site."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How many phones can join?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Two to six. With only one, there is a button that shows the whole train on a single screen."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do they all need to open it at the same moment?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The train runs again and again, so latecomers catch the next one."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is there sound?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The engine gets louder as it rolls onto a phone and fades as it leaves. The first phone plays the tune. Each phone has its own sound button."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Who can read it?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Anyone who has the link. The words are kept inside the link itself, after the # sign, and are not uploaded to this site. They are encoded, not encrypted, so keep passwords and private things out of it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does the link expire?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It works for as long as this site is online, and it can be opened as many times as they like."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script src="../assets/stats.js" defer></script>
+</head>
+<body class="studio has-fill wide p-train">
+<a class="skip maker-only" href="#controls">Skip to the maker</a>
+
+<header class="top maker-only">
+  <a class="brand" href="../">Surprise <span>by Link</span></a>
+  <nav aria-label="Main">
+    <a href="../ideas/">All ideas</a>
+    <a href="../about/">About</a>
+  </nav>
+</header>
+
+<main>
+  <div class="maker" id="tool">
+    <div class="side maker-only">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a> / Phone Train</nav>
+      <h1>A birthday train across all your phones</h1>
+      <p class="notice" id="bad-link" hidden>That link looks incomplete, so it could not be opened. Ask the sender to copy it again, or make your own below.</p>
+      <p class="lede">Everyone at the table opens one link and lines the phones up. The train does not stop at the edge of the screen.</p>
+    </div>
+
+    <section class="preview" aria-label="The train, seen on all phones">
+      <div class="sticky">
+      <article class="stage view" id="stage" data-theme="dusk">
+        <canvas class="art" id="art" aria-hidden="true"></canvas><div class="bar" id="bar" role="group" aria-label="This phone" hidden><button type="button" id="swap"></button><span class="pair"><button type="button" id="early" aria-label="Make the train come earlier on this phone">Earlier</button><button type="button" id="late" aria-label="Make the train come later on this phone">Later</button></span></div><div class="pick" id="pick" hidden><p class="p-from" id="p-from"></p><h2>Lay your phones in a row</h2><p>Open this same link on every phone. Counting from the left, which one is this?</p><div id="nums"></div><button type="button" class="btn quiet" id="solo">Only one phone here</button></div>
+        <button type="button" class="mute" id="btn-mute" aria-pressed="false">Sound on</button>
+        <p class="say" id="say" role="status"></p>
+        <div class="end" id="end" hidden><button type="button" class="btn" id="btn-back">Send a train back</button></div>
+        <div class="sr" id="plain" role="status"></div>
+      </article>
+      <p class="recipient-only own-link"><a href="./">Make your own</a></p>
+      </div>
+    </section>
+
+    <form class="controls maker-only" id="controls" autocomplete="off" onsubmit="return false">
+      <div class="fill maker-only">
+        <ol class="fill-tabs" aria-label="Steps"><li><button type="button" data-name="Words"><i>1</i>Words</button></li><li><button type="button" data-name="Phones"><i>2</i>Phones</button></li><li><button type="button" data-name="Send"><i>3</i>Send</button></li></ol>
+        <section class="fill-step" data-name="words">
+          <h2 tabindex="-1">What is the train carrying?</h2>
+          <label class="field main"><span>One word per wagon</span><input type="text" id="f-m" maxlength="60" value="Happy birthday Mia"></label><div class="swift"><button type="button" data-fill="f-m">Welcome home</button><button type="button" data-fill="f-m">Congratulations you did it</button><button type="button" data-fill="f-m">We are getting a dog</button></div><label class="field"><span>Last wagon: who is it from? <i>(optional)</i></span><input type="text" id="f-from" maxlength="20" placeholder="e.g. all of us"></label><p class="hint">Three or four words work best.</p>
+        </section>
+        <section class="fill-step" data-name="phones" hidden>
+          <h2 tabindex="-1">How many phones will be there?</h2>
+          <div class="set"><span aria-hidden="true">Phones in the row</span><div class="chipset" role="radiogroup" aria-label="Phones in the row"><label><input type="radio" name="phones" value="2"><b>2</b></label><label><input type="radio" name="phones" value="3" checked><b>3</b></label><label><input type="radio" name="phones" value="4"><b>4</b></label><label><input type="radio" name="phones" value="5"><b>5</b></label><label><input type="radio" name="phones" value="6"><b>6</b></label></div></div><div class="set"><span aria-hidden="true">Sky</span><div class="named" role="radiogroup" aria-label="Sky"><label><input type="radio" name="look" value="dusk" checked><i class="sw-dusk"></i>Dusk</label><label><input type="radio" name="look" value="night"><i class="sw-night"></i>Night</label><label><input type="radio" name="look" value="day"><i class="sw-day"></i>Morning</label></div></div><p class="hint">Phones of any size can join. A laptop at the end of the row is fine too.</p>
+        </section>
+        <section class="fill-step" data-name="send" hidden>
+          <h2 tabindex="-1">Send the link</h2>
+          <button type="button" class="go" id="btn-copy">Copy link</button>
+          <p class="need"><button type="button" id="btn-need" data-goto="words"></button></p>
+          <p id="copy-status" role="status" aria-live="polite"></p>
+          <div class="also"><a class="play" id="btn-open" target="_blank" rel="noopener">Open it as they will</a><button type="button" class="play" id="btn-share" hidden>Share…</button></div>
+          <label class="field"><span>Your link</span><input type="text" id="link-out" readonly aria-describedby="link-note" placeholder="Write the words first"></label>
+          <p class="hint" id="link-note">Your words are kept inside the link, not on a server, so anyone who has the link can read them.</p>
+        </section>
+        <div class="fill-nav"><button type="button" class="fill-back" hidden>Back</button><button type="button" class="fill-next">Next: <span>Phones</span></button></div>
+      </div>
+    </form>
+  </div>
+
+  <div class="under maker-only">
+    <section>
+      <h2>What is on board?</h2>
+      <div class="lines"><button type="button" data-set='{"f-m":"Happy birthday"}'>Happy birthday</button><button type="button" data-set='{"f-m":"We are having a baby"}'>We are having a baby</button><button type="button" data-set='{"f-m":"Welcome home we missed you"}'>Welcome home</button><button type="button" data-set='{"f-m":"Congratulations you did it"}'>Congratulations, you did it</button><button type="button" data-set='{"f-m":"Dinner is ready come downstairs"}'>Dinner is ready</button></div>
+    </section>
+
+    <section class="band rack" style="--rack:#ffd23f;--rack-ink:#2a1600;--rack-soft:#543a10">
+      <h2>You need at least two people for this.</h2>
+      <ol class="steps wide"><li><b>Load the wagons.</b> One word each. Put a name on the last one if you like.</li><li><b>Send the link to the group.</b> Everyone opens the same one and lays their phone down, edge to edge.</li><li><b>Say which phone is which.</b> Tap 1 on the left, 2 next to it, and so on. All screens count down together. Then it comes.</li></ol>
+    </section>
+
+    <section class="split top-split">
+      <div><h2 class="is-long">For the table, not the couch</h2><ol class="steps "><li><b>A birthday dinner.</b> Send it to the group chat between the main course and the cake.</li><li><b>Kids with their grandparents.</b> Everybody has a phone out anyway. This gives them something to do together.</li><li><b>News for the whole family.</b> The words arrive one wagon at a time, so nobody reads ahead.</li></ol></div>
+      <div><h2 class="is-long">If one phone is late</h2><ol class="steps "><li><b>Watch the countdown.</b> The big number should change on all phones at the same moment.</li><li><b>Tap Earlier or Later.</b> Each tap moves the train on that phone by a tenth of a second. Hold the button to move it faster.</li><li><b>Keep the screens awake.</b> Set the phones upright or flat, all the same way round, and leave the page open.</li></ol></div>
+    </section>
+
+    <section class="faq ">
+      <h2>Before you send it</h2>
+      <div>
+        <details><summary>Is it free?</summary><p>Yes. Make as many as you like. There is no account and nothing to install.</p></details>
+        <details><summary>Does the other person need an app?</summary><p>No. The link opens as a normal web page on a phone or a computer.</p></details>
+        <details><summary>How do the phones stay together?</summary><p>They do not talk to each other. Every phone knows its place in the row and reads the time from its own clock. If a clock is clearly off, the page corrects it with the time from our site.</p></details>
+        <details><summary>How many phones can join?</summary><p>Two to six. With only one, there is a button that shows the whole train on a single screen.</p></details>
+        <details><summary>Do they all need to open it at the same moment?</summary><p>No. The train runs again and again, so latecomers catch the next one.</p></details>
+        <details><summary>Is there sound?</summary><p>Yes. The engine gets louder as it rolls onto a phone and fades as it leaves. The first phone plays the tune. Each phone has its own sound button.</p></details>
+        <details><summary>Who can read it?</summary><p>Anyone who has the link. The words are kept inside the link itself, after the # sign, and are not uploaded to this site. They are encoded, not encrypted, so keep passwords and private things out of it.</p></details>
+        <details><summary>Does the link expire?</summary><p>No. It works for as long as this site is online, and it can be opened as many times as they like.</p></details>
+      </div>
+    </section>
+
+    <section class="more">
+      <h2>Send something else</h2>
+      <div class="more-row">
+      <a class="more-card" href="../foil-card/"><video muted loop playsinline preload="none" poster="../assets/ideas/foil-card.webp" data-src="../assets/ideas/foil-card.mp4" width="720" height="540" aria-hidden="true"></video><b>Foil Card</b><span>Blank paper, until they tilt it to the light.</span></a>
+      <a class="more-card" href="../how-well-do-you-know-me/"><video muted loop playsinline preload="none" poster="../assets/ideas/three-locks.webp" data-src="../assets/ideas/three-locks.mp4" width="720" height="540" aria-hidden="true"></video><b>How Well Do You Know Me?</b><span>Three questions guard one message.</span></a>
+      <a class="more-card" href="../digital-bouquet/"><video muted loop playsinline preload="none" poster="../assets/ideas/rain-bouquet.webp" data-src="../assets/ideas/rain-bouquet.mp4" width="720" height="540" aria-hidden="true"></video><b>Digital Bouquet</b><span>They make it rain and the flowers bloom.</span></a>
+      <a class="more-card" href="../snow-globe/"><video muted loop playsinline preload="none" poster="../assets/ideas/snow-globe.webp" data-src="../assets/ideas/snow-globe.mp4" width="720" height="540" aria-hidden="true"></video><b>Snow Globe</b><span>They shake it and the snow turns into words.</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="bottom maker-only">
+  <span>© 2026 Surprise by Link. Free surprise links to send to someone.</span>
+  <span><a href="../ideas/">All ideas</a> · <a href="../about/">About</a> · <a href="../contact/">Contact</a> · <a href="../privacy/">Privacy</a></span>
+    <span>Cards in other languages: <a href="../fr/carte-anniversaire-virtuelle/" lang="fr" hreflang="fr">Carte d’anniversaire virtuelle</a> · <a href="../de/digitale-geburtstagskarte/" lang="de" hreflang="de">Digitale Geburtstagskarte</a> · <a href="../es/tarjeta-de-cumpleanos-virtual/" lang="es" hreflang="es">Tarjeta de cumpleaños virtual</a></span>
+</footer>
+
+<script src="../assets/link.js"></script>
+<script src="../assets/idea.js"></script>
+<script src="../assets/motion.js"></script>
+<script src="../assets/play.js"></script>
+<script src="../assets/hear.js"></script>
+<script src="tool.js"></script>
+<script src="../assets/studio.js"></script>
+<script src="../assets/fill.js"></script>
+</body>
+</html>

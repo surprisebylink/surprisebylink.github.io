@@ -1,0 +1,18 @@
+/* One train over all phones */
+.p-train { --deep: #1d1745; --pop: #ffd23f; --pop-ink: #2a1600; --soft: #d3cdf0; }
+.p-train .fill { --act: #6a3f8f; }
+.studio .stage.view { --stage: #1a1f52; } body:not(.is-recipient).p-train .view { --say: #1d1745; }
+.studio.p-train:not(.is-recipient) .preview .stage.view { background: #e9e4f2; }
+.is-recipient .view .say { top: 66px; font-size: clamp(1.15rem, 5cqw, 1.7rem); }
+.pick { position: absolute; z-index: 4; inset: 0; display: grid; align-content: center; justify-items: center; gap: 14px; padding: 56px 20px 64px; text-align: center; background: rgb(20 18 58 / .86); overflow-y: auto; }
+.pick p { margin: 0; max-width: 32ch; font-size: 1.08rem; line-height: 1.4; } .pick .p-from { font-weight: 700; overflow-wrap: anywhere; }
+.pick h2 { margin: 0; max-width: 12ch; font: 800 clamp(2rem, min(10cqw, 8cqh), 3.6rem)/.95 var(--font-ui); letter-spacing: -.05em; text-wrap: balance; }
+.pick #nums { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.num { min-width: 66px; min-height: 66px; border: 0; border-radius: 16px; background: #ffd23f; color: #1a1f52; font: 800 1.7rem var(--font-ui); cursor: pointer; } .num:hover { background: #fff; } .num:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.bar { position: absolute; z-index: 4; top: 10px; left: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; max-width: calc(100% - 130px); font-weight: 700; } .pair { display: inline-flex; gap: 6px; } .bar #swap { text-decoration: underline; text-underline-offset: 4px; }
+.bar button { min-height: 44px; padding: 0 13px; border: 0; border-radius: 999px; background: rgb(0 0 0 / .3); color: #fff; font: 600 .95rem var(--font-ui); cursor: pointer; } .bar button:focus-visible { outline: 3px solid #fff; }
+.p-train .lines { --line: #cdb8f5; --line-bg: #ffd23f; --line-on: #2a1600; }
+.sw-dusk { background: linear-gradient(#1a1f52, #6a3f8f 55%, #ff8f6b); } .sw-night { background: linear-gradient(#071233, #2f6a9e); } .sw-day { background: linear-gradient(#2f8fd8, #7cc6f2 55%, #fbe6b0); }
+@container (max-height: 460px) { .pick { gap: 8px; padding: 14px 20px 56px; } .pick h2 { max-width: none; font-size: 1.8rem; } .pick p { max-width: 70ch; font-size: 1rem; } .num { min-height: 52px; } }
+@media (max-width: 900px) { .studio.p-train:not(.is-recipient) .preview .stage.view { height: 440px; min-height: 440px; } }
+@container (max-width: 430px) { .is-recipient .view .say { top: 114px; } }
