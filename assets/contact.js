@@ -3,7 +3,7 @@
    While it is empty, the publish script leaves the contact page and its links out. */
 (function () {
   'use strict';
-  var KEY = '58bc8987-9639-43f6-8f02-144655c6ac6f';
+  var KEY = '3d1c5079-d176-4743-9a92-bd0934798080';
   var form = document.getElementById('contact'), out = document.getElementById('contact-status'), button = form.querySelector('button');
   function say(text) { out.textContent = text; }
   if (!KEY) { button.disabled = true; say('This form is not connected yet.'); }
