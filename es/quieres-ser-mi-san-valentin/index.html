@@ -22,11 +22,13 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Un sobre cerrado">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#e2203c">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/site.css">
 <link rel="stylesheet" href="../../will-you-be-my-valentine/tool.css">
+<link rel="stylesheet" href="../../will-you-be-my-valentine/studio.css">
+<link rel="stylesheet" href="../../assets/fill.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -130,34 +132,52 @@
 </script>
 <script src="../../assets/stats.js" defer></script>
 </head>
-<body>
-<a class="skip maker-only" href="#tool">Ir a crear el enlace</a>
+<body class="studio has-fill p-valentine long-title">
+<a class="skip maker-only" href="#f-q">Ir a crear el enlace</a>
 
-<header class="site-header maker-only">
-  <div class="wrap">
-    <a class="brand" href="../../">Surprise <span>by Link</span></a>
-    <nav class="site-nav is-abroad" aria-label="Principal">
-      <a href="../../ideas/" hreflang="en">Todas las ideas</a>
-      <details class="lang"><summary aria-label="Language: Español">Español</summary><ul><li><a href="../../will-you-be-my-valentine/" lang="en" hreflang="en">English</a></li><li><a href="../../fr/veux-tu-etre-ma-valentine/" lang="fr" hreflang="fr">Français</a></li><li><a href="../../de/willst-du-mein-valentin-sein/" lang="de" hreflang="de">Deutsch</a></li></ul></details>
-    </nav>
-  </div>
+<header class="top maker-only">
+  <a class="brand" href="../../">Surprise <span>by Link</span></a>
+  <nav aria-label="Principal">
+    <a href="../../ideas/" hreflang="en">Todas las ideas</a>
+    <details class="lang"><summary aria-label="Language: Español">Español</summary><ul><li><a href="../../will-you-be-my-valentine/" lang="en" hreflang="en">English</a></li><li><a href="../../fr/veux-tu-etre-ma-valentine/" lang="fr" hreflang="fr">Français</a></li><li><a href="../../de/willst-du-mein-valentin-sein/" lang="de" hreflang="de">Deutsch</a></li></ul></details>
+  </nav>
 </header>
 
 <main>
-  <div class="maker" id="tool">
-    <div class="side maker-only">
-      <nav class="breadcrumb" aria-label="Ruta"><a href="../../">Inicio</a> / ¿Quieres ser mi San Valentín?</nav>
+  <form id="controls" autocomplete="off" onsubmit="return false">
+  <article class="vcard theme-rose" id="card" aria-label="La tarjeta">
+    <div class="intro maker-only">
+      <nav class="crumb" aria-label="Ruta"><a href="../../">Inicio</a> / ¿Quieres ser mi San Valentín?</nav>
       <h1>¿Quieres ser mi San Valentín? Pregúntaselo con un enlace</h1>
-      <p class="lede">Escribe la pregunta, copia el enlace y mándalo por WhatsApp. Abre el sobre, lee tu pregunta y, si intenta decir que no, el botón se le escapa. Gratis y sin registro.</p>
       <p class="notice" id="bad-link" hidden>Ese enlace está incompleto y no se pudo abrir. Pide que te lo copien otra vez, o haz el tuyo aquí abajo.</p>
+      <div class="fill maker-only">
+        <ol class="fill-tabs" aria-label="Pasos"><li><button type="button" data-name="Pregunta"><i>1</i>Pregunta</button></li><li><button type="button" data-name="Después del sí"><i>2</i>Después del sí</button></li><li><button type="button" data-name="Estilo"><i>3</i>Estilo</button></li><li><button type="button" data-name="Enviar"><i>4</i>Enviar</button></li></ol>
+        <section class="fill-step" data-name="write" data-scene="ask">
+          <h2 tabindex="-1">¿Qué quieres preguntar?</h2>
+          <label class="field main"><span>La pregunta</span><input type="text" id="f-q" maxlength="80" value="¿Quieres ser mi San Valentín?"></label><div class="swift"><button type="button" data-fill="f-q">¿Quieres ser mi novia?</button><button type="button" data-fill="f-q">¿Quieres ser mi novio?</button><button type="button" data-fill="f-q">¿Quieres salir conmigo?</button></div><div class="two"><label class="field"><span>Su nombre <i>(opcional)</i></span><input type="text" id="f-to" maxlength="24" placeholder="p. ej. Sofi" autocapitalize="words"></label><label class="field"><span>Tu nombre <i>(opcional)</i></span><input type="text" id="f-from" maxlength="24" placeholder="p. ej. Diego" autocapitalize="words"></label></div>
+        </section>
+        <section class="fill-step" data-name="after" data-scene="yes" hidden>
+          <h2 tabindex="-1">¿Qué verá después del sí?</h2>
+          <label class="field main"><span>Mensaje cuando diga que sí <i>(opcional)</i></span><textarea class="grow" id="f-yes" maxlength="140" placeholder="p. ej. Sabía que ibas a decir que sí." rows="2"></textarea></label><label class="field"><span>El plan <i>(opcional)</i></span><input type="text" id="f-plan" maxlength="80" placeholder="p. ej. ¿Cenamos el sábado a las 8?"></label>
+        </section>
+        <section class="fill-step" data-name="style" data-scene="ask" hidden>
+          <h2 tabindex="-1">Elige un estilo</h2>
+          <div class="set"><span aria-hidden="true">Color</span><div class="named" role="radiogroup" aria-label="Color"><label><input type="radio" name="theme" value="rose" checked><i class="sw sw-rose"></i>Rojo</label><label><input type="radio" name="theme" value="berry"><i class="sw sw-berry"></i>Frambuesa</label><label><input type="radio" name="theme" value="peach"><i class="sw sw-peach"></i>Durazno</label><label><input type="radio" name="theme" value="night"><i class="sw sw-night"></i>Medianoche</label></div></div><div class="set"><span aria-hidden="true">El botón No</span><div class="chipset " role="radiogroup" aria-label="El botón No"><label><input type="radio" name="no" value="run" checked><b>Se escapa</b></label><label><input type="radio" name="no" value="shrink"><b>El Sí crece</b></label><label><input type="radio" name="no" value="plain"><b>No normal</b></label></div></div><p class="hint" id="no-hint"></p>
+        </section>
+        <section class="fill-step" data-name="send" data-scene="env" hidden>
+          <h2 tabindex="-1">Manda el enlace</h2>
+          <button type="button" class="go" id="btn-copy">Copiar enlace</button>
+          <p id="copy-status" role="status" aria-live="polite"></p>
+          <div class="also"><button type="button" class="play" id="btn-replay" data-play>Probar aquí</button><a class="play" id="btn-open" href="#" target="_blank" rel="noopener">Ver como lo verá</a><button type="button" class="play" id="btn-share" hidden>Compartir…</button></div>
+          <label class="field"><span>Tu enlace</span><input type="text" id="link-out" readonly aria-describedby="link-note"></label>
+          <p class="hint" id="link-note">El enlace cambia mientras escribes. Tus palabras van dentro del enlace, no en un servidor, así que cualquiera que lo tenga puede leerlas.</p>
+        </section>
+        <div class="fill-nav"><button type="button" class="fill-back" hidden>Atrás</button><button type="button" class="fill-next">Sigue: <span>Después del sí</span></button></div>
+      </div>
+      <button type="button" id="btn-reset" hidden></button>
     </div>
 
-    <section class="preview" aria-label="La tarjeta">
-      <div class="sticky">
-      <article class="stage vcard theme-rose" id="card">
-        <svg class="stage-heart" viewBox="0 0 64 58" aria-hidden="true"><path d="M32 56S4 39.500 4 19.500C4 10.400 11 4 19 4c5.400 0 10.200 2.800 13 7.200C34.800 6.800 39.600 4 45 4c8 0 15 6.400 15 15.500C60 39.500 32 56 32 56z"/></svg>
-
-        <div class="v-pane" id="pane-env" hidden>
+    <div class="v-pane" id="pane-env" hidden>
           <button type="button" class="env" id="env-open" aria-label="Abrir el sobre">
             <span class="env-back"></span><span class="env-letter"></span><span class="env-front"></span><span class="env-flap"></span>
             <span class="env-seal"><i class="seal"><svg viewBox="0 0 64 58" aria-hidden="true"><path d="M32 56S4 39.500 4 19.500C4 10.400 11 4 19 4c5.400 0 10.200 2.800 13 7.200C34.800 6.800 39.600 4 45 4c8 0 15 6.400 15 15.500C60 39.500 32 56 32 56z"/></svg></i></span>
@@ -166,30 +186,30 @@
           <p class="env-cta" id="env-cta" aria-hidden="true">Toca para abrir</p>
         </div>
 
-        <div class="v-pane" id="pane-ask">
-          <div class="sheet">
-            <p class="v-to" id="v-to"></p>
-            <h2 class="v-q" id="v-q" tabindex="-1">¿Quieres ser mi San Valentín?</h2>
-            <p class="v-from" id="v-from"></p>
-            <div class="v-btns" id="v-btns">
-              <button type="button" class="v-btn v-yes" id="v-yes">¡Sí!</button>
-              <span class="no-slot" id="no-slot"><button type="button" class="v-btn v-no" id="v-no">No</button></span>
-            </div>
-            <p class="v-hint" id="v-hint" role="status" aria-live="polite"></p>
-          </div>
+    <div class="v-pane" id="pane-ask">
+      <div class="sheet">
+        <p class="v-to" id="v-to"></p>
+        <h2 class="v-q" id="v-q" tabindex="-1">¿Quieres ser mi San Valentín?</h2>
+        <p class="v-from" id="v-from"></p>
+        <div class="v-btns" id="v-btns">
+          <button type="button" class="v-btn v-yes" id="v-yes">¡Sí!</button>
+          <span class="no-slot" id="no-slot"><button type="button" class="v-btn v-no" id="v-no">No</button></span>
         </div>
+        <p class="v-hint" id="v-hint" role="status" aria-live="polite"></p>
+      </div>
+    </div>
 
-        <div class="v-pane" id="pane-yes" hidden>
-          <div class="sheet">
-            <h2 class="v-q" id="v-yes-title" tabindex="-1">¡Dijiste que sí!</h2>
-            <p class="v-msg" id="v-yes-msg"></p>
-            <p class="v-plan" id="v-plan" hidden></p>
-            <div class="v-btns"><button type="button" class="v-btn v-yes" id="v-tell">Avisarle</button></div>
-            <p class="v-hint" id="v-tell-note">Esta página no envía tu respuesta. Toca el botón para mandársela tú.</p>
-          </div>
-        </div>
+    <div class="v-pane" id="pane-yes" hidden>
+      <div class="sheet">
+        <h2 class="v-q" id="v-yes-title" tabindex="-1">¡Dijiste que sí!</h2>
+        <p class="v-msg" id="v-yes-msg"></p>
+        <p class="v-plan" id="v-plan" hidden></p>
+        <div class="v-btns"><button type="button" class="v-btn v-yes" id="v-tell">Avisarle</button></div>
+        <p class="v-hint" id="v-tell-note">Esta página no envía tu respuesta. Toca el botón para mandársela tú.</p>
+      </div>
+    </div>
 
-        <div class="v-pane" id="pane-no" hidden>
+    <div class="v-pane" id="pane-no" hidden>
           <div class="sheet">
             <h2 class="v-q" id="v-no-title" tabindex="-1">Sin rencores.</h2>
             <p class="v-msg">Gracias por la sinceridad. Para eso hace falta más valor que para tocar el Sí.</p>
@@ -197,155 +217,97 @@
           </div>
         </div>
 
-        <div class="wipe" id="wipe" aria-hidden="true"></div>
-        <div class="v-hearts" id="v-hearts" aria-hidden="true"></div>
-      </article>
-      <p class="recipient-only own-link"><a href="./">Haz tu propio enlace como este</a></p>
-      <p class="preview-tools maker-only"><button type="button" class="linklike" id="btn-replay">Ver desde el sobre</button><button type="button" class="linklike" id="btn-reset">Reiniciar</button></p>
-      </div>
-    </section>
-
-    <form class="controls maker-only" id="controls" autocomplete="off" onsubmit="return false">
-      <fieldset>
-        <legend>¿Para quién es?</legend>
-        <div class="row2">
-          <label class="field">
-            <span>Su nombre <i>(opcional)</i></span>
-            <input type="text" id="f-to" maxlength="24" placeholder="p. ej. Sofi" autocapitalize="words">
-          </label>
-          <label class="field">
-            <span>Tu nombre <i>(opcional)</i></span>
-            <input type="text" id="f-from" maxlength="24" placeholder="p. ej. Diego" autocapitalize="words">
-          </label>
-        </div>
-        <label class="field">
-          <span>La pregunta</span>
-          <input type="text" id="f-q" maxlength="80" value="¿Quieres ser mi San Valentín?">
-        </label>
-        <div class="ideas" id="ideas" role="group" aria-label="Otras preguntas">
-          <button type="button">¿Quieres ser mi novia?</button>
-          <button type="button">¿Quieres ser mi novio?</button>
-          <button type="button">¿Quieres salir conmigo?</button>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>Ponle tu toque</legend>
-        <div class="field">
-          <span id="lbl-no">El botón No</span>
-          <div class="chips" role="radiogroup" aria-labelledby="lbl-no">
-            <label><input type="radio" name="no" value="run" checked><b>Se escapa</b></label>
-            <label><input type="radio" name="no" value="shrink"><b>El Sí crece</b></label>
-            <label><input type="radio" name="no" value="plain"><b>No normal</b></label>
-          </div>
-          <p class="hint" id="no-hint"></p>
-        </div>
-
-        <div class="field">
-          <span id="lbl-theme">Color</span>
-          <div class="swatches" role="radiogroup" aria-labelledby="lbl-theme">
-            <label><input type="radio" name="theme" value="rose" checked><span><i class="sw sw-rose"></i>Rojo</span></label>
-            <label><input type="radio" name="theme" value="berry"><span><i class="sw sw-berry"></i>Frambuesa</span></label>
-            <label><input type="radio" name="theme" value="peach"><span><i class="sw sw-peach"></i>Durazno</span></label>
-            <label><input type="radio" name="theme" value="night"><span><i class="sw sw-night"></i>Medianoche</span></label>
-          </div>
-        </div>
-
-        <label class="field">
-          <span>Mensaje cuando diga que sí <i>(opcional)</i></span>
-          <textarea id="f-yes" maxlength="140" rows="2" placeholder="p. ej. Sabía que ibas a decir que sí."></textarea>
-        </label>
-        <label class="field">
-          <span>El plan <i>(opcional)</i></span>
-          <input type="text" id="f-plan" maxlength="80" placeholder="p. ej. ¿Cenamos el sábado a las 8?">
-        </label>
-      </fieldset>
-
-      <fieldset>
-        <legend>Manda el enlace</legend>
-        <label class="field">
-          <span>Tu enlace</span>
-          <input type="text" id="link-out" readonly aria-describedby="link-note">
-        </label>
-        <div class="actions">
-          <button type="button" class="btn btn-primary" id="btn-copy">Copiar enlace</button>
-          <button type="button" class="btn" id="btn-share" hidden>Compartir…</button>
-          <a class="btn" id="btn-open" href="#" target="_blank" rel="noopener">Ver como lo verá</a>
-        </div>
-        <p class="hint" id="copy-status" role="status" aria-live="polite"></p>
-        <p class="hint" id="link-note">El enlace cambia mientras escribes. Tus palabras van dentro del enlace, no en un servidor, así que cualquiera que lo tenga puede leerlas.</p>
-      </fieldset>
-    </form>
-  </div>
+    <div class="wipe" id="wipe" aria-hidden="true"></div>
+    <div class="v-hearts" id="v-hearts" aria-hidden="true"></div>
+    <p class="recipient-only own-link"><a href="./">Haz tu propio enlace como este</a></p>
+  </article>
+  </form>
 
   <!-- Ad slot placeholder: one unit below the tool, only on the maker view, never on the page the recipient sees. Leave empty until an ad account is approved. -->
 
-  <div class="wrap read maker-only">
-    <section>
-    <h2>Cómo funciona</h2>
-    <ol>
-      <li><b>Escribe la pregunta.</b> Pon los dos nombres, o déjalos en blanco y que adivine quién fue.</li>
-      <li><b>Elige el botón No.</b> Puede escaparse, hacer crecer el Sí o quedarse quieto.</li>
-      <li><b>Manda el enlace.</b> Pégalo en WhatsApp o en cualquier chat. Primero ve un sobre cerrado y después tu pregunta.</li>
-    </ol>
+  <div class="under maker-only">
+    <section class="arrive">
+      <div>
+        <h2>Cómo funciona</h2>
+        <ol><li><b>Escribe la pregunta.</b> Pon los dos nombres, o déjalos en blanco y que adivine quién fue.</li><li><b>Elige el botón No.</b> Puede escaparse, hacer crecer el Sí o quedarse quieto.</li><li><b>Manda el enlace.</b> Pégalo en WhatsApp o en cualquier chat. Primero ve un sobre cerrado y después tu pregunta.</li></ol>
+      </div>
+      <div class="chat" aria-hidden="true">
+        <p class="bub me">¿tienes un minuto?</p>
+        <div class="bub me link"><img src="../../assets/og/will-you-be-my-valentine.jpg" width="1200" height="630" alt="" loading="lazy"><b>Tengo una pregunta para ti</b><span>Alguien te mandó una pregunta. Toca para abrirla.</span></div>
+        <p class="bub you">espera, ¿qué es esto?</p>
+        <p class="bub you">¡Dije que SÍ! 💘</p>
+      </div>
     </section>
-    <section>
-    <h2>Tres tipos de botón No</h2>
-    <div class="kinds"><div>
-    <h3>Se escapa</h3>
-    <p>El botón brinca cuando el dedo o el cursor se acerca. Después de unos intentos se rinde y se queda quieto, para que la respuesta sea de verdad.</p>
-    </div><div>
-    <h3>El Sí crece</h3>
-    <p>Con cada toque en No, el Sí se hace más grande y el No empieza a dudar. El quinto toque ya vale como un no.</p>
-    </div><div>
-    <h3>No normal</h3>
-    <p>Sin trucos. Va bien para una primera cita o para alguien que prefiere que le pregunten directo.</p>
-    </div></div>
+
+    <section class="nokinds">
+      <h2>Tres tipos de botón No</h2>
+      <div class="kinds3">
+        <div class="kind k-run" data-kind="run">
+          <div class="play-area"><i class="yes" aria-hidden="true">¡Sí!</i><button type="button" class="demo-no" data-no="No" data-end="Bueno, es un no.">No</button></div>
+          <h3>Se escapa</h3>
+          <p>El botón brinca cuando el dedo o el cursor se acerca. Después de unos intentos se rinde y se queda quieto, para que la respuesta sea de verdad.</p>
+          <button type="button" class="use" data-goto="style">Usar este</button>
+        </div>
+        <div class="kind k-shrink" data-kind="shrink">
+          <div class="play-area"><i class="yes" aria-hidden="true">¡Sí!</i><button type="button" class="demo-no" data-no="No" data-end="Bueno, es un no.">No</button></div>
+          <h3>El Sí crece</h3>
+          <p>Con cada toque en No, el Sí se hace más grande y el No empieza a dudar. El quinto toque ya vale como un no.</p>
+          <button type="button" class="use" data-goto="style">Usar este</button>
+        </div>
+        <div class="kind k-plain" data-kind="plain">
+          <div class="play-area"><i class="yes" aria-hidden="true">¡Sí!</i><button type="button" class="demo-no" data-no="No" data-end="Bueno, es un no.">No</button></div>
+          <h3>No normal</h3>
+          <p>Sin trucos. Va bien para una primera cita o para alguien que prefiere que le pregunten directo.</p>
+          <button type="button" class="use" data-goto="style">Usar este</button>
+        </div>
+      </div>
     </section>
-    <section class="tips"><div>
-    <h2>Qué escribir</h2>
-    <ul>
-      <li><b>Usa el apodo de siempre.</b> Dice más que el nombre completo.</li>
-      <li><b>Agrega el plan.</b> «¿Tacos el viernes?» convierte la pregunta en una cita.</li>
-      <li><b>¿Ya andan juntos?</b> Prueba con «¿Quieres ser mi San Valentín otra vez?».</li>
-      <li><b>¿Todavía no?</b> Cambia la pregunta por «¿Quieres ser mi novia?» o «¿Quieres ser mi novio?».</li>
-      <li><b>¿Están lejos?</b> Pon la hora de la videollamada en el plan.</li>
-    </ul>
-    </div><div>
-    <h2>Cuándo mandarlo</h2>
-    <p>Mándalo cuando tenga un minuto para jugar con él, no a media junta. Si vas a reservar mesa para el 14 de febrero, pregunta unos días antes y deja el plan abierto.</p>
-    </div></section>
-    <section>
-    <h2>Preguntas frecuentes</h2>
-    <details><summary>¿Es gratis?</summary><p>Sí. Puedes hacer todos los enlaces que quieras, sin crear una cuenta y sin instalar nada.</p></details>
-    <details><summary>¿Se puede mandar por WhatsApp?</summary><p>Sí. Copia el enlace y pégalo en WhatsApp, Instagram, Messenger, un SMS o un correo. Se abre como una página normal en cualquier celular o computadora.</p></details>
-    <details><summary>¿Me avisa cuando responda?</summary><p>No. La página no envía nada, así que la respuesta se queda en su pantalla. Si dice que sí, un botón le ayuda a mandarte el mensaje.</p></details>
-    <details><summary>¿De verdad puede decir que no?</summary><p>Sí. El botón No se escapa o se hace chiquito unas cuantas veces, pero al final siempre funciona. Si prefieres preguntar sin juegos, elige el No normal.</p></details>
-    <details><summary>¿Sirve para pedirle que sea mi novia o mi novio?</summary><p>Sí. Cambia la pregunta por «¿Quieres ser mi novia?», «¿Quieres ser mi novio?» o la que tú quieras. Lo demás funciona igual en cualquier fecha del año.</p></details>
-    <details><summary>¿Dónde se guardan los nombres y el mensaje?</summary><p>Dentro del mismo enlace, en la parte que va después del signo #. No se suben a este sitio. Cualquiera que tenga el enlace puede leerlos, así que mándalo solo a esa persona.</p></details>
-    <details><summary>¿El enlace caduca?</summary><p>No. No tiene fecha límite y se puede abrir las veces que quieras.</p></details>
+
+    <section class="lines">
+      <h2>¿No sabes qué poner?</h2>
+      <div id="ideas" role="group" aria-label="Qué escribir">
+        <button type="button">¿Quieres ser mi San Valentín?</button><button type="button">¿Quieres ser mi novia?</button><button type="button">¿Quieres ser mi novio?</button><button type="button">¿Quieres salir conmigo?</button>
+      </div>
+      <div class="notes">
+        <p><b>Usa el apodo de siempre.</b> Dice más que el nombre completo.</p><p><b>Agrega el plan.</b> «¿Tacos el viernes?» convierte la pregunta en una cita.</p><p><b>¿Ya andan juntos?</b> Prueba con «¿Quieres ser mi San Valentín otra vez?».</p><p><b>¿Todavía no?</b> Cambia la pregunta por «¿Quieres ser mi novia?» o «¿Quieres ser mi novio?».</p><p><b>¿Están lejos?</b> Pon la hora de la videollamada en el plan.</p>
+        <p><b>Cuándo mandarlo</b> Mándalo cuando tenga un minuto para jugar con él, no a media junta. Si vas a reservar mesa para el 14 de febrero, pregunta unos días antes y deja el plan abierto.</p>
+      </div>
     </section>
-    <section>
-    <h2>Más sorpresas</h2>
-    <ul class="more-links">
-      <li><a href="../../es/tarjeta-de-cumpleanos-virtual/">Tarjeta de cumpleaños virtual</a>: su nombre toca la canción de cumpleaños.</li>
-      <li><a href="../../digital-valentine-card/" hreflang="en">Digital Valentine Card</a> (en inglés): escribe a mano y tu letra se convierte en una pista de esquí.</li>
-      <li><a href="../../digital-scratch-card/" hreflang="en">Digital Scratch Card</a> (en inglés): esconde un mensaje para rascar.</li>
-    </ul>
+
+    <section class="faq ">
+      <h2>Preguntas frecuentes</h2>
+      <div>
+        <details><summary>¿Es gratis?</summary><p>Sí. Puedes hacer todos los enlaces que quieras, sin crear una cuenta y sin instalar nada.</p></details>
+        <details><summary>¿Se puede mandar por WhatsApp?</summary><p>Sí. Copia el enlace y pégalo en WhatsApp, Instagram, Messenger, un SMS o un correo. Se abre como una página normal en cualquier celular o computadora.</p></details>
+        <details><summary>¿Me avisa cuando responda?</summary><p>No. La página no envía nada, así que la respuesta se queda en su pantalla. Si dice que sí, un botón le ayuda a mandarte el mensaje.</p></details>
+        <details><summary>¿De verdad puede decir que no?</summary><p>Sí. El botón No se escapa o se hace chiquito unas cuantas veces, pero al final siempre funciona. Si prefieres preguntar sin juegos, elige el No normal.</p></details>
+        <details><summary>¿Sirve para pedirle que sea mi novia o mi novio?</summary><p>Sí. Cambia la pregunta por «¿Quieres ser mi novia?», «¿Quieres ser mi novio?» o la que tú quieras. Lo demás funciona igual en cualquier fecha del año.</p></details>
+        <details><summary>¿Dónde se guardan los nombres y el mensaje?</summary><p>Dentro del mismo enlace, en la parte que va después del signo #. No se suben a este sitio. Cualquiera que tenga el enlace puede leerlos, así que mándalo solo a esa persona.</p></details>
+        <details><summary>¿El enlace caduca?</summary><p>No. No tiene fecha límite y se puede abrir las veces que quieras.</p></details>
+      </div>
+    </section>
+
+    <section class="more">
+      <h2>Más sorpresas</h2>
+      <div class="more-row">
+      <a class="more-card" href="../../es/tarjeta-de-cumpleanos-virtual/"><video muted loop playsinline preload="none" poster="../../assets/clips/birthday.webp" data-src="../../assets/clips/birthday.mp4" width="720" height="540" aria-hidden="true"></video><b>Tarjeta de cumpleaños virtual</b><span>Su nombre toca la canción de cumpleaños.</span></a>
+      <a class="more-card" href="../../digital-valentine-card/" hreflang="en"><video muted loop playsinline preload="none" poster="../../assets/clips/trail.webp" data-src="../../assets/clips/trail.mp4" width="720" height="540" aria-hidden="true"></video><b>Digital Valentine Card</b><span>(en inglés) escribe a mano y tu letra se convierte en una pista de esquí.</span></a>
+      <a class="more-card" href="../../digital-scratch-card/" hreflang="en"><video muted loop playsinline preload="none" poster="../../assets/clips/scratch.webp" data-src="../../assets/clips/scratch.mp4" width="720" height="540" aria-hidden="true"></video><b>Digital Scratch Card</b><span>(en inglés) esconde un mensaje para rascar.</span></a>
+      </div>
     </section>
   </div>
 </main>
 
-<footer class="site-footer maker-only">
-  <div class="wrap">
-    <span>© 2026 Surprise by Link. Enlaces sorpresa gratis.</span>
-    <span><a href="../../ideas/" hreflang="en">Todas las ideas</a> · <a href="../../about/" hreflang="en">Acerca de</a> · <a href="../../contact/" hreflang="en">Contacto</a> · <a href="../../privacy/" hreflang="en">Privacidad</a></span>
-  </div>
+<footer class="bottom maker-only">
+  <span>© 2026 Surprise by Link. Enlaces sorpresa gratis.</span>
+  <span><a href="../../ideas/" hreflang="en">Todas las ideas</a> · <a href="../../about/" hreflang="en">Acerca de</a> · <a href="../../contact/" hreflang="en">Contacto</a> · <a href="../../privacy/" hreflang="en">Privacidad</a></span>
 </footer>
 
 <script src="../../assets/link.js"></script>
 <script src="../../assets/motion.js"></script>
 <script>window.CARD_TEXT = {"q": "¿Quieres ser mi San Valentín?", "run": ["No", "¿En serio?", "¿De verdad?", "Piénsalo bien", "Última oportunidad", "Casi me atrapas", "Ya, no me muevo"], "shrink": ["No", "¿En serio?", "¿De verdad?", "¿Por favorcito?", "¿Última palabra?"], "hintRun": "El botón No se escapa las primeras veces y luego se queda quieto.", "hintShrink": "Cada toque en No hace más grande el Sí. El quinto toque ya cuenta como un no.", "hintPlain": "Sin trucos. Un toque en No es un no.", "forName": "Para @", "forYou": "Para ti", "open": "Abrir el sobre", "openFor": "Abrir el sobre para @", "from": "De @", "yay": "¡Dijiste que sí!", "yayName": "¡Dijiste que sí, @!", "made": "Acabas de alegrarle el día a alguien.", "madeName": "Le acabas de alegrar el día a @.", "tell": "Avisarle", "tellName": "Avisarle a @", "tellNote": "Esta página no envía tu respuesta. Toca el botón para mandársela tú.", "stopped": "El botón No ya no se escapa. Ahora sí funciona.", "oneMore": "Un toque más en No y ya cuenta.", "said": "¡Dije que SÍ! 💘", "saidPlan": "¡Dije que SÍ! 💘 @ Me encanta el plan.", "told": "Copiado: «@». Pégalo en un mensaje.", "toldName": "Copiado: «@». Pégalo en un mensaje para #.", "toldBad": "No se pudo copiar. Mándale un mensaje que diga: @", "copied": "Enlace copiado. Pégalo en un mensaje.", "copyBad": "No se pudo copiar. Selecciona el enlace de arriba y cópialo a mano.", "title": "Tengo una pregunta para ti", "share": "Tengo una pregunta para ti."};</script>
 <script src="../../will-you-be-my-valentine/tool.js"></script>
+<script src="../../will-you-be-my-valentine/studio.js"></script>
+<script src="../../assets/fill.js"></script>
 </body>
 </html>

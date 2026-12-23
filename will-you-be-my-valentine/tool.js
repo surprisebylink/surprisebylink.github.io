@@ -12,6 +12,7 @@
   var THEMES = ['rose', 'berry', 'peach', 'night'];
   var NO_MODES = ['run', 'shrink', 'plain'];
   /* Every word the script writes. A page in another language sets window.CARD_TEXT before this file loads. "@" stands for a name. */
+  var studioCopy = document.body.classList.contains('studio');
   var T = Object.assign({
     q: 'Will you be my Valentine?',
     run: ['No', 'Are you sure?', 'Really sure?', 'Think again', 'Last chance', 'Almost had it', 'Okay, I will hold still'],
@@ -25,7 +26,7 @@
     stopped: 'The No button has stopped running. It works now.', oneMore: 'One more tap on No and it counts.',
     said: 'I said YES! \uD83D\uDC98', saidPlan: 'I said YES! \uD83D\uDC98 @ Sounds perfect.',
     told: 'Copied: \u201C@\u201D. Paste it in a message.', toldName: 'Copied: \u201C@\u201D. Paste it in a message to #.', toldBad: 'Could not copy. Send a message that says: @',
-    copied: 'Link copied. Paste it into a message.', copyBad: 'Could not copy. Select the link above and copy it by hand.',
+    copied: 'Link copied. Paste it into a message.', copyBad: studioCopy ? 'Could not copy. Select this link and copy it by hand.' : 'Could not copy. Select the link above and copy it by hand.',
     title: 'A question for you', share: 'I have a question for you.'
   }, window.CARD_TEXT);
   var say = function (line, name) { return line.split('@').join(name); };
@@ -63,6 +64,39 @@
   var isRecipient = false;
   var tries = 0;
 
+  /* Pages with <body class="studio"> are edited on the letter itself: the maker sees one part of the surprise at a time. */
+  var studio = document.body.classList.contains('studio');
+  var scene = 'ask';
+  function making() { return studio && !isRecipient; }
+  function edit(on) {
+    if (!studio) return;
+    document.body.classList.toggle('is-editing', on && !isRecipient);
+    if (on) fit();
+  }
+  /* Text boxes on the letter grow with the words. */
+  function fit() {
+    if (!making()) return;
+    ['f-yes'].forEach(function (id) {
+      var el = $(id);
+      el.style.height = 'auto';
+      if (el.scrollHeight) el.style.height = el.scrollHeight + 'px';
+    });
+  }
+  function mood() {
+    if (!hearts) return;
+    if (making() && scene === 'env') hearts.rest();
+    else hearts.drift();
+  }
+  /* While the maker is open, the hearts keep to the letter's side of the page, clear of the words. */
+  function area() {
+    var w = card.clientWidth, h = card.clientHeight;
+    if (!making()) return null;
+    var c = card.getBoundingClientRect(), i = document.querySelector('.intro').getBoundingClientRect();
+    if (window.innerWidth <= 900) return [0, i.bottom - c.top - 6, w, h];
+    return [i.right - c.left, 66, w, h];
+  }
+  function go(name) { scene = name; resetCard(); edit(true); mood(); }
+
   /* ---------- data ---------- */
 
   function normalize(raw) {
@@ -97,6 +131,9 @@
   function show(name) {
     Object.keys(panes).forEach(function (k) { panes[k].hidden = k !== name; });
     card.classList.toggle('is-yes', name === 'yes');
+    if (studio) {
+      document.body.dataset.scene = name;
+    }
   }
 
   /* Every timer and animation goes through these two, so a reset can stop them all. */
@@ -173,7 +210,9 @@
     if (env.classList.contains('is-open')) return;
     env.classList.add('is-open');
     env.style.transform = '';
-    if (reduceMotion) { show('ask'); $('v-q').focus({ preventScroll: true }); return; }
+    edit(false);
+    if (making()) scene = 'ask';
+    if (reduceMotion) { show('ask'); edit(true); $('v-q').focus({ preventScroll: true }); return; }
 
     var q = function (s) { return env.querySelector(s); };
     var letter = q('.env-letter');
@@ -192,7 +231,7 @@
     move(q('.env-seal'), [{ translate: '0 0 90px' }, { translate: '0 0 240px' }], o(260, 60, 'ease-out')); // clear of the turning flap
     move(flap, [{ transform: 'rotateX(0deg)' }, { transform: 'rotateX(180deg)' }], o(520, 200, 'cubic-bezier(.5, 0, .2, 1)'));
     later(430, function () { flap.style.zIndex = 0; });
-    move(letter, [{ transform: 'none' }, { transform: 'translateY(-94%)' }], o(680, 520, 'cubic-bezier(.3, 0, .2, 1)'));
+    move(letter, [{ transform: 'none' }, { transform: making() ? 'translateY(-64%)' : 'translateY(-94%)' }], o(680, 520, 'cubic-bezier(.3, 0, .2, 1)'));
     move($('env-cta'), [{ opacity: 1 }, { opacity: 0 }], o(200, 0, 'linear'));
     later(560, function () {
       var b = env.getBoundingClientRect();
@@ -215,12 +254,15 @@
       playRest([$('v-from'), $('v-btns')], end + 60);
       $('v-q').focus({ preventScroll: true });
       later(640, function () { panes.env.hidden = true; });
+      if (making()) { later(300, function () { show('ask'); panes.env.hidden = false; }); later(end + 700, function () { edit(true); }); }
     });
   }
 
   /* The answer spreads out from the Yes button and becomes the new background. */
   function sayYes() {
-    if (reduceMotion) { show('yes'); $('v-yes-title').focus(); return; }
+    edit(false);
+    if (making()) scene = 'yes';
+    if (reduceMotion) { show('yes'); edit(true); $('v-yes-title').focus(); return; }
     var at = middle(yesBtn);
     var box = card.getBoundingClientRect();
     var x = at[0] - box.left;
@@ -238,6 +280,7 @@
       var end = playLine($('v-yes-title'), 200);
       playRest([$('v-yes-msg'), $('v-plan'), $('v-tell'), $('v-tell-note')], end);
       $('v-yes-title').focus({ preventScroll: true });
+      if (making()) later(end + 900, function () { edit(true); });
     });
   }
 
@@ -258,11 +301,12 @@
     yesBtn.style.removeProperty('--grow');
     hint.textContent = '';
     $('v-hearts').textContent = '';
-    show('ask');
+    show(making() ? scene : 'ask');
   }
 
   function renderCard() {
     THEMES.forEach(function (t) { card.classList.toggle('theme-' + t, t === state.theme); });
+    if (studio) document.body.dataset.theme = state.theme;
     $('v-to').textContent = state.to ? state.to + ',' : '';
     setLine($('v-q'), state.q);
     $('v-q').classList.toggle('is-long', state.q.length > 34);
@@ -273,6 +317,9 @@
     setLine($('v-yes-title'), state.to ? say(T.yayName, state.to) : T.yay);
     if (hearts) hearts.setColors(TONES[state.theme]);
     $('v-yes-msg').textContent = state.yes || (state.from ? say(T.madeName, state.from) : T.made);
+    if (studio) {
+      $('f-yes').placeholder = state.from ? say(T.madeName, state.from) : T.made;
+    }
     $('v-plan').textContent = state.plan;
     $('v-plan').hidden = !state.plan;
     $('v-tell').textContent = state.from ? say(T.tellName, state.from) : T.tell;
@@ -280,18 +327,20 @@
 
   function moveNoButton() {
     var cardBox = card.getBoundingClientRect();
+    var room = making() ? panes.ask.getBoundingClientRect() : cardBox;
+    var dx = room.left - cardBox.left, dy = room.top - cardBox.top;
     var w = noBtn.offsetWidth;
     var h = noBtn.offsetHeight;
     var pad = 12;
-    var maxX = Math.max(pad, cardBox.width - w - pad);
-    var maxY = Math.max(pad, cardBox.height - h - pad - (isRecipient ? 56 : 0)); // stay clear of the link at the bottom
+    var maxX = Math.max(pad, room.width - w - pad);
+    var maxY = Math.max(pad, room.height - h - pad - (isRecipient ? 56 : 0)); // stay clear of the link at the bottom
     var yesBox = yesBtn.getBoundingClientRect();
     var cur = noBtn.getBoundingClientRect();
     var best = null;
 
     for (var i = 0; i < 24; i++) {
-      var x = pad + Math.random() * (maxX - pad);
-      var y = pad + Math.random() * (maxY - pad);
+      var x = dx + pad + Math.random() * (maxX - pad);
+      var y = dy + pad + Math.random() * (maxY - pad);
       var ax = cardBox.left + x;
       var ay = cardBox.top + y;
       var hitsYes = ax < yesBox.right + 10 && ax + w > yesBox.left - 10 && ay < yesBox.bottom + 10 && ay + h > yesBox.top - 10;
@@ -299,7 +348,7 @@
       if (!hitsYes && far) { best = [x, y]; break; }
       if (!hitsYes && !best) best = [x, y];
     }
-    if (!best) best = [pad, pad];
+    if (!best) best = [dx + pad, dy + pad];
 
     noBtn.classList.add('is-loose');
     noBtn.style.left = Math.round(best[0]) + 'px';
@@ -370,6 +419,7 @@
   });
 
   $('v-back').addEventListener('click', function () {
+    scene = 'ask';
     resetCard();
     if (hearts) hearts.drift();
     yesBtn.focus();
@@ -378,6 +428,7 @@
   env.addEventListener('click', openEnvelope);
 
   $('btn-replay').addEventListener('click', function () {
+    scene = 'env';
     resetCard();
     show('env');
     if (hearts) hearts.rest();
@@ -395,10 +446,11 @@
 
   /* The 3D layer is extra: the page works the same without it. */
   function loadHearts() {
-    window.Motion.stage(card, { shapes: ['heart'], colors: TONES[state.theme] }, function (layer) {
+    window.Motion.stage(card, studio ? { shapes: ['heart'], colors: TONES[state.theme], drift: [18, 34], max: [48, 84], size: 1.15, area: area } : { shapes: ['heart'], colors: TONES[state.theme] }, function (layer) {
       hearts = layer;
       hearts.setColors(TONES[state.theme]);
-      if (!panes.yes.hidden) hearts.pour.apply(null, middle(card));
+      if (making()) mood();
+      else if (!panes.yes.hidden) hearts.pour.apply(null, middle(card));
       else if (!panes.ask.hidden) hearts.drift();
     });
   }
@@ -459,7 +511,8 @@
     readForm();
     renderCard();
     resetCard();
-    if (hearts) hearts.drift();
+    edit(true);
+    if (making()) mood(); else if (hearts) hearts.drift();
     var link = currentLink();
     $('link-out').value = link;
     $('btn-open').href = link;
@@ -471,6 +524,11 @@
     var form = $('controls');
     form.addEventListener('input', updateMaker);
     form.addEventListener('change', updateMaker);
+    if (studio) {
+      document.addEventListener('fill:step', function (e) { go(e.detail.scene); });
+      window.addEventListener('resize', fit);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    }
 
     $('link-out').addEventListener('focus', function () { this.select(); });
 
@@ -497,6 +555,7 @@
     $('ideas').addEventListener('click', function (e) {
       if (e.target.tagName !== 'BUTTON') return;
       $('f-q').value = e.target.textContent;
+      scene = 'ask';
       updateMaker();
     });
   }
@@ -507,6 +566,7 @@
     var data = L.read(KEY);
     isRecipient = !!data;
     document.body.classList.toggle('is-recipient', isRecipient);
+    if (studio && hearts) hearts.resize();
     $('bad-link').hidden = data !== null;
 
     if (isRecipient) {

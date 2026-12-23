@@ -21,11 +21,14 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The name Mia in lit candles on dark pink frosting">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#3a1470">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/trail/trail-page.css">
+<link rel="stylesheet" href="../assets/studio.css">
+<link rel="stylesheet" href="../assets/trail/look.css">
+<link rel="stylesheet" href="../assets/fill.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -151,27 +154,25 @@
 </script>
 <script src="../assets/stats.js" defer></script>
 </head>
-<body data-tune="birthday" data-scenes="cake snow sea sky" data-scene="cake" data-color="3" data-draw="MIA" data-note="Happy birthday!" data-title="Someone sent you a birthday ride">
+<body class="studio has-fill wide p-song" data-tune="birthday" data-scenes="cake snow sea sky" data-scene="cake" data-color="3" data-draw="MIA" data-note="Happy birthday!" data-title="Someone sent you a birthday ride">
 <a class="skip maker-only" href="#controls">Skip to the card options</a>
 
-<header class="site-header maker-only">
-  <div class="wrap">
-    <a class="brand" href="../">Surprise <span>by Link</span></a>
-    <nav class="site-nav" aria-label="Main">
-      <a href="../ideas/">All ideas</a>
-      <a href="../about/">About</a>
-      <details class="lang"><summary aria-label="Language: English">English</summary><ul><li><a href="../fr/carte-anniversaire-virtuelle/" lang="fr" hreflang="fr">Français</a></li><li><a href="../de/digitale-geburtstagskarte/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../es/tarjeta-de-cumpleanos-virtual/" lang="es" hreflang="es">Español</a></li></ul></details>
-    </nav>
-  </div>
+<header class="top maker-only">
+  <a class="brand" href="../">Surprise <span>by Link</span></a>
+  <nav aria-label="Main">
+    <a href="../ideas/">All ideas</a>
+    <a href="../about/">About</a>
+    <details class="lang"><summary aria-label="Language: English">English</summary><ul><li><a href="../fr/carte-anniversaire-virtuelle/" lang="fr" hreflang="fr">Français</a></li><li><a href="../de/digitale-geburtstagskarte/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../es/tarjeta-de-cumpleanos-virtual/" lang="es" hreflang="es">Español</a></li></ul></details>
+  </nav>
 </header>
 
 <main>
   <div class="maker" id="tool">
     <div class="side maker-only">
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a> / Digital Birthday Card</nav>
-      <h1>A digital birthday card that plays as they ride</h1>
-      <p class="lede">Write their name by hand. They ride along it and play the birthday song, one star at a time. Then the name lights up in candles for them to blow out.</p>
+      <h1 class="is-long">A digital birthday card that plays as they ride</h1>
       <p class="notice" id="bad-link" hidden>That link looks incomplete, so it could not be opened. Ask the sender to copy it again, or make your own below.</p>
+      <p class="lede">Write their name by hand. They ride along it and play the birthday song, one star at a time. Then the name lights up in candles for them to blow out.</p>
     </div>
 
     <section class="preview" aria-label="The card">
@@ -215,134 +216,88 @@
           <button type="button" class="linklike maker-only" id="btn-back">Back to writing</button>
         </div>
         <p class="sr" id="live" role="status" aria-live="polite"></p>
-      </article>
+      <div class="peek maker-only" aria-hidden="true"><p class="peek-cap">After the candles, they read this</p><p data-echo="f-to"></p><p class="big" data-echo="f-note" data-or></p><p data-echo="f-from"></p></div></article>
       <p class="recipient-only own-link"><a href="./">Make one for somebody else</a></p>
       </div>
     </section>
 
     <form class="controls maker-only" id="controls" autocomplete="off" onsubmit="return false">
-      <fieldset>
-        <legend>Their name</legend>
-        <p class="hint">Write it on the card with a finger or a mouse. Prefer typing? Use this instead.</p>
-        <label class="field">
-          <span>Type it</span>
-          <input type="text" id="f-type" maxlength="24" placeholder="e.g. Mia 30" aria-describedby="type-note">
-        </label>
-        <p class="hint" id="type-note" role="status"></p>
-        <div class="ideas" aria-label="Start from a shape">
-          <button type="button" data-shape="cake">Cake</button>
-          <button type="button" data-shape="balloon">Balloon</button>
-          <button type="button" data-shape="heart">Heart</button>
-          <button type="button" data-shape="star">Star</button>
-          <button type="button" data-shape="smile">Smile</button>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>The place</legend>
-        <div class="field">
-          <span id="lbl-scene">Scene</span>
-          <div class="chips" role="radiogroup" aria-labelledby="lbl-scene" id="scene-list"></div>
-        </div>
-        <div class="field">
-          <span id="lbl-color">Color of the rider</span>
-          <div class="swatches" role="radiogroup" aria-labelledby="lbl-color" id="color-list"></div>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>The note at the end</legend>
-        <label class="field">
-          <span>Their name <i>(optional)</i></span>
-          <input type="text" id="f-to" maxlength="24" placeholder="e.g. Sam" autocapitalize="words">
-        </label>
-        <label class="field">
-          <span>Your note</span>
-          <textarea id="f-note" maxlength="140" rows="2" placeholder="Happy birthday!"></textarea>
-        </label>
-        <label class="field">
-          <span>Signed <i>(optional)</i></span>
-          <input type="text" id="f-from" maxlength="40" placeholder="e.g. Love, Alex">
-        </label>
-      </fieldset>
-
-      <fieldset>
-        <legend>Send the link</legend>
-        <label class="field">
-          <span>Your link</span>
-          <input type="text" id="link-out" readonly aria-describedby="link-note">
-        </label>
-        <div class="actions">
-          <button type="button" class="btn btn-primary" id="btn-copy">Copy link</button>
-          <button type="button" class="btn" id="btn-share" hidden>Share…</button>
-          <a class="btn" id="btn-open" href="#" target="_blank" rel="noopener">Open it as they will</a>
-        </div>
-        <p class="hint" id="copy-status" role="status" aria-live="polite"></p>
-        <p class="hint" id="link-note">The link is long because your drawing is inside it, not on a server. Anyone who has the link can open the card.</p>
-      </fieldset>
+<div class="fill maker-only">
+        <ol class="fill-tabs" aria-label="Steps"><li><button type="button" data-name="Name"><i>1</i>Name</button></li><li><button type="button" data-name="Note"><i>2</i>Note</button></li><li><button type="button" data-name="Scene"><i>3</i>Scene</button></li><li><button type="button" data-name="Send"><i>4</i>Send</button></li></ol>
+        <section class="fill-step" data-name="name" data-scene="">
+          <h2 tabindex="-1">Their name</h2>
+          <p class="hint">Type below, or draw on the big picture with a finger or the mouse.</p><label class="field main"><span>Type it</span><input type="text" id="f-type" maxlength="24" placeholder="e.g. Mia 30" aria-describedby="type-note"></label><p class="hint" id="type-note" role="status"></p><div class="set"><span aria-hidden="true">Or start from a shape</span><div class="swift" role="group" aria-label="Start from a shape"><button type="button" data-shape="cake">Cake</button><button type="button" data-shape="balloon">Balloon</button><button type="button" data-shape="heart">Heart</button><button type="button" data-shape="star">Star</button><button type="button" data-shape="smile">Smile</button></div></div>
+        </section>
+        <section class="fill-step" data-name="note" data-scene="" hidden>
+          <h2 tabindex="-1">The note at the end</h2>
+          <label class="field main"><span>Your note</span><textarea class="grow" id="f-note" maxlength="140" placeholder="Happy birthday!" rows="2"></textarea></label><div class="two"><label class="field"><span>Their name <i>(optional)</i></span><input type="text" id="f-to" maxlength="24" placeholder="e.g. Sam" autocapitalize="words"></label><label class="field"><span>Signed <i>(optional)</i></span><input type="text" id="f-from" maxlength="40" placeholder="e.g. Love, Alex"></label></div>
+        </section>
+        <section class="fill-step" data-name="look" data-scene="" hidden>
+          <h2 tabindex="-1">The place</h2>
+          <div class="set"><span aria-hidden="true">Scene</span><div class="chipset" role="radiogroup" aria-label="Scene" id="scene-list"></div></div><div class="set"><span aria-hidden="true">Color of the rider</span><div class="dyes" role="radiogroup" aria-label="Color of the rider" id="color-list"></div></div>
+        </section>
+        <section class="fill-step" data-name="send" data-scene="env" hidden>
+          <h2 tabindex="-1">Send the link</h2>
+          <button type="button" class="go" id="btn-copy">Copy link</button>
+          <p id="copy-status" role="status" aria-live="polite"></p>
+          <div class="also"><button type="button" class="play" data-play="btn-ride">Play it here</button><a class="play" id="btn-open" href="#" target="_blank" rel="noopener">Open it as they will</a><button type="button" class="play" id="btn-share" hidden>Share…</button></div>
+          <label class="field"><span>Your link</span><input type="text" id="link-out" readonly aria-describedby="link-note"></label>
+          <p class="hint" id="link-note">The link is long because your drawing is inside it, not on a server. Anyone who has the link can open the card.</p>
+        </section>
+        <div class="fill-nav"><button type="button" class="fill-back" hidden>Back</button><button type="button" class="fill-next">Next: <span>Note</span></button></div>
+      </div>
     </form>
   </div>
 
   <!-- Ad slot placeholder: one unit below the tool, only on the maker view, never on the page the recipient sees. Leave empty until an ad account is approved. -->
 
-  <div class="wrap read maker-only">
-    <section>
-    <h2>How the card works</h2>
-    <ol>
-      <li><b>Write their name.</b> By hand, in one line or many. The cakes and candles move out of the way.</li>
-      <li><b>The song lands on your line.</b> Every note of the birthday tune becomes a star at the exact spot where it is due.</li>
-      <li><b>Send the link.</b> They ride along and play the song, star by star. Every gap in your writing is a jump.</li>
-      <li><b>Lights out.</b> From above, the ride turns into their name in candles. They make a wish, blow, and your note opens.</li>
-    </ol>
+  <div class="under maker-only">
+    <section class="band tune">
+      <div class="tune-head"><h2>Go on, play it</h2><p>Every star on the ride is one of these notes. Tap them.</p></div>
+      <div class="stave" id="stave"></div>
     </section>
-    <section class="tips"><div>
-    <h2>What to write in a digital birthday card</h2>
-    <ul>
-      <li><b>Their name.</b> The one only you use is even better.</li>
-      <li><b>The number.</b> 30, 50 or 8. Big round numbers are lovely to ride.</li>
-      <li><b>A tiny drawing.</b> A cake, a cat, the thing you always joke about.</li>
-      <li><b>The rest goes in the note.</b> It has room for 140 characters and opens after the candles.</li>
-    </ul>
-    </div><div>
-    <h2>Tips for a good birthday ride</h2>
-    <ul>
-      <li><b>Join your letters.</b> One long line gives a smooth ride. Separate strokes give more jumps.</li>
-      <li><b>Write big.</b> Wide loops leave room between the notes.</li>
-      <li><b>Try it first.</b> "Ride it" plays the whole card right here.</li>
-      <li><b>Tell them one thing.</b> "Turn your sound on" is all they need to know.</li>
-    </ul>
-    </div></section>
+
     <section>
-    <h2>Questions people ask</h2>
-    <details><summary>Is this digital birthday card free?</summary><p>Yes. You can make as many cards as you like. There is no account and nothing to install.</p></details>
-    <details><summary>What does the other person see?</summary><p>A small figure on a donut and a Start button. They slide along your line and take one star per note, so the birthday song plays as they go. At the end the camera climbs, the lights go down, and what you wrote is standing there in lit candles. They blow them out and your note opens.</p></details>
-    <details><summary>Does the song always come out right?</summary><p>Yes. The stars wait in the order of the tune, and each one is placed where the rider will be when that note is due. If they steer past a star, its note still sounds, only quieter. A short name plays the song once. A long one plays it two, three or four times, with more instruments each time.</p></details>
-    <details><summary>Which song is it?</summary><p>The traditional birthday tune, first printed in 1893 and now in the public domain in the United States and the European Union. There is no recording and there are no words: the browser makes every note itself.</p></details>
-    <details><summary>Why do I hear nothing?</summary><p>Check that the volume is up and that the button at the top says Sound on. Some phones also keep web pages quiet while the silent switch is on. The card works without sound too, and there is a Start without sound button.</p></details>
-    <details><summary>Can I type the name instead of writing it?</summary><p>Yes. Type up to 24 letters or numbers, accents included, and the page draws them for you. You can also start from a cake, a balloon, a heart, a star or a smile.</p></details>
-    <details><summary>Does it work on a phone?</summary><p>It is made for phones. Slide a finger to steer and tap during a jump to spin. On a computer, use the mouse or the arrow keys.</p></details>
-    <details><summary>What if they cannot play, or do not want to?</summary><p>A Skip button during the ride goes straight to the candles, and the candles go out by themselves after 15 seconds. If a device is set to reduce motion, the card opens as a still drawing with candles, your note and a button that plays the song.</p></details>
-    <details><summary>Can other people read my card?</summary><p>Anyone who has the link can open it. The drawing and the note are kept inside the link, in the part after the # sign, and are not uploaded to this site. They are encoded, not encrypted, so leave out anything private.</p></details>
-    <details><summary>Does the link expire?</summary><p>No. It works for as long as this site is online.</p></details>
+      <h2 class="is-long">How the card works</h2>
+      <ol class="steps wide"><li><b>Write their name.</b> By hand, in one line or many. The cakes and candles move out of the way.</li><li><b>The song lands on your line.</b> Every note of the birthday tune becomes a star at the exact spot where it is due.</li><li><b>Send the link.</b> They ride along and play the song, star by star. Every gap in your writing is a jump.</li><li><b>Lights out.</b> From above, the ride turns into their name in candles. They make a wish, blow, and your note opens.</li></ol>
     </section>
-    <section>
-    <h2>More link makers</h2>
-    <ul class="more-links">
-      <li><a href="../digital-valentine-card/">Digital Valentine Card</a>: your handwriting becomes a ski trail they can ride.</li>
-      <li><a href="../will-you-be-my-valentine/">Will You Be My Valentine? Link</a>: ask the question with a playful No button.</li>
-      <li><a href="../digital-scratch-card/">Digital Scratch Card</a>: hide a message under a scratch-off panel.</li>
-      <li><a href="../digital-bouquet/">Digital Bouquet</a>: they make it rain and the flowers bloom.</li>
-      <li><a href="../virtual-gender-reveal/">Virtual Gender Reveal</a>: share the news with a scratch-off, a countdown or balloons.</li>
-    </ul>
+
+    <section class="split top-split">
+      <div><h2 class="is-long">What to write in a digital birthday card</h2><ol class="steps "><li><b>Their name.</b> The one only you use is even better.</li><li><b>The number.</b> 30, 50 or 8. Big round numbers are lovely to ride.</li><li><b>A tiny drawing.</b> A cake, a cat, the thing you always joke about.</li><li><b>The rest goes in the note.</b> It has room for 140 characters and opens after the candles.</li></ol></div>
+      <div><h2 class="is-long">Tips for a good birthday ride</h2><ol class="steps "><li><b>Join your letters.</b> One long line gives a smooth ride. Separate strokes give more jumps.</li><li><b>Write big.</b> Wide loops leave room between the notes.</li><li><b>Try it first.</b> "Ride it" plays the whole card right here.</li><li><b>Tell them one thing.</b> "Turn your sound on" is all they need to know.</li></ol></div>
+    </section>
+
+    <section class="faq ">
+      <h2>Before you send it</h2>
+      <div>
+        <details><summary>Is this digital birthday card free?</summary><p>Yes. You can make as many cards as you like. There is no account and nothing to install.</p></details>
+        <details><summary>What does the other person see?</summary><p>A small figure on a donut and a Start button. They slide along your line and take one star per note, so the birthday song plays as they go. At the end the camera climbs, the lights go down, and what you wrote is standing there in lit candles. They blow them out and your note opens.</p></details>
+        <details><summary>Does the song always come out right?</summary><p>Yes. The stars wait in the order of the tune, and each one is placed where the rider will be when that note is due. If they steer past a star, its note still sounds, only quieter. A short name plays the song once. A long one plays it two, three or four times, with more instruments each time.</p></details>
+        <details><summary>Which song is it?</summary><p>The traditional birthday tune, first printed in 1893 and now in the public domain in the United States and the European Union. There is no recording and there are no words: the browser makes every note itself.</p></details>
+        <details><summary>Why do I hear nothing?</summary><p>Check that the volume is up and that the button at the top says Sound on. Some phones also keep web pages quiet while the silent switch is on. The card works without sound too, and there is a Start without sound button.</p></details>
+        <details><summary>Can I type the name instead of writing it?</summary><p>Yes. Type up to 24 letters or numbers, accents included, and the page draws them for you. You can also start from a cake, a balloon, a heart, a star or a smile.</p></details>
+        <details><summary>Does it work on a phone?</summary><p>It is made for phones. Slide a finger to steer and tap during a jump to spin. On a computer, use the mouse or the arrow keys.</p></details>
+        <details><summary>What if they cannot play, or do not want to?</summary><p>A Skip button during the ride goes straight to the candles, and the candles go out by themselves after 15 seconds. If a device is set to reduce motion, the card opens as a still drawing with candles, your note and a button that plays the song.</p></details>
+        <details><summary>Can other people read my card?</summary><p>Anyone who has the link can open it. The drawing and the note are kept inside the link, in the part after the # sign, and are not uploaded to this site. They are encoded, not encrypted, so leave out anything private.</p></details>
+        <details><summary>Does the link expire?</summary><p>No. It works for as long as this site is online.</p></details>
+      </div>
+    </section>
+
+    <section class="more">
+      <h2>Send something else</h2>
+      <div class="more-row">
+      <a class="more-card" href="../digital-valentine-card/"><video muted loop playsinline preload="none" poster="../assets/clips/trail.webp" data-src="../assets/clips/trail.mp4" width="720" height="540" aria-hidden="true"></video><b>Digital Valentine Card</b><span>Your handwriting becomes a ski trail they can ride.</span></a>
+      <a class="more-card" href="../will-you-be-my-valentine/"><video muted loop playsinline preload="none" poster="../assets/clips/valentine.webp" data-src="../assets/clips/valentine.mp4" width="720" height="540" aria-hidden="true"></video><b>Will You Be My Valentine? Link</b><span>Ask the question with a playful No button.</span></a>
+      <a class="more-card" href="../digital-scratch-card/"><video muted loop playsinline preload="none" poster="../assets/clips/scratch.webp" data-src="../assets/clips/scratch.mp4" width="720" height="540" aria-hidden="true"></video><b>Digital Scratch Card</b><span>Hide a message under a scratch-off panel.</span></a>
+      <a class="more-card" href="../digital-bouquet/"><video muted loop playsinline preload="none" poster="../assets/ideas/rain-bouquet.webp" data-src="../assets/ideas/rain-bouquet.mp4" width="720" height="540" aria-hidden="true"></video><b>Digital Bouquet</b><span>They make it rain and the flowers bloom.</span></a>
+      </div>
     </section>
   </div>
 </main>
 
-<footer class="site-footer maker-only">
-  <div class="wrap">
-    <span>© 2026 Surprise by Link. Free surprise links to send to someone.</span>
-    <span><a href="../ideas/">All ideas</a> · <a href="../about/">About</a> · <a href="../contact/">Contact</a> · <a href="../privacy/">Privacy</a></span>
-  </div>
+<footer class="bottom maker-only">
+  <span>© 2026 Surprise by Link. Free surprise links to send to someone.</span>
+  <span><a href="../ideas/">All ideas</a> · <a href="../about/">About</a> · <a href="../contact/">Contact</a> · <a href="../privacy/">Privacy</a></span>
 </footer>
 
 <script src="../assets/link.js"></script>
@@ -351,5 +306,8 @@
 <script src="../assets/trail/strokes.js"></script>
 <script src="../assets/trail/tune.js"></script>
 <script src="../assets/trail/trail-page.js"></script>
+<script src="../assets/studio.js"></script>
+<script src="../assets/fill.js"></script>
+<script src="../assets/trail/stave.js"></script>
 </body>
 </html>

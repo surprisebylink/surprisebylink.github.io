@@ -16,45 +16,50 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The word love written as a glowing trail through a snowy forest">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#ff9d73">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/studio.css">
+<link rel="stylesheet" href="../assets/words.css">
 <script src="../assets/stats.js" defer></script>
 </head>
-<body>
+<body class="studio words w-contact sl" style="--stage:#ff9d73;--on:#42140a">
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="../">Surprise <span>by Link</span></a>
-    <nav class="site-nav" aria-label="Main">
-      <a href="../ideas/">All ideas</a>
-      <a href="../about/">About</a>
-      <details class="lang"><summary aria-label="Language: English">English</summary><ul><li><a href="../fr/carte-anniversaire-virtuelle/" lang="fr" hreflang="fr">Français : Carte d’anniversaire virtuelle</a></li><li><a href="../de/digitale-geburtstagskarte/" lang="de" hreflang="de">Deutsch: Digitale Geburtstagskarte</a></li><li><a href="../es/tarjeta-de-cumpleanos-virtual/" lang="es" hreflang="es">Español: Tarjeta de cumpleaños virtual</a></li></ul></details>
-    </nav>
-  </div>
+
+<header class="top ">
+  <a class="brand" href="../">Surprise <span>by Link</span></a>
+  <nav aria-label="Main">
+    <a href="../ideas/">All ideas</a>
+    <a href="../about/">About</a>
+    <details class="lang"><summary aria-label="Language: English">English</summary><ul><li><a href="../fr/carte-anniversaire-virtuelle/" lang="fr" hreflang="fr">Français : Carte d’anniversaire virtuelle</a></li><li><a href="../de/digitale-geburtstagskarte/" lang="de" hreflang="de">Deutsch: Digitale Geburtstagskarte</a></li><li><a href="../es/tarjeta-de-cumpleanos-virtual/" lang="es" hreflang="es">Español: Tarjeta de cumpleaños virtual</a></li></ul></details>
+  </nav>
 </header>
+
 <main id="main">
-  <div class="wrap prose">
-    <h1>Contact</h1>
-    <p>Found something broken, or have an idea for a new page? Write to us here.</p>
-    <form class="controls contact" id="contact" data-site="Surprise by Link">
+  <div class="poster beside" id="poster" data-shapes="heart" data-colors="#ffffff,#e2203c,#ffd0b8">
+    <div class="hello"><h1>Tell us what broke. Or what is missing.</h1>
+    <p class="say">Found something broken, or have an idea for a new page? Write to us here.</p></div>
+    <form class="letterbox" id="contact" data-site="Surprise by Link">
       <label class="field"><span>Your name <i>(optional)</i></span><input type="text" name="name" maxlength="80" autocomplete="name"></label>
       <label class="field"><span>Your email, so we can reply</span><input type="email" name="email" maxlength="120" required autocomplete="email"></label>
       <label class="field"><span>Your message</span><textarea name="message" maxlength="3000" rows="6" required></textarea></label>
       <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
-      <div class="actions"><button type="submit" class="btn btn-primary">Send message</button></div>
+      <div class="actions"><button type="submit" class="go">Send message</button></div>
       <p class="hint" id="contact-status" role="status" aria-live="polite"></p>
       <p class="hint">The form is delivered by Web3Forms. See our <a href="../privacy/">privacy page</a>.</p>
     </form>
   </div>
+
 </main>
-<footer class="site-footer">
-  <div class="wrap">
-    <span>© 2026 Surprise by Link. Free surprise links to send to someone.</span>
-    <span><a href="../ideas/">All ideas</a> · <a href="../about/">About</a> · <a href="../contact/">Contact</a> · <a href="../privacy/">Privacy</a></span>
-  </div>
+
+<footer class="bottom ">
+  <span>© 2026 Surprise by Link. Free surprise links to send to someone.</span>
+  <span><a href="../ideas/">All ideas</a> · <a href="../about/">About</a> · <a href="../contact/">Contact</a> · <a href="../privacy/">Privacy</a></span>
 </footer>
+
 <script src="../assets/contact.js"></script>
+<script src="../assets/motion.js"></script>
+<script src="../assets/words.js"></script>
 </body>
 </html>

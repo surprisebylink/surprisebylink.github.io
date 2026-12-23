@@ -15,11 +15,14 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A rain cloud over a dark garden with glowing seeds">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#16305c">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="tool.css">
+<link rel="stylesheet" href="../assets/studio.css">
+<link rel="stylesheet" href="look.css">
+<link rel="stylesheet" href="../assets/fill.css">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -121,18 +124,16 @@
 </script>
 <script src="../assets/stats.js" defer></script>
 </head>
-<body>
+<body class="studio has-fill p-bouquet">
 <a class="skip maker-only" href="#controls">Skip to the bouquet maker</a>
 
-<header class="site-header maker-only">
-  <div class="wrap">
-    <a class="brand" href="../">Surprise <span>by Link</span></a>
-    <nav class="site-nav" aria-label="Main">
-      <a href="../ideas/">All ideas</a>
-      <a href="../about/">About</a>
-      <details class="lang"><summary aria-label="Language: English">English</summary><ul><li><a href="../fr/carte-anniversaire-virtuelle/" lang="fr" hreflang="fr">Français : Carte d’anniversaire virtuelle</a></li><li><a href="../de/digitale-geburtstagskarte/" lang="de" hreflang="de">Deutsch: Digitale Geburtstagskarte</a></li><li><a href="../es/tarjeta-de-cumpleanos-virtual/" lang="es" hreflang="es">Español: Tarjeta de cumpleaños virtual</a></li></ul></details>
-    </nav>
-  </div>
+<header class="top maker-only">
+  <a class="brand" href="../">Surprise <span>by Link</span></a>
+  <nav aria-label="Main">
+    <a href="../ideas/">All ideas</a>
+    <a href="../about/">About</a>
+    <details class="lang"><summary aria-label="Language: English">English</summary><ul><li><a href="../fr/carte-anniversaire-virtuelle/" lang="fr" hreflang="fr">Français : Carte d’anniversaire virtuelle</a></li><li><a href="../de/digitale-geburtstagskarte/" lang="de" hreflang="de">Deutsch: Digitale Geburtstagskarte</a></li><li><a href="../es/tarjeta-de-cumpleanos-virtual/" lang="es" hreflang="es">Español: Tarjeta de cumpleaños virtual</a></li></ul></details>
+  </nav>
 </header>
 
 <main>
@@ -140,8 +141,8 @@
     <div class="side maker-only">
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a> / Digital Bouquet</nav>
       <h1>Send a digital bouquet they grow themselves</h1>
-      <p class="lede">They get a dark garden and a rain cloud. Every flower they water gives up part of your message, and then it all becomes a bouquet. Free, with no sign-up and no app.</p>
       <p class="notice" id="bad-link" hidden>That link looks incomplete, so it could not be opened. Ask the sender to copy it again, or make your own below.</p>
+      <p class="lede">They get a dark garden and a rain cloud. Every flower they water gives up part of your message, and then it all becomes a bouquet. Free, with no sign-up and no app.</p>
     </div>
 
     <section class="preview" aria-label="The bouquet">
@@ -167,133 +168,82 @@
         </div>
         <p class="sr" id="live" role="status" aria-live="polite"></p>
       </article>
-      <p class="preview-tools maker-only"><button type="button" class="linklike" id="btn-try">Play it as they will</button><button type="button" class="linklike" id="btn-stop" hidden>Back to the bouquet</button></p>
       </div>
     </section>
 
     <form class="controls maker-only" id="controls" autocomplete="off" onsubmit="return false">
-      <fieldset>
-        <legend>What should it say?</legend>
-        <label class="field">
-          <span>Your message, a piece in every flower</span>
-          <input type="text" id="f-m" maxlength="80" placeholder="You make ordinary days better">
-        </label>
-        <div class="row2">
-          <label class="field">
-            <span>Their name <i>(optional)</i></span>
-            <input type="text" id="f-to" maxlength="24" placeholder="e.g. Sam" autocapitalize="words">
-          </label>
-          <label class="field">
-            <span>Signed <i>(optional)</i></span>
-            <input type="text" id="f-from" maxlength="40" placeholder="e.g. Love, Alex">
-          </label>
-        </div>
-        <label class="field">
-          <span>A longer note under the bouquet <i>(optional)</i></span>
-          <textarea id="f-note" maxlength="140" rows="2" placeholder="e.g. Real ones are on the kitchen table."></textarea>
-        </label>
-      </fieldset>
-
-      <fieldset>
-        <legend>Pick the flowers</legend>
-        <div class="field">
-          <span id="lbl-mix">Start from a mix</span>
-          <div class="chips" role="radiogroup" aria-labelledby="lbl-mix">
-            <label><input type="radio" name="mix" value="garden" checked><b>Cottage garden</b></label>
-            <label><input type="radio" name="mix" value="love"><b>Sweetheart</b></label>
-            <label><input type="radio" name="mix" value="sunny"><b>Sunshine</b></label>
-            <label><input type="radio" name="mix" value="wild"><b>Wildflowers</b></label>
-          </div>
-        </div>
-        <div class="field" role="group" aria-labelledby="lbl-kinds">
-          <span id="lbl-kinds">Or add your own</span>
-          <div id="kinds"></div>
-        </div>
-        <div class="field" role="group" aria-labelledby="lbl-picked">
-          <span id="lbl-picked">In your bouquet</span>
-          <div id="picked"></div>
-          <p class="hint" id="picked-note" role="status"></p>
-        </div>
-        <div class="field">
-          <span id="lbl-paper">Wrapping paper</span>
-          <div class="swatches" role="radiogroup" aria-labelledby="lbl-paper">
-            <label><input type="radio" name="paper" value="kraft" checked><span><i class="sw sw-kraft"></i>Kraft</span></label>
-            <label><input type="radio" name="paper" value="blush"><span><i class="sw sw-blush"></i>Blush</span></label>
-            <label><input type="radio" name="paper" value="sage"><span><i class="sw sw-sage"></i>Sage</span></label>
-            <label><input type="radio" name="paper" value="night"><span><i class="sw sw-night"></i>Midnight</span></label>
-          </div>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>Send the link</legend>
-        <label class="field">
-          <span>Your link</span>
-          <input type="text" id="link-out" readonly aria-describedby="link-note">
-        </label>
-        <div class="actions">
-          <button type="button" class="btn btn-primary" id="btn-copy">Copy link</button>
-          <button type="button" class="btn" id="btn-share" hidden>Share…</button>
-          <a class="btn" id="btn-open" href="#" target="_blank" rel="noopener">Open it as they will</a>
-        </div>
-        <p class="hint" id="copy-status" role="status" aria-live="polite"></p>
-        <p class="hint" id="link-note">The link updates as you type. Your words are kept inside the link, not on a server, so anyone who has the link can read them.</p>
-      </fieldset>
+<div class="fill maker-only">
+        <ol class="fill-tabs" aria-label="Steps"><li><button type="button" data-name="Message"><i>1</i>Message</button></li><li><button type="button" data-name="Flowers"><i>2</i>Flowers</button></li><li><button type="button" data-name="Paper"><i>3</i>Paper</button></li><li><button type="button" data-name="Send"><i>4</i>Send</button></li></ol>
+        <section class="fill-step" data-name="write" data-scene="">
+          <h2 tabindex="-1">What should it say?</h2>
+          <label class="field main"><span>Your message</span><input type="text" id="f-m" maxlength="80" placeholder="You make ordinary days better"></label><div class="swift"><button type="button" data-fill="f-m">Still my favorite person</button><button type="button" data-fill="f-m">I would pick you again</button></div><div class="two"><label class="field"><span>Their name <i>(optional)</i></span><input type="text" id="f-to" maxlength="24" placeholder="e.g. Sam" autocapitalize="words"></label><label class="field"><span>Signed <i>(optional)</i></span><input type="text" id="f-from" maxlength="40" placeholder="e.g. Love, Alex"></label></div><label class="field"><span>A longer note under the bouquet <i>(optional)</i></span><textarea class="grow" id="f-note" maxlength="140" placeholder="e.g. Real ones are on the kitchen table." rows="2"></textarea></label>
+        </section>
+        <section class="fill-step" data-name="flowers" data-scene="" hidden>
+          <h2 tabindex="-1">Pick the flowers</h2>
+          <div class="set"><span aria-hidden="true">Start from a mix</span><div class="chipset " role="radiogroup" aria-label="Start from a mix"><label><input type="radio" name="mix" value="garden" checked><b>Cottage garden</b></label><label><input type="radio" name="mix" value="love"><b>Sweetheart</b></label><label><input type="radio" name="mix" value="sunny"><b>Sunshine</b></label><label><input type="radio" name="mix" value="wild"><b>Wildflowers</b></label></div></div><div class="set"><span aria-hidden="true">Add a flower</span><div role="group" aria-label="Add a flower" id="kinds"></div></div><div class="set"><span aria-hidden="true">In your bouquet</span><div id="picked" role="group" aria-label="In your bouquet"></div></div><p class="hint" id="picked-note" role="status"></p>
+        </section>
+        <section class="fill-step" data-name="paper" data-scene="" hidden>
+          <h2 tabindex="-1">Wrap it</h2>
+          <div class="set"><span aria-hidden="true">Wrapping paper</span><div class="named" role="radiogroup" aria-label="Wrapping paper"><label><input type="radio" name="paper" value="kraft" checked><i class="sw sw-kraft"></i>Kraft</label><label><input type="radio" name="paper" value="blush"><i class="sw sw-blush"></i>Blush</label><label><input type="radio" name="paper" value="sage"><i class="sw sw-sage"></i>Sage</label><label><input type="radio" name="paper" value="night"><i class="sw sw-night"></i>Midnight</label></div></div>
+        </section>
+        <section class="fill-step" data-name="send" data-scene="env" hidden>
+          <h2 tabindex="-1">Send the link</h2>
+          <button type="button" class="go" id="btn-copy">Copy link</button>
+          <p id="copy-status" role="status" aria-live="polite"></p>
+          <div class="also"><button type="button" class="play" id="btn-try" data-play>Play it here</button><a class="play" id="btn-open" href="#" target="_blank" rel="noopener">Open it as they will</a><button type="button" class="play" id="btn-share" hidden>Share…</button></div>
+          <label class="field"><span>Your link</span><input type="text" id="link-out" readonly aria-describedby="link-note"></label>
+          <p class="hint" id="link-note">The link updates as you type. Your words are kept inside the link, not on a server, so anyone who has the link can read them.</p>
+        </section>
+        <div class="fill-nav"><button type="button" class="fill-back" hidden>Back</button><button type="button" class="fill-next">Next: <span>Flowers</span></button></div>
+      </div>
+      <button type="button" class="stop" id="btn-stop" hidden>Back to the form</button>
     </form>
   </div>
 
-  <div class="wrap read maker-only">
-    <section>
-    <h2>How it works</h2>
-    <ol>
-      <li><b>Write one line.</b> It is split over the flowers, so a line with as many words as flowers works best.</li>
-      <li><b>Pick three to seven flowers.</b> Start from a mix or choose each one. Then choose the paper.</li>
-      <li><b>Paste the link in a chat.</b> They bring the rain. The flowers do not open until somebody waters them.</li>
-    </ol>
+  <!-- Ad slot placeholder: one unit below the tool, only on the maker view, never on the page the recipient sees. Leave empty until an ad account is approved. -->
+
+  <div class="under maker-only">
+    <section class="grow3">
+      <h2>A dark garden, one cloud, your words</h2>
+      <div class="more-row">
+        <div class="more-card"><video muted loop playsinline preload="none" poster="../assets/ideas/rain-bouquet.webp" data-src="../assets/ideas/rain-bouquet.mp4" width="720" height="540" aria-hidden="true"></video></div>
+        <ol class="steps "><li><b>Write one line.</b> It is split over the flowers, so a line with as many words as flowers works best.</li><li><b>Pick three to seven flowers.</b> Start from a mix or choose each one. Then choose the paper.</li><li><b>Paste the link in a chat.</b> They bring the rain. The flowers do not open until somebody waters them.</li></ol>
+      </div>
     </section>
-    <section class="tips"><div>
-    <h2>Lines that grow well</h2>
-    <ul>
-      <li><b>For Valentine's Day.</b> "Still my favorite person", "I would pick you again".</li>
-      <li><b>For your mom.</b> "Everything I know about kindness is yours".</li>
-      <li><b>For a friend having a bad week.</b> "This will pass and I am here".</li>
-      <li><b>For a thank-you.</b> "You did not have to and you did".</li>
-      <li><b>For someone far away.</b> "Nineteen more days until I see you".</li>
-    </ul>
-    </div><div>
-    <h2>Good to know</h2>
-    <ul>
-      <li><b>It takes them well under a minute.</b> Short enough to open on a coffee break.</li>
-      <li><b>There is quiet sound.</b> Rain, and a note for every flower. A button turns it off.</li>
-      <li><b>Try it first.</b> "Play it as they will" under the preview is the real thing.</li>
-    </ul>
-    </div></section>
+
     <section>
-    <h2>Questions people ask</h2>
-    <details><summary>Is the digital bouquet free?</summary><p>Yes. Make as many as you like. There is no account and nothing to install.</p></details>
-    <details><summary>What do they have to do?</summary><p>They open the link and see a dark garden with a few glowing seeds. They drag a rain cloud over the seeds. Each flower that opens shows part of your message. When all of them are open, the flowers gather into a wrapped bouquet.</p></details>
-    <details><summary>What if they cannot drag, or do not want to?</summary><p>There is a button that waters everything. The left and right arrow keys move the cloud too. If their device asks for less motion, the finished bouquet opens straight away.</p></details>
-    <details><summary>Can they keep it?</summary><p>Yes. At the end they can save the bouquet as a picture with your message on it. The link also keeps working, so they can grow it again.</p></details>
-    <details><summary>Does the link expire?</summary><p>No. There is no time limit and no limit on how often it can be opened. It works for as long as this site is online.</p></details>
-    <details><summary>Who can read my message?</summary><p>Anyone who has the link. The flowers and the words are kept inside the link, in the part of the address after the # sign, and are not uploaded to this site. They are encoded, not encrypted, so do not put anything private in them.</p></details>
-    <details><summary>Will I know when they open it?</summary><p>No. The page does not send anything back to you. You will have to wait for them to tell you.</p></details>
+      <h2>Lines that grow well</h2>
+      <div class="lines"><button type="button" data-set='{"f-m": "Still my favorite person", "mix": "love"}'>Still my favorite person</button><button type="button" data-set='{"f-m": "I would pick you again", "mix": "love"}'>I would pick you again</button><button type="button" data-set='{"f-m": "Everything I know about kindness is yours", "mix": "garden"}'>Everything I know about kindness is yours</button><button type="button" data-set='{"f-m": "This will pass and I am here", "mix": "sunny"}'>This will pass and I am here</button><button type="button" data-set='{"f-m": "You did not have to and you did", "mix": "wild"}'>You did not have to and you did</button><button type="button" data-set='{"f-m": "Nineteen more days until I see you", "mix": "wild"}'>Nineteen more days until I see you</button></div>
+      <ol class="steps wide"><li><b>It takes them well under a minute.</b> Short enough to open on a coffee break.</li><li><b>There is quiet sound.</b> Rain, and a note for every flower. A button turns it off.</li><li><b>Try it first.</b> "Play it here" in the last step is the real thing.</li></ol>
     </section>
-    <section>
-    <h2>More link makers</h2>
-    <ul class="more-links">
-      <li><a href="../digital-valentine-card/">Digital Valentine Card</a>: your handwriting becomes a trail they ride.</li>
-      <li><a href="../will-you-be-my-valentine/">Will You Be My Valentine? Link</a>: ask the question with a playful No button.</li>
-      <li><a href="../digital-scratch-card/">Digital Scratch Card</a>: hide a message under foil they rub off.</li>
-    </ul>
+
+    <section class="faq ">
+      <h2>Before you send it</h2>
+      <div>
+        <details><summary>Is the digital bouquet free?</summary><p>Yes. Make as many as you like. There is no account and nothing to install.</p></details>
+        <details><summary>What do they have to do?</summary><p>They open the link and see a dark garden with a few glowing seeds. They drag a rain cloud over the seeds. Each flower that opens shows part of your message. When all of them are open, the flowers gather into a wrapped bouquet.</p></details>
+        <details><summary>What if they cannot drag, or do not want to?</summary><p>There is a button that waters everything. The left and right arrow keys move the cloud too. If their device asks for less motion, the finished bouquet opens straight away.</p></details>
+        <details><summary>Can they keep it?</summary><p>Yes. At the end they can save the bouquet as a picture with your message on it. The link also keeps working, so they can grow it again.</p></details>
+        <details><summary>Does the link expire?</summary><p>No. There is no time limit and no limit on how often it can be opened. It works for as long as this site is online.</p></details>
+        <details><summary>Who can read my message?</summary><p>Anyone who has the link. The flowers and the words are kept inside the link, in the part of the address after the # sign, and are not uploaded to this site. They are encoded, not encrypted, so do not put anything private in them.</p></details>
+        <details><summary>Will I know when they open it?</summary><p>No. The page does not send anything back to you. You will have to wait for them to tell you.</p></details>
+      </div>
+    </section>
+
+    <section class="more">
+      <h2>Not a flower person?</h2>
+      <div class="more-row">
+      <a class="more-card" href="../digital-valentine-card/"><video muted loop playsinline preload="none" poster="../assets/clips/trail.webp" data-src="../assets/clips/trail.mp4" width="720" height="540" aria-hidden="true"></video><b>Digital Valentine Card</b><span>Your handwriting becomes a trail they ride.</span></a>
+      <a class="more-card" href="../will-you-be-my-valentine/"><video muted loop playsinline preload="none" poster="../assets/clips/valentine.webp" data-src="../assets/clips/valentine.mp4" width="720" height="540" aria-hidden="true"></video><b>Will You Be My Valentine? Link</b><span>Ask the question with a playful No button.</span></a>
+      <a class="more-card" href="../digital-scratch-card/"><video muted loop playsinline preload="none" poster="../assets/clips/scratch.webp" data-src="../assets/clips/scratch.mp4" width="720" height="540" aria-hidden="true"></video><b>Digital Scratch Card</b><span>Hide a message under foil they rub off.</span></a>
+      </div>
     </section>
   </div>
 </main>
 
-<footer class="site-footer maker-only">
-  <div class="wrap">
-    <span>© 2026 Surprise by Link. Free surprise links to send to someone.</span>
-    <span><a href="../ideas/">All ideas</a> · <a href="../about/">About</a> · <a href="../contact/">Contact</a> · <a href="../privacy/">Privacy</a></span>
-  </div>
+<footer class="bottom maker-only">
+  <span>© 2026 Surprise by Link. Free surprise links to send to someone.</span>
+  <span><a href="../ideas/">All ideas</a> · <a href="../about/">About</a> · <a href="../contact/">Contact</a> · <a href="../privacy/">Privacy</a></span>
 </footer>
 
 <script src="../assets/link.js"></script>
@@ -301,5 +251,7 @@
 <script src="../assets/motion.js"></script>
 <script src="flowers.js"></script>
 <script src="tool.js"></script>
+<script src="../assets/studio.js"></script>
+<script src="../assets/fill.js"></script>
 </body>
 </html>

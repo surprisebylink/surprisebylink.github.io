@@ -118,7 +118,7 @@
     stage.classList.toggle('is-beside', card && W >= 700);
     var top = line.offsetTop + line.offsetHeight, beside = card && W >= 700, low = !card || beside ? (recipient ? 30 : 18) : end.offsetHeight + (H - end.offsetTop - end.offsetHeight);
     var room = Math.max(120, H - top - low), r = clamp(Math.min(room / 8.3, W / 6.6), 14, 84);
-    nest = { x: beside ? W * .33 : W / 2, y: top + room / 2 - 1.05 * r, r: r };
+    nest = { x: beside ? W * .33 : !recipient && stage.dataset.mode === 'show' && window.innerWidth > 900 ? W * .7 : W / 2, y: top + room / 2 - 1.05 * r, r: r };
   }
 
   /* ---------- Drawing ---------- */

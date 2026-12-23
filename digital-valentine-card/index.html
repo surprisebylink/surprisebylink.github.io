@@ -16,11 +16,14 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A skier following a glowing trail through a snowy forest at dusk">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#251a5e">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/trail/trail-page.css">
+<link rel="stylesheet" href="../assets/studio.css">
+<link rel="stylesheet" href="../assets/trail/look.css">
+<link rel="stylesheet" href="../assets/fill.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -130,18 +133,16 @@
 </script>
 <script src="../assets/stats.js" defer></script>
 </head>
-<body data-scene="snow" data-draw="BE MINE" data-note="Happy Valentine's Day">
+<body class="studio has-fill wide p-trail" data-scene="snow" data-draw="BE MINE" data-note="Happy Valentine's Day">
 <a class="skip maker-only" href="#controls">Skip to the card options</a>
 
-<header class="site-header maker-only">
-  <div class="wrap">
-    <a class="brand" href="../">Surprise <span>by Link</span></a>
-    <nav class="site-nav" aria-label="Main">
-      <a href="../ideas/">All ideas</a>
-      <a href="../about/">About</a>
-      <details class="lang"><summary aria-label="Language: English">English</summary><ul><li><a href="../fr/veux-tu-etre-ma-valentine/" lang="fr" hreflang="fr">Français : Veux-tu être ma Valentine ?</a></li><li><a href="../de/willst-du-mein-valentin-sein/" lang="de" hreflang="de">Deutsch: Willst du mein Valentin sein?</a></li><li><a href="../es/quieres-ser-mi-san-valentin/" lang="es" hreflang="es">Español: ¿Quieres ser mi San Valentín?</a></li></ul></details>
-    </nav>
-  </div>
+<header class="top maker-only">
+  <a class="brand" href="../">Surprise <span>by Link</span></a>
+  <nav aria-label="Main">
+    <a href="../ideas/">All ideas</a>
+    <a href="../about/">About</a>
+    <details class="lang"><summary aria-label="Language: English">English</summary><ul><li><a href="../fr/veux-tu-etre-ma-valentine/" lang="fr" hreflang="fr">Français : Veux-tu être ma Valentine ?</a></li><li><a href="../de/willst-du-mein-valentin-sein/" lang="de" hreflang="de">Deutsch: Willst du mein Valentin sein?</a></li><li><a href="../es/quieres-ser-mi-san-valentin/" lang="es" hreflang="es">Español: ¿Quieres ser mi San Valentín?</a></li></ul></details>
+  </nav>
 </header>
 
 <main>
@@ -149,8 +150,8 @@
     <div class="side maker-only">
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a> / Digital Valentine Card</nav>
       <h1>A digital valentine card they can ride</h1>
-      <p class="lede">Write a few words by hand. They become a ski trail through a forest. Your valentine rides it, and only sees what it says from the sky.</p>
       <p class="notice" id="bad-link" hidden>That link looks incomplete, so it could not be opened. Ask the sender to copy it again, or make your own below.</p>
+      <p class="lede">Write a few words by hand. They become a ski trail through a forest. Your valentine rides it, and only sees what it says from the sky.</p>
     </div>
 
     <section class="preview" aria-label="The card">
@@ -187,132 +188,90 @@
           <button type="button" class="linklike maker-only" id="btn-back">Back to writing</button>
         </div>
         <p class="sr" id="live" role="status" aria-live="polite"></p>
-      </article>
+      <div class="peek maker-only" aria-hidden="true"><p class="peek-cap">At the end of the trail, they read this</p><p data-echo="f-to"></p><p class="big" data-echo="f-note" data-or></p><p data-echo="f-from"></p></div></article>
       <p class="recipient-only own-link"><a href="./">Make your own trail</a></p>
       </div>
     </section>
 
     <form class="controls maker-only" id="controls" autocomplete="off" onsubmit="return false">
-      <fieldset>
-        <legend>The secret words</legend>
-        <p class="hint">Write on the card with a finger or a mouse. Prefer typing? Use this instead.</p>
-        <label class="field">
-          <span>Type it</span>
-          <input type="text" id="f-type" maxlength="24" placeholder="e.g. Marry me" aria-describedby="type-note">
-        </label>
-        <p class="hint" id="type-note" role="status"></p>
-        <div class="ideas" aria-label="Start from a shape">
-          <button type="button" data-shape="heart">Heart</button>
-          <button type="button" data-shape="star">Star</button>
-          <button type="button" data-shape="smile">Smile</button>
-          <button type="button" data-shape="ring">Ring</button>
-          <button type="button" data-shape="infinity">Infinity</button>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>The place</legend>
-        <div class="field">
-          <span id="lbl-scene">Scene</span>
-          <div class="chips" role="radiogroup" aria-labelledby="lbl-scene" id="scene-list"></div>
-        </div>
-        <div class="field">
-          <span id="lbl-color">Color of the rider</span>
-          <div class="swatches" role="radiogroup" aria-labelledby="lbl-color" id="color-list"></div>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>The note at the end</legend>
-        <label class="field">
-          <span>Their name <i>(optional)</i></span>
-          <input type="text" id="f-to" maxlength="24" placeholder="e.g. Sam" autocapitalize="words">
-        </label>
-        <label class="field">
-          <span>Your note</span>
-          <textarea id="f-note" maxlength="140" rows="2" placeholder="Happy Valentine's Day"></textarea>
-        </label>
-        <label class="field">
-          <span>Signed <i>(optional)</i></span>
-          <input type="text" id="f-from" maxlength="40" placeholder="e.g. Love, Alex">
-        </label>
-      </fieldset>
-
-      <fieldset>
-        <legend>Send the link</legend>
-        <label class="field">
-          <span>Your link</span>
-          <input type="text" id="link-out" readonly aria-describedby="link-note">
-        </label>
-        <div class="actions">
-          <button type="button" class="btn btn-primary" id="btn-copy">Copy link</button>
-          <button type="button" class="btn" id="btn-share" hidden>Share…</button>
-          <a class="btn" id="btn-open" href="#" target="_blank" rel="noopener">Open it as they will</a>
-        </div>
-        <p class="hint" id="copy-status" role="status" aria-live="polite"></p>
-        <p class="hint" id="link-note">The link is long because your drawing is inside it, not on a server. Anyone who has the link can open the card.</p>
-      </fieldset>
+<div class="fill maker-only">
+        <ol class="fill-tabs" aria-label="Steps"><li><button type="button" data-name="Words"><i>1</i>Words</button></li><li><button type="button" data-name="Note"><i>2</i>Note</button></li><li><button type="button" data-name="Scene"><i>3</i>Scene</button></li><li><button type="button" data-name="Send"><i>4</i>Send</button></li></ol>
+        <section class="fill-step" data-name="name" data-scene="">
+          <h2 tabindex="-1">The secret words</h2>
+          <p class="hint">Type below, or draw on the big picture with a finger or the mouse.</p><label class="field main"><span>Type it</span><input type="text" id="f-type" maxlength="24" placeholder="e.g. Marry me" aria-describedby="type-note"></label><p class="hint" id="type-note" role="status"></p><div class="set"><span aria-hidden="true">Or start from a shape</span><div class="swift" role="group" aria-label="Start from a shape"><button type="button" data-shape="heart">Heart</button><button type="button" data-shape="star">Star</button><button type="button" data-shape="smile">Smile</button><button type="button" data-shape="ring">Ring</button><button type="button" data-shape="infinity">Infinity</button></div></div>
+        </section>
+        <section class="fill-step" data-name="note" data-scene="" hidden>
+          <h2 tabindex="-1">The note at the end</h2>
+          <label class="field main"><span>Your note</span><textarea class="grow" id="f-note" maxlength="140" placeholder="Happy Valentine's Day" rows="2"></textarea></label><div class="two"><label class="field"><span>Their name <i>(optional)</i></span><input type="text" id="f-to" maxlength="24" placeholder="e.g. Sam" autocapitalize="words"></label><label class="field"><span>Signed <i>(optional)</i></span><input type="text" id="f-from" maxlength="40" placeholder="e.g. Love, Alex"></label></div>
+        </section>
+        <section class="fill-step" data-name="look" data-scene="" hidden>
+          <h2 tabindex="-1">The place</h2>
+          <div class="set"><span aria-hidden="true">Scene</span><div class="chipset" role="radiogroup" aria-label="Scene" id="scene-list"></div></div><div class="set"><span aria-hidden="true">Color of the rider</span><div class="dyes" role="radiogroup" aria-label="Color of the rider" id="color-list"></div></div>
+        </section>
+        <section class="fill-step" data-name="send" data-scene="env" hidden>
+          <h2 tabindex="-1">Send the link</h2>
+          <button type="button" class="go" id="btn-copy">Copy link</button>
+          <p id="copy-status" role="status" aria-live="polite"></p>
+          <div class="also"><button type="button" class="play" data-play="btn-ride">Play it here</button><a class="play" id="btn-open" href="#" target="_blank" rel="noopener">Open it as they will</a><button type="button" class="play" id="btn-share" hidden>Share…</button></div>
+          <label class="field"><span>Your link</span><input type="text" id="link-out" readonly aria-describedby="link-note"></label>
+          <p class="hint" id="link-note">The link is long because your drawing is inside it, not on a server. Anyone who has the link can open the card.</p>
+        </section>
+        <div class="fill-nav"><button type="button" class="fill-back" hidden>Back</button><button type="button" class="fill-next">Next: <span>Note</span></button></div>
+      </div>
     </form>
   </div>
 
   <!-- Ad slot placeholder: one unit below the tool, only on the maker view, never on the page the recipient sees. Leave empty until an ad account is approved. -->
 
-  <div class="wrap read maker-only">
-    <section>
-    <h2>How the card works</h2>
-    <ol>
-      <li><b>Write on the ground.</b> One word, a date or a small drawing. The trees move out of the way of your line.</li>
-      <li><b>Pick a place.</b> Skis in the snow, a paper boat among lanterns, or a paper plane above the clouds.</li>
-      <li><b>Send the link.</b> They steer along the trail and pick up hearts. Every gap between your strokes becomes a jump.</li>
-      <li><b>The view from above.</b> After the last turn the camera climbs, and the trail becomes your handwriting. Your note opens under it.</li>
-    </ol>
+  <div class="under maker-only">
+    <section class="band rides">
+      <h2>Three words are plenty</h2>
+      <div class="more-row">
+        <button type="button" class="ride-card" data-set='{"f-type":"BE MINE","scene":"snow"}'><img src="../assets/ideas/be-mine.webp" alt="" width="720" height="540" loading="lazy"><b>Be mine</b><span>Skis, a forest at dusk, hearts to pick up.</span></button>
+        <button type="button" class="ride-card" data-set='{"f-type":"MARRY ME","scene":"sea","f-note":"Now turn around."}'><img src="../assets/ideas/marry-me.webp" alt="" width="720" height="540" loading="lazy"><b>Marry me</b><span>A paper boat on a sea full of lanterns.</span></button>
+        <button type="button" class="ride-card" data-set='{"f-type":"MISS YOU","scene":"sky","f-note":"Come home soon."}'><img src="../assets/ideas/miss-you.webp" alt="" width="720" height="540" loading="lazy"><b>Miss you</b><span>A paper plane above the clouds.</span></button>
+      </div>
     </section>
-    <section class="tips"><div>
-    <h2>What to write in a digital valentine card</h2>
-    <ul>
-      <li><b>Two or three short words.</b> "Be mine", "Miss you", "Marry me".</li>
-      <li><b>A name only you use.</b> Nicknames make the best reveal.</li>
-      <li><b>A date.</b> The day you met, or the day you want to keep free.</li>
-      <li><b>A drawing.</b> A heart with an arrow, a cat, the outline of a place you both know.</li>
-    </ul>
-    </div><div>
-    <h2>Tips for a good trail</h2>
-    <ul>
-      <li><b>Join your letters.</b> One long line gives a smooth ride. Separate strokes give more jumps.</li>
-      <li><b>Write big.</b> Wide loops are fun to steer, and big letters are easy to read from the sky.</li>
-      <li><b>Try it first.</b> "Ride it" plays the card right here.</li>
-      <li><b>Do not give it away.</b> Send the link with "follow this to the end" and nothing else.</li>
-    </ul>
-    </div></section>
+
     <section>
-    <h2>Questions people ask</h2>
-    <details><summary>Is this digital valentine card free?</summary><p>Yes. You can make as many cards as you like. There is no account and nothing to install.</p></details>
-    <details><summary>What does the other person see?</summary><p>A small figure standing on a trail at dusk and a Start button. They steer along your line for up to a minute, picking up hearts. At the end the camera climbs into the sky, and the whole trail turns out to be the words you wrote.</p></details>
-    <details><summary>Can I type instead of drawing?</summary><p>Yes. Type up to 24 letters or numbers and the page draws them as one line. You can also start from a heart, a star, a smile, a ring or an infinity sign.</p></details>
-    <details><summary>What should I write?</summary><p>Short things work best: a nickname, a date, "Marry me", "Be mine", or a little drawing only the two of you understand. Long sentences make a long ride with small letters. Put the longer words in the note that opens at the end.</p></details>
-    <details><summary>Does it work on a phone?</summary><p>It is made for phones. Slide a finger to steer and tap during a jump to spin. On a computer, use the mouse or the arrow keys.</p></details>
-    <details><summary>What if they cannot play, or do not want to?</summary><p>There is a Skip button during the ride that goes straight to the view from above. If a device is set to reduce motion, the card opens as a still drawing with your note.</p></details>
-    <details><summary>Can other people read my card?</summary><p>Anyone who has the link can open it. The drawing and the note are kept inside the link, in the part after the # sign, and are not uploaded to this site. They are encoded, not encrypted, so leave out anything private.</p></details>
-    <details><summary>Does the link expire?</summary><p>No. It works for as long as this site is online.</p></details>
+      <h2 class="is-long">How the card works</h2>
+      <ol class="steps wide"><li><b>Write on the ground.</b> One word, a date or a small drawing. The trees move out of the way of your line.</li><li><b>Pick a place.</b> Skis in the snow, a paper boat among lanterns, or a paper plane above the clouds.</li><li><b>Send the link.</b> They steer along the trail and pick up hearts. Every gap between your strokes becomes a jump.</li><li><b>The view from above.</b> After the last turn the camera climbs, and the trail becomes your handwriting. Your note opens under it.</li></ol>
     </section>
-    <section>
-    <h2>More link makers</h2>
-    <ul class="more-links">
-      <li><a href="../digital-birthday-card/">Digital Birthday Card</a>: they ride along a name and play the birthday song.</li>
-      <li><a href="../will-you-be-my-valentine/">Will You Be My Valentine? Link</a>: ask the question with a playful No button.</li>
-      <li><a href="../digital-scratch-card/">Digital Scratch Card</a>: hide a message under a scratch-off panel.</li>
-      <li><a href="../digital-bouquet/">Digital Bouquet</a>: they make it rain and the flowers bloom.</li>
-      <li><a href="../virtual-gender-reveal/">Virtual Gender Reveal</a>: share the news with a scratch-off, a countdown or balloons.</li>
-    </ul>
+
+    <section class="split top-split">
+      <div><h2 class="is-long">What to write in a digital valentine card</h2><ol class="steps "><li><b>Two or three short words.</b> "Be mine", "Miss you", "Marry me".</li><li><b>A name only you use.</b> Nicknames make the best reveal.</li><li><b>A date.</b> The day you met, or the day you want to keep free.</li><li><b>A drawing.</b> A heart with an arrow, a cat, the outline of a place you both know.</li></ol></div>
+      <div><h2 class="is-long">Tips for a good trail</h2><ol class="steps "><li><b>Join your letters.</b> One long line gives a smooth ride. Separate strokes give more jumps.</li><li><b>Write big.</b> Wide loops are fun to steer, and big letters are easy to read from the sky.</li><li><b>Try it first.</b> "Ride it" plays the card right here.</li><li><b>Do not give it away.</b> Send the link with "follow this to the end" and nothing else.</li></ol></div>
+    </section>
+
+    <section class="faq ">
+      <h2>Before you send it</h2>
+      <div>
+        <details><summary>Is this digital valentine card free?</summary><p>Yes. You can make as many cards as you like. There is no account and nothing to install.</p></details>
+        <details><summary>What does the other person see?</summary><p>A small figure standing on a trail at dusk and a Start button. They steer along your line for up to a minute, picking up hearts. At the end the camera climbs into the sky, and the whole trail turns out to be the words you wrote.</p></details>
+        <details><summary>Can I type instead of drawing?</summary><p>Yes. Type up to 24 letters or numbers and the page draws them as one line. You can also start from a heart, a star, a smile, a ring or an infinity sign.</p></details>
+        <details><summary>What should I write?</summary><p>Short things work best: a nickname, a date, "Marry me", "Be mine", or a little drawing only the two of you understand. Long sentences make a long ride with small letters. Put the longer words in the note that opens at the end.</p></details>
+        <details><summary>Does it work on a phone?</summary><p>It is made for phones. Slide a finger to steer and tap during a jump to spin. On a computer, use the mouse or the arrow keys.</p></details>
+        <details><summary>What if they cannot play, or do not want to?</summary><p>There is a Skip button during the ride that goes straight to the view from above. If a device is set to reduce motion, the card opens as a still drawing with your note.</p></details>
+        <details><summary>Can other people read my card?</summary><p>Anyone who has the link can open it. The drawing and the note are kept inside the link, in the part after the # sign, and are not uploaded to this site. They are encoded, not encrypted, so leave out anything private.</p></details>
+        <details><summary>Does the link expire?</summary><p>No. It works for as long as this site is online.</p></details>
+      </div>
+    </section>
+
+    <section class="more">
+      <h2>Send something else</h2>
+      <div class="more-row">
+      <a class="more-card" href="../digital-birthday-card/"><video muted loop playsinline preload="none" poster="../assets/clips/birthday.webp" data-src="../assets/clips/birthday.mp4" width="720" height="540" aria-hidden="true"></video><b>Digital Birthday Card</b><span>They ride along a name and play the birthday song.</span></a>
+      <a class="more-card" href="../will-you-be-my-valentine/"><video muted loop playsinline preload="none" poster="../assets/clips/valentine.webp" data-src="../assets/clips/valentine.mp4" width="720" height="540" aria-hidden="true"></video><b>Will You Be My Valentine? Link</b><span>Ask the question with a playful No button.</span></a>
+      <a class="more-card" href="../digital-scratch-card/"><video muted loop playsinline preload="none" poster="../assets/clips/scratch.webp" data-src="../assets/clips/scratch.mp4" width="720" height="540" aria-hidden="true"></video><b>Digital Scratch Card</b><span>Hide a message under a scratch-off panel.</span></a>
+      <a class="more-card" href="../digital-bouquet/"><video muted loop playsinline preload="none" poster="../assets/ideas/rain-bouquet.webp" data-src="../assets/ideas/rain-bouquet.mp4" width="720" height="540" aria-hidden="true"></video><b>Digital Bouquet</b><span>They make it rain and the flowers bloom.</span></a>
+      </div>
     </section>
   </div>
 </main>
 
-<footer class="site-footer maker-only">
-  <div class="wrap">
-    <span>© 2026 Surprise by Link. Free surprise links to send to someone.</span>
-    <span><a href="../ideas/">All ideas</a> · <a href="../about/">About</a> · <a href="../contact/">Contact</a> · <a href="../privacy/">Privacy</a></span>
-  </div>
+<footer class="bottom maker-only">
+  <span>© 2026 Surprise by Link. Free surprise links to send to someone.</span>
+  <span><a href="../ideas/">All ideas</a> · <a href="../about/">About</a> · <a href="../contact/">Contact</a> · <a href="../privacy/">Privacy</a></span>
 </footer>
 
 <script src="../assets/link.js"></script>
@@ -320,5 +279,7 @@
 <script src="../assets/motion.js"></script>
 <script src="../assets/trail/strokes.js"></script>
 <script src="../assets/trail/trail-page.js"></script>
+<script src="../assets/studio.js"></script>
+<script src="../assets/fill.js"></script>
 </body>
 </html>

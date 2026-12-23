@@ -16,11 +16,14 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A scratch card that is still covered">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#1f55e0">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="tool.css">
+<link rel="stylesheet" href="../assets/studio.css">
+<link rel="stylesheet" href="look.css">
+<link rel="stylesheet" href="../assets/fill.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -66,18 +69,16 @@
 </script>
 <script src="../assets/stats.js" defer></script>
 </head>
-<body>
-<a class="skip maker-only" href="#tool">Skip to the card maker</a>
+<body class="studio has-fill p-scratch">
+<a class="skip maker-only" href="#controls">Skip to the card maker</a>
 
-<header class="site-header maker-only">
-  <div class="wrap">
-    <a class="brand" href="../">Surprise <span>by Link</span></a>
-    <nav class="site-nav" aria-label="Main">
-      <a href="../ideas/">All ideas</a>
-      <a href="../about/">About</a>
-      <details class="lang"><summary aria-label="Language: English">English</summary><ul><li><a href="../fr/carte-anniversaire-virtuelle/" lang="fr" hreflang="fr">Français : Carte d’anniversaire virtuelle</a></li><li><a href="../de/digitale-geburtstagskarte/" lang="de" hreflang="de">Deutsch: Digitale Geburtstagskarte</a></li><li><a href="../es/tarjeta-de-cumpleanos-virtual/" lang="es" hreflang="es">Español: Tarjeta de cumpleaños virtual</a></li></ul></details>
-    </nav>
-  </div>
+<header class="top maker-only">
+  <a class="brand" href="../">Surprise <span>by Link</span></a>
+  <nav aria-label="Main">
+    <a href="../ideas/">All ideas</a>
+    <a href="../about/">About</a>
+    <details class="lang"><summary aria-label="Language: English">English</summary><ul><li><a href="../fr/carte-anniversaire-virtuelle/" lang="fr" hreflang="fr">Français : Carte d’anniversaire virtuelle</a></li><li><a href="../de/digitale-geburtstagskarte/" lang="de" hreflang="de">Deutsch: Digitale Geburtstagskarte</a></li><li><a href="../es/tarjeta-de-cumpleanos-virtual/" lang="es" hreflang="es">Español: Tarjeta de cumpleaños virtual</a></li></ul></details>
+  </nav>
 </header>
 
 <main>
@@ -85,13 +86,13 @@
     <div class="side maker-only">
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a> / Digital Scratch Card</nav>
       <h1>Digital Scratch Card Maker</h1>
-      <p class="lede">Hide a message under a scratch-off panel and send the card as a link. They rub it off with a finger and read what is underneath. Free, with no sign-up and no app.</p>
       <p class="notice" id="bad-link" hidden>That link looks incomplete, so it could not be opened. Ask the sender to copy it again, or make your own below.</p>
+      <p class="lede">Hide a message under a scratch-off panel and send the card as a link. They rub it off with a finger and read what is underneath. Free, with no sign-up and no app.</p>
     </div>
 
     <section class="preview" aria-label="The scratch card">
       <div class="sticky">
-      <article class="stage scard" id="card">
+      <article class="stage scard beside" id="card">
         <div class="ticket" id="ticket">
         <p class="s-to" id="s-to"></p>
         <h2 class="s-title" id="s-title">A little something for you</h2>
@@ -115,133 +116,75 @@
     </section>
 
     <form class="controls maker-only" id="controls" autocomplete="off" onsubmit="return false">
-      <fieldset>
-        <legend>What is on the card?</legend>
-        <label class="field">
-          <span>Card title</span>
-          <input type="text" id="f-t" maxlength="50" value="A little something for you">
-        </label>
-        <label class="field">
-          <span>Their name <i>(optional)</i></span>
-          <input type="text" id="f-to" maxlength="24" placeholder="e.g. Sam" autocapitalize="words">
-        </label>
-        <label class="field">
-          <span>The hidden message</span>
-          <textarea id="f-m" maxlength="120" rows="2">Dinner is on me tonight!</textarea>
-        </label>
-        <div class="field">
-          <span id="lbl-emoji">Big emoji above the message <i>(optional)</i></span>
-          <div class="chips chips-emoji" role="radiogroup" aria-labelledby="lbl-emoji" id="emoji-chips">
-            <label><input type="radio" name="emoji" value="0" checked><b>None</b></label>
-          </div>
-        </div>
-        <label class="field">
-          <span>Small line under the message <i>(optional)</i></span>
-          <input type="text" id="f-s" maxlength="60" placeholder="e.g. Love, Alex">
-        </label>
-      </fieldset>
-
-      <fieldset>
-        <legend>The scratch-off panel</legend>
-        <div class="field">
-          <span id="lbl-color">Color</span>
-          <div class="swatches" role="radiogroup" aria-labelledby="lbl-color">
-            <label><input type="radio" name="color" value="silver" checked><span><i class="sw sw-silver"></i>Silver</span></label>
-            <label><input type="radio" name="color" value="gold"><span><i class="sw sw-gold"></i>Gold</span></label>
-            <label><input type="radio" name="color" value="rose"><span><i class="sw sw-rose"></i>Rose</span></label>
-            <label><input type="radio" name="color" value="teal"><span><i class="sw sw-teal"></i>Teal</span></label>
-            <label><input type="radio" name="color" value="night"><span><i class="sw sw-night"></i>Midnight</span></label>
-          </div>
-        </div>
-        <div class="field">
-          <span id="lbl-pattern">Pattern</span>
-          <div class="chips" role="radiogroup" aria-labelledby="lbl-pattern">
-            <label><input type="radio" name="pattern" value="plain" checked><b>Plain foil</b></label>
-            <label><input type="radio" name="pattern" value="dots"><b>Dots</b></label>
-            <label><input type="radio" name="pattern" value="stripes"><b>Stripes</b></label>
-            <label><input type="radio" name="pattern" value="stars"><b>Stars</b></label>
-          </div>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>Send the link</legend>
-        <label class="field">
-          <span>Your link</span>
-          <input type="text" id="link-out" readonly aria-describedby="link-note">
-        </label>
-        <div class="actions">
-          <button type="button" class="btn btn-primary" id="btn-copy">Copy link</button>
-          <button type="button" class="btn" id="btn-share" hidden>Share…</button>
-          <a class="btn" id="btn-open" href="#" target="_blank" rel="noopener">Open it as they will</a>
-        </div>
-        <p class="hint" id="copy-status" role="status" aria-live="polite"></p>
-        <p class="hint" id="link-note">The link updates as you type. Your words are kept inside the link, not on a server, so anyone who has the link can read them.</p>
-      </fieldset>
+<div class="fill maker-only">
+        <ol class="fill-tabs" aria-label="Steps"><li><button type="button" data-name="Message"><i>1</i>Message</button></li><li><button type="button" data-name="Look"><i>2</i>Look</button></li><li><button type="button" data-name="Send"><i>3</i>Send</button></li></ol>
+        <section class="fill-step" data-name="write" data-scene="">
+          <h2 tabindex="-1">What is under the foil?</h2>
+          <label class="field main"><span>The hidden message</span><textarea class="grow" id="f-m" maxlength="120" rows="2">Dinner is on me tonight!</textarea></label><div class="swift"><button type="button" data-fill="f-m">I got the job!</button><button type="button" data-fill="f-m">Good for one free hug</button><button type="button" data-fill="f-m">Pack a bag!</button></div><label class="field"><span>Card title</span><input type="text" id="f-t" maxlength="50" value="A little something for you"></label><div class="two"><label class="field"><span>Their name <i>(optional)</i></span><input type="text" id="f-to" maxlength="24" placeholder="e.g. Sam" autocapitalize="words"></label><label class="field"><span>Signed <i>(optional)</i></span><input type="text" id="f-s" maxlength="60" placeholder="e.g. Love, Alex"></label></div>
+        </section>
+        <section class="fill-step" data-name="look" data-scene="" hidden>
+          <h2 tabindex="-1">Pick a look</h2>
+          <div class="set"><span aria-hidden="true">Foil color</span><div class="named" role="radiogroup" aria-label="Color"><label><input type="radio" name="color" value="silver" checked><i class="sw sw-silver"></i>Silver</label><label><input type="radio" name="color" value="gold"><i class="sw sw-gold"></i>Gold</label><label><input type="radio" name="color" value="rose"><i class="sw sw-rose"></i>Rose</label><label><input type="radio" name="color" value="teal"><i class="sw sw-teal"></i>Teal</label><label><input type="radio" name="color" value="night"><i class="sw sw-night"></i>Midnight</label></div></div><div class="set"><span aria-hidden="true">Foil pattern</span><div class="chipset " role="radiogroup" aria-label="Pattern"><label><input type="radio" name="pattern" value="plain" checked><b>Plain foil</b></label><label><input type="radio" name="pattern" value="dots"><b>Dots</b></label><label><input type="radio" name="pattern" value="stripes"><b>Stripes</b></label><label><input type="radio" name="pattern" value="stars"><b>Stars</b></label></div></div><div class="set"><span aria-hidden="true">Big emoji under the foil <i>(optional)</i></span><div class="chipset emo" role="radiogroup" aria-label="Big emoji above the message (optional)" id="emoji-chips"><label title="None"><input type="radio" name="emoji" value="0" checked aria-label="None"><b aria-hidden="true">–</b></label></div></div>
+        </section>
+        <section class="fill-step" data-name="send" data-scene="env" hidden>
+          <h2 tabindex="-1">Send the link</h2>
+          <button type="button" class="go" id="btn-copy">Copy link</button>
+          <p id="copy-status" role="status" aria-live="polite"></p>
+          <div class="also"><a class="play" id="btn-open" href="#" target="_blank" rel="noopener">Open it as they will</a><button type="button" class="play" id="btn-share" hidden>Share…</button></div>
+          <label class="field"><span>Your link</span><input type="text" id="link-out" readonly aria-describedby="link-note"></label>
+          <p class="hint" id="link-note">The link updates as you type. Your words are kept inside the link, not on a server, so anyone who has the link can read them.</p>
+        </section>
+        <div class="fill-nav"><button type="button" class="fill-back" hidden>Back</button><button type="button" class="fill-next">Next: <span>Look</span></button></div>
+      </div>
     </form>
   </div>
 
   <!-- Ad slot placeholder: one unit below the tool, only on the maker view, never on the page the recipient sees. Leave empty until an ad account is approved. -->
 
-  <div class="wrap read maker-only">
+  <div class="under maker-only">
     <section>
-    <h2>How it works</h2>
-    <ol>
-      <li><b>Write the card.</b> Give it a title, then type the message that sits under the panel. Add a big emoji or a small sign-off line if you like.</li>
-      <li><b>Choose the panel.</b> Five foil colors and four patterns. The preview on this page is a real card, so try scratching it.</li>
-      <li><b>Send the link.</b> Paste it into a text, a chat or an email. It opens as a normal web page with only the card on it.</li>
-    </ol>
+      <h2>What are you hiding?</h2>
+      <div class="lines"><button type="button" data-set='{"f-t": "A little something for you", "f-m": "Dinner is on me tonight!", "emoji": "7", "color": "gold", "pattern": "stars"}'>Dinner is on me tonight!</button><button type="button" data-set='{"f-t": "Clear your weekend", "f-m": "Pack a bag. We leave Friday at 6.", "emoji": "3", "color": "teal", "pattern": "stripes"}'>Pack a bag. We leave Friday at 6.</button><button type="button" data-set='{"f-t": "Family coupon", "f-m": "Good for one chore-free Saturday", "emoji": "5", "color": "silver", "pattern": "plain"}'>Good for one chore-free Saturday</button><button type="button" data-set='{"f-t": "I have news", "f-m": "I got the job!", "emoji": "1", "color": "rose", "pattern": "dots"}'>I got the job!</button><button type="button" data-set='{"f-t": "You saved my week", "f-m": "Thank you! Next coffee is on me.", "emoji": "8", "color": "silver", "pattern": "plain"}'>Thank you! Next coffee is on me.</button><button type="button" data-set='{"f-t": "Your next clue", "f-m": "Look behind the blue door.", "emoji": "4", "color": "night", "pattern": "stars"}'>Look behind the blue door.</button></div>
     </section>
-    <section class="tips"><div>
-    <h2>What to hide under a digital scratch card</h2>
-    <ul>
-      <li><b>A treat.</b> "Dinner is on me tonight", "One free car wash", "You pick the movie".</li>
-      <li><b>A plan.</b> "Pack a bag. We leave Friday at 6." Use the small line for the one detail they need.</li>
-      <li><b>News.</b> A new job, a moving date, exam results, a visit home.</li>
-      <li><b>A thank-you.</b> A sentence of praise reads better when somebody has to work a little to see it.</li>
-      <li><b>A coupon for the family.</b> "Good for one chore-free Saturday". Children will scratch it more than once.</li>
-      <li><b>A clue.</b> The next step of a treasure hunt, or a hint about a present that is still wrapped.</li>
-    </ul>
-    </div><div>
-    <h2>Tips for a card that reads well</h2>
-    <ul>
-      <li><b>Keep the hidden message short.</b> A few words show in large type. Longer messages still fit, in smaller letters.</li>
-      <li><b>Let the title tease.</b> "Your weekend plans" or "Scratch before Friday" gives a reason to start rubbing.</li>
-      <li><b>Match the panel to the mood.</b> Gold and silver look like a lottery ticket. Rose suits a date. Midnight with stars suits a late-night surprise.</li>
-      <li><b>Test it first.</b> "Open it as they will" shows the exact page your friend gets.</li>
-    </ul>
-    </div></section>
-    <section>
-    <h2>Works without a mouse or a steady hand</h2>
-    <p>Not everyone can rub a small panel on a screen. Under every card there is a Reveal button that uncovers the message with one tap or one key press, and the message is then read out by screen readers. Scratching on a phone does not scroll the page, and the card clears by itself once a little over half of the panel is gone.</p>
+
+    <section class="band foil">
+      <h2>Rub, rub, rub</h2>
+      <ol class="steps wide"><li><b>Write the card.</b> Give it a title, then type the message that sits under the panel. Add a big emoji or a small sign-off line if you like.</li><li><b>Choose the panel.</b> Five foil colors and four patterns. The preview on this page is a real card, so try scratching it.</li><li><b>Send the link.</b> Paste it into a text, a chat or an email. It opens as a normal web page with only the card on it.</li></ol>
     </section>
-    <section>
-    <h2>Questions people ask</h2>
-    <details><summary>Is the digital scratch card free?</summary><p>Yes. You can make as many cards as you like. There is no account and nothing to install.</p></details>
-    <details><summary>Does the other person need an app or an account?</summary><p>No. The link opens as a normal web page in any phone or computer browser.</p></details>
-    <details><summary>How do they scratch it?</summary><p>On a phone they rub the panel with a finger. On a computer they hold the mouse button down and drag. When a little over half of the panel is gone, the rest clears by itself. A Reveal button under the card does the same thing for people who use a keyboard or a screen reader.</p></details>
-    <details><summary>Will I know when they scratch it?</summary><p>No. The page does not send anything back to you, so it cannot tell you whether the link was opened or the card was scratched.</p></details>
-    <details><summary>Does the link expire?</summary><p>No. There is no time limit and no limit on how many times it can be opened. It works for as long as this site is online.</p></details>
-    <details><summary>Who can read the hidden message?</summary><p>Anyone who has the link. The message is kept inside the link itself, in the part of the address after the # sign, and is not uploaded to this site. It is encoded, not encrypted, so do not use a card for passwords, gift card codes or anything private.</p></details>
-    <details><summary>Can I use it for a prize draw or a giveaway?</summary><p>Not for a real one. Everyone who opens the same link sees the same message, and the card can be scratched again as often as they like. Nothing is random. It is made for fun and for surprises, not for drawing winners.</p></details>
+
+    <section class="split top-split">
+      <div><h2 class="is-long">Tips for a card that reads well</h2><ol class="steps "><li><b>Keep the hidden message short.</b> A few words show in large type. Longer messages still fit, in smaller letters.</li><li><b>Let the title tease.</b> "Your weekend plans" or "Scratch before Friday" gives a reason to start rubbing.</li><li><b>Match the panel to the mood.</b> Gold and silver look like a lottery ticket. Rose suits a date. Midnight with stars suits a late-night surprise.</li><li><b>Test it first.</b> "Open it as they will" shows the exact page your friend gets.</li></ol></div>
+      <div><h2 class="is-long">Works without a mouse or a steady hand</h2><p class="long">Not everyone can rub a small panel on a screen. Under every card there is a Reveal button that uncovers the message with one tap or one key press, and the message is then read out by screen readers. Scratching on a phone does not scroll the page, and the card clears by itself once a little over half of the panel is gone.</p></div>
     </section>
-    <section>
-    <h2>More link makers</h2>
-    <ul class="more-links">
-      <li><a href="../digital-birthday-card/">Digital Birthday Card</a>: they ride along a name and play the birthday song.</li>
-      <li><a href="../digital-bouquet/">Digital Bouquet</a>: they make it rain and the flowers bloom.</li>
-      <li><a href="../virtual-gender-reveal/">Virtual Gender Reveal</a>: share the news with a scratch-off, a countdown or balloons.</li>
-      <li><a href="../will-you-be-my-valentine/">Will You Be My Valentine? Link</a>: ask the question with a playful No button.</li>
-    </ul>
+
+    <section class="faq ">
+      <h2>Before you send it</h2>
+      <div>
+        <details><summary>Is the digital scratch card free?</summary><p>Yes. You can make as many cards as you like. There is no account and nothing to install.</p></details>
+        <details><summary>Does the other person need an app or an account?</summary><p>No. The link opens as a normal web page in any phone or computer browser.</p></details>
+        <details><summary>How do they scratch it?</summary><p>On a phone they rub the panel with a finger. On a computer they hold the mouse button down and drag. When a little over half of the panel is gone, the rest clears by itself. A Reveal button under the card does the same thing for people who use a keyboard or a screen reader.</p></details>
+        <details><summary>Will I know when they scratch it?</summary><p>No. The page does not send anything back to you, so it cannot tell you whether the link was opened or the card was scratched.</p></details>
+        <details><summary>Does the link expire?</summary><p>No. There is no time limit and no limit on how many times it can be opened. It works for as long as this site is online.</p></details>
+        <details><summary>Who can read the hidden message?</summary><p>Anyone who has the link. The message is kept inside the link itself, in the part of the address after the # sign, and is not uploaded to this site. It is encoded, not encrypted, so do not use a card for passwords, gift card codes or anything private.</p></details>
+        <details><summary>Can I use it for a prize draw or a giveaway?</summary><p>Not for a real one. Everyone who opens the same link sees the same message, and the card can be scratched again as often as they like. Nothing is random. It is made for fun and for surprises, not for drawing winners.</p></details>
+      </div>
+    </section>
+
+    <section class="more">
+      <h2>Send something else</h2>
+      <div class="more-row">
+      <a class="more-card" href="../digital-birthday-card/"><video muted loop playsinline preload="none" poster="../assets/clips/birthday.webp" data-src="../assets/clips/birthday.mp4" width="720" height="540" aria-hidden="true"></video><b>Digital Birthday Card</b><span>They ride along a name and play the birthday song.</span></a>
+      <a class="more-card" href="../digital-bouquet/"><video muted loop playsinline preload="none" poster="../assets/ideas/rain-bouquet.webp" data-src="../assets/ideas/rain-bouquet.mp4" width="720" height="540" aria-hidden="true"></video><b>Digital Bouquet</b><span>They make it rain and the flowers bloom.</span></a>
+      <a class="more-card" href="../virtual-gender-reveal/"><video muted loop playsinline preload="none" poster="../assets/clips/gender.webp" data-src="../assets/clips/gender.mp4" width="720" height="540" aria-hidden="true"></video><b>Virtual Gender Reveal</b><span>Share the news with a scratch-off, a countdown or balloons.</span></a>
+      <a class="more-card" href="../will-you-be-my-valentine/"><video muted loop playsinline preload="none" poster="../assets/clips/valentine.webp" data-src="../assets/clips/valentine.mp4" width="720" height="540" aria-hidden="true"></video><b>Will You Be My Valentine? Link</b><span>Ask the question with a playful No button.</span></a>
+      </div>
     </section>
   </div>
 </main>
 
-<footer class="site-footer maker-only">
-  <div class="wrap">
-    <span>© 2026 Surprise by Link. Free surprise links to send to someone.</span>
-    <span><a href="../ideas/">All ideas</a> · <a href="../about/">About</a> · <a href="../contact/">Contact</a> · <a href="../privacy/">Privacy</a></span>
-  </div>
+<footer class="bottom maker-only">
+  <span>© 2026 Surprise by Link. Free surprise links to send to someone.</span>
+  <span><a href="../ideas/">All ideas</a> · <a href="../about/">About</a> · <a href="../contact/">Contact</a> · <a href="../privacy/">Privacy</a></span>
 </footer>
 
 <script src="../assets/link.js"></script>
@@ -250,5 +193,7 @@
 <script src="../assets/confetti.js"></script>
 <script src="../assets/motion.js"></script>
 <script src="tool.js"></script>
+<script src="../assets/studio.js"></script>
+<script src="../assets/fill.js"></script>
 </body>
 </html>

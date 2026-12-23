@@ -1,0 +1,21 @@
+/* The garden fills the window: the form on the left, the bouquet on the right. */
+.p-bouquet { --deep: #0f2f2b; --pop: #ffd3dc; --pop-ink: #3d0a22; --soft: #c5ddd4; --on: #fff; }
+.p-bouquet h1 { font-size: clamp(2.6rem, 4.1vw, 4.4rem); max-width: 10ch; text-shadow: 0 2px 24px rgb(12 18 60 / .4); }
+.p-bouquet:not(.is-recipient) [data-mode="show"] #line { left: 70%; width: 46%; top: 92px; font-size: clamp(1.6rem, 2.5vw, 2.6rem); }
+.p-bouquet:not(.is-recipient) #hint { bottom: 112px; }
+.p-bouquet:not(.is-recipient) #hud { inset: 76px var(--pad) auto; }
+.p-bouquet:not(.is-recipient) .stage:not(.is-beside) #end { bottom: 110px; }
+/* While it is being played, the garden has the window to itself. */
+@media (min-width: 901px) { .p-bouquet:not(.is-recipient):has(.stage:not([data-mode="show"])) :is(.side, .fill) { visibility: hidden; } }
+.under > .grow3 .more-row { grid-template-columns: 1.3fr 1fr; gap: 30px clamp(30px, 5vw, 80px); align-items: center; }
+.grow3 .steps { margin: 0; font-size: 1.25rem; gap: 24px; }
+.grow3 video { margin: 0; aspect-ratio: 4 / 3; }
+.p-bouquet .lines { --line: #ffb9c9; --line-bg: #ffb9c9; --line-on: #3d0a22; }
+.p-bouquet .steps.wide { margin-top: 60px; }
+
+@media (max-width: 900px) { .p-bouquet { --behind: #16305c; }
+.p-bouquet:not(.is-recipient) .preview .stage { min-height: 520px; padding: 0; }
+.p-bouquet:not(.is-recipient) [data-mode="show"] #line { left: 50%; width: 92%; top: 22px; }
+.p-bouquet:not(.is-recipient) #hint { bottom: 18px; } .p-bouquet:not(.is-recipient) #hud { inset: 12px 12px auto; } .p-bouquet:not(.is-recipient) .stage:not(.is-beside) #end { bottom: 14px; }
+.under > .grow3 .more-row { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,38 @@
+/* Yellow until the answer: pick it, then play it. */
+.p-gender { --deep: #1b1440; --pop: #ffd23f; --pop-ink: #1b1440; --soft: #cfc9ee; --on: #1b1440; }
+.p-gender:not(.is-recipient) .g-pane { padding: 20px 0; }
+.p-gender:not(.is-recipient) .g-q { font-size: clamp(3rem, 6.2vw, 6.4rem); }
+.p-gender:not(.is-recipient) #pane-empty .g-q { font-size: clamp(2.3rem, 4.4vw, 4.4rem); }
+.p-gender:not(.is-recipient) #pane-result { padding-top: 39vh; }
+.p-gender:not(.is-recipient) .g-word { font-size: clamp(4.4rem, 8vw, 7.4rem); }
+.p-gender:not(.is-recipient) .g-word.is-long { font-size: clamp(3rem, 6vw, 5.4rem); }
+.p-gender h1 { font-size: clamp(2.6rem, 4.3vw, 4.7rem); }
+/* The two-color answer splits down the middle of the free side, so the words stay readable. */
+.p-gender:not(.is-recipient) .gcard.is-mix { background: linear-gradient(90deg, var(--blue) 72.5%, var(--pink) 72.5%); }
+.answers { display: flex; flex-wrap: wrap; gap: 7px; max-width: 480px; }
+.answers label { display: grid; align-items: center; }
+.answers p { flex-basis: 100%; margin: 0 0 2px; font-weight: 800; font-size: 1.35rem; letter-spacing: -.03em; }
+.answers label { position: relative; cursor: pointer; }
+.answers input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.answers b { display: grid; place-items: center; min-height: 54px; padding: 0 20px; border-radius: 999px; color: #fff; font-size: 1.12rem; font-weight: 800; transition: transform .3s cubic-bezier(.2, 1.5, .35, 1); }
+.answers label:hover b { transform: translateY(-4px) rotate(-1.5deg); }
+.a-boy b, .a-boys b { background: #1560c4; } .a-girl b, .a-girls b { background: #cf2568; } .a-mix b { background: linear-gradient(100deg, #1560c4 50%, #cf2568 50%); }
+.a-boy b, .a-girl b { min-height: 66px; padding: 0 38px; font-size: 1.5rem; letter-spacing: -.03em; }
+.p-gender .gcard:is(.is-boy, .is-girl, .is-mix) { --on-stage: #fff; }
+/* The countdown flips blue, pink, white: the words flip with it. */
+.p-gender .gcard.is-ticking:not([style*="255, 255, 255"]) { --on-stage: #fff; }
+.maker:has(.gcard:is(.is-boy, .is-girl, .is-mix)) .answers b { box-shadow: 0 0 0 2.5px #fff; }
+.maker .answers :checked + b { box-shadow: 0 0 0 4px #ffd23f, 0 0 0 8px #1b1440; }
+.answers :focus-visible + b { outline: 3px solid #1b1440; outline-offset: 10px; }
+.p-gender .pickone { max-width: 40ch; margin: 12px 0 0; }
+.p-gender:has(input[name="res"]:checked) .pickone { display: none; }
+.under > .ways { background: #ffd23f; color: #1b1440; --soft: #41360a; }
+.ride-card { display: block; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.ride-card video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; margin-bottom: 14px; transition: transform .5s var(--ease); }
+.ride-card:hover video { transform: scale(1.03) rotate(-1deg); }
+.ride-card b { display: block; font-size: clamp(1.6rem, 2.4vw, 2.2rem); letter-spacing: -.045em; line-height: 1.1; margin-bottom: 6px; }
+.ride-card span { display: block; color: var(--soft); }
+.under > .duo { background: linear-gradient(100deg, #1560c4 50%, #cf2568 50%); --soft: #fff; }
+.top-split { align-items: start; }
+@media (max-width: 700px) { .ways .more-row { grid-template-columns: minmax(0, 1fr); } .under > .duo { background: linear-gradient(#1560c4 50%, #cf2568 50%); } }
+@media (max-width: 900px) { .answers { max-width: none; } .p-gender:not(.is-recipient) #pane-result { padding-top: 170px; } .p-gender:not(.is-recipient) .gcard.is-mix { background: linear-gradient(100deg, var(--blue) 50%, var(--pink) 50%); } }

@@ -22,11 +22,14 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Le prénom Mia en bougies allumées sur un glaçage rose">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#3a1470">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/site.css">
 <link rel="stylesheet" href="../../assets/trail/trail-page.css">
+<link rel="stylesheet" href="../../assets/studio.css">
+<link rel="stylesheet" href="../../assets/trail/look.css">
+<link rel="stylesheet" href="../../assets/fill.css">
 <script type="application/ld+json">
 
 {
@@ -155,26 +158,24 @@
 </script>
 <script src="../../assets/stats.js" defer></script>
 </head>
-<body data-tune="birthday" data-scenes="cake snow sea sky" data-scene="cake" data-color="3" data-draw="MIA" data-note="Joyeux anniversaire !" data-title="Quelqu’un t’a préparé une balade d’anniversaire">
+<body class="studio has-fill wide p-song" data-tune="birthday" data-scenes="cake snow sea sky" data-scene="cake" data-color="3" data-draw="MIA" data-note="Joyeux anniversaire !" data-title="Quelqu’un t’a préparé une balade d’anniversaire">
 <a class="skip maker-only" href="#controls">Aller aux options de la carte</a>
 
-<header class="site-header maker-only">
-  <div class="wrap">
-    <a class="brand" href="../../">Surprise <span>by Link</span></a>
-    <nav class="site-nav is-abroad" aria-label="Navigation principale">
-      <a href="../../ideas/" hreflang="en">Toutes les idées</a>
-      <details class="lang"><summary aria-label="Language: Français">Français</summary><ul><li><a href="../../digital-birthday-card/" lang="en" hreflang="en">English</a></li><li><a href="../../de/digitale-geburtstagskarte/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../../es/tarjeta-de-cumpleanos-virtual/" lang="es" hreflang="es">Español</a></li></ul></details>
-    </nav>
-  </div>
+<header class="top maker-only">
+  <a class="brand" href="../../">Surprise <span>by Link</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="../../ideas/" hreflang="en">Toutes les idées</a>
+    <details class="lang"><summary aria-label="Language: Français">Français</summary><ul><li><a href="../../digital-birthday-card/" lang="en" hreflang="en">English</a></li><li><a href="../../de/digitale-geburtstagskarte/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../../es/tarjeta-de-cumpleanos-virtual/" lang="es" hreflang="es">Español</a></li></ul></details>
+  </nav>
 </header>
 
 <main>
   <div class="maker" id="tool">
     <div class="side maker-only">
       <nav class="breadcrumb" aria-label="Fil d’Ariane"><a href="../../">Accueil</a> / Carte d’anniversaire virtuelle</nav>
-      <h1>Une carte d’anniversaire virtuelle qui joue la chanson en glissant</h1>
-      <p class="lede">Écris son prénom à la main. La personne glisse dessus et joue la chanson d’anniversaire, une étoile après l’autre. Puis le prénom s’allume en bougies, et il ne reste plus qu’à souffler. C’est gratuit et sans inscription.</p>
+      <h1 class="is-long">Une carte d’anniversaire virtuelle qui joue la chanson en glissant</h1>
       <p class="notice" id="bad-link" hidden>Ce lien est incomplet, impossible de l’ouvrir. Demande qu’on te le recopie, ou crée le tien ci-dessous.</p>
+      <p class="lede">Écris son prénom à la main. La personne glisse dessus et joue la chanson d’anniversaire, une étoile après l’autre. Puis le prénom s’allume en bougies, et il ne reste plus qu’à souffler. C’est gratuit et sans inscription.</p>
     </div>
 
     <section class="preview" aria-label="La carte">
@@ -218,132 +219,87 @@
           <button type="button" class="linklike maker-only" id="btn-back">Revenir au dessin</button>
         </div>
         <p class="sr" id="live" role="status" aria-live="polite"></p>
-      </article>
+      <div class="peek maker-only" aria-hidden="true"><p class="peek-cap">Après les bougies, ton petit mot</p><p data-echo="f-to"></p><p class="big" data-echo="f-note" data-or></p><p data-echo="f-from"></p></div></article>
       <p class="recipient-only own-link"><a href="./">Crée une carte à ton tour</a></p>
       </div>
     </section>
 
     <form class="controls maker-only" id="controls" autocomplete="off" onsubmit="return false">
-      <fieldset>
-        <legend>Son prénom</legend>
-        <p class="hint">Écris-le sur la carte, au doigt ou à la souris. Tu préfères le clavier ? C’est ici.</p>
-        <label class="field">
-          <span>Tape-le</span>
-          <input type="text" id="f-type" maxlength="24" placeholder="ex. Zoé 30" aria-describedby="type-note">
-        </label>
-        <p class="hint" id="type-note" role="status"></p>
-        <div class="ideas" aria-label="Partir d’une forme">
-          <button type="button" data-shape="cake">Gâteau</button>
-          <button type="button" data-shape="balloon">Ballon</button>
-          <button type="button" data-shape="heart">Cœur</button>
-          <button type="button" data-shape="star">Étoile</button>
-          <button type="button" data-shape="smile">Sourire</button>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>Le décor</legend>
-        <div class="field">
-          <span id="lbl-scene">Décor</span>
-          <div class="chips" role="radiogroup" aria-labelledby="lbl-scene" id="scene-list"></div>
-        </div>
-        <div class="field">
-          <span id="lbl-color">Couleur du personnage</span>
-          <div class="swatches" role="radiogroup" aria-labelledby="lbl-color" id="color-list"></div>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>Le petit mot de la fin</legend>
-        <label class="field">
-          <span>Son prénom <i>(facultatif)</i></span>
-          <input type="text" id="f-to" maxlength="24" placeholder="ex. Zoé" autocapitalize="words">
-        </label>
-        <label class="field">
-          <span>Ton petit mot</span>
-          <textarea id="f-note" maxlength="140" rows="2" placeholder="Joyeux anniversaire !"></textarea>
-        </label>
-        <label class="field">
-          <span>Signature <i>(facultatif)</i></span>
-          <input type="text" id="f-from" maxlength="40" placeholder="ex. Bisous, Alex">
-        </label>
-      </fieldset>
-
-      <fieldset>
-        <legend>Envoyer le lien</legend>
-        <label class="field">
-          <span>Ton lien</span>
-          <input type="text" id="link-out" readonly aria-describedby="link-note">
-        </label>
-        <div class="actions">
-          <button type="button" class="btn btn-primary" id="btn-copy">Copier le lien</button>
-          <button type="button" class="btn" id="btn-share" hidden>Partager…</button>
-          <a class="btn" id="btn-open" href="#" target="_blank" rel="noopener">Voir la carte comme à l’arrivée</a>
-        </div>
-        <p class="hint" id="copy-status" role="status" aria-live="polite"></p>
-        <p class="hint" id="link-note">Le lien est long parce que ton dessin est dedans, pas sur un serveur. Toute personne qui a le lien peut ouvrir la carte.</p>
-      </fieldset>
+<div class="fill maker-only">
+        <ol class="fill-tabs" aria-label="Étapes"><li><button type="button" data-name="Prénom"><i>1</i>Prénom</button></li><li><button type="button" data-name="Petit mot"><i>2</i>Petit mot</button></li><li><button type="button" data-name="Décor"><i>3</i>Décor</button></li><li><button type="button" data-name="Envoyer"><i>4</i>Envoyer</button></li></ol>
+        <section class="fill-step" data-name="name" data-scene="">
+          <h2 tabindex="-1">Son prénom</h2>
+          <p class="hint">Écris-le sur la carte, au doigt ou à la souris. Tu préfères le clavier ? C’est ici.</p><label class="field main"><span>Tape-le</span><input type="text" id="f-type" maxlength="24" placeholder="ex. Zoé 30" aria-describedby="type-note"></label><p class="hint" id="type-note" role="status"></p><div class="set"><span aria-hidden="true">Ou pars d’une forme</span><div class="swift" role="group" aria-label="Partir d’une forme"><button type="button" data-shape="cake">Gâteau</button><button type="button" data-shape="balloon">Ballon</button><button type="button" data-shape="heart">Cœur</button><button type="button" data-shape="star">Étoile</button><button type="button" data-shape="smile">Sourire</button></div></div>
+        </section>
+        <section class="fill-step" data-name="note" data-scene="" hidden>
+          <h2 tabindex="-1">Le petit mot de la fin</h2>
+          <label class="field main"><span>Ton petit mot</span><textarea class="grow" id="f-note" maxlength="140" placeholder="Joyeux anniversaire !" rows="2"></textarea></label><div class="two"><label class="field"><span>Son prénom <i>(facultatif)</i></span><input type="text" id="f-to" maxlength="24" placeholder="ex. Zoé" autocapitalize="words"></label><label class="field"><span>Signature <i>(facultatif)</i></span><input type="text" id="f-from" maxlength="40" placeholder="ex. Bisous, Alex"></label></div>
+        </section>
+        <section class="fill-step" data-name="look" data-scene="" hidden>
+          <h2 tabindex="-1">Le décor</h2>
+          <div class="set"><span aria-hidden="true">Décor</span><div class="chipset" role="radiogroup" aria-label="Décor" id="scene-list"></div></div><div class="set"><span aria-hidden="true">Couleur du personnage</span><div class="dyes" role="radiogroup" aria-label="Couleur du personnage" id="color-list"></div></div>
+        </section>
+        <section class="fill-step" data-name="send" data-scene="env" hidden>
+          <h2 tabindex="-1">Envoyer le lien</h2>
+          <button type="button" class="go" id="btn-copy">Copier le lien</button>
+          <p id="copy-status" role="status" aria-live="polite"></p>
+          <div class="also"><button type="button" class="play" data-play="btn-ride">Essayer ici</button><a class="play" id="btn-open" href="#" target="_blank" rel="noopener">Voir la carte comme à l’arrivée</a><button type="button" class="play" id="btn-share" hidden>Partager…</button></div>
+          <label class="field"><span>Ton lien</span><input type="text" id="link-out" readonly aria-describedby="link-note"></label>
+          <p class="hint" id="link-note">Le lien est long parce que ton dessin est dedans, pas sur un serveur. Toute personne qui a le lien peut ouvrir la carte.</p>
+        </section>
+        <div class="fill-nav"><button type="button" class="fill-back" hidden>Retour</button><button type="button" class="fill-next">Suite : <span>Petit mot</span></button></div>
+      </div>
     </form>
   </div>
 
   <!-- Ad slot placeholder: one unit below the tool, only on the maker view, never on the page the recipient sees. Leave empty until an ad account is approved. -->
 
-  <div class="wrap read maker-only">
-    <section>
-    <h2>Comment marche la carte</h2>
-    <ol>
-      <li><b>Écris son prénom.</b> À la main, d’un seul trait ou de plusieurs. Les gâteaux et les bougies s’écartent pour laisser passer.</li>
-      <li><b>La chanson se pose sur ta ligne.</b> Chaque note de la mélodie devient une étoile, placée pile à l’endroit où elle doit sonner.</li>
-      <li><b>Envoie le lien.</b> La personne glisse et joue la chanson, étoile après étoile. Chaque espace dans ton écriture devient un saut.</li>
-      <li><b>On éteint la lumière.</b> Vu d’en haut, le parcours devient son prénom en bougies. Un vœu, on souffle, et ton petit mot apparaît.</li>
-    </ol>
+  <div class="under maker-only">
+    <section class="band tune">
+      <div class="tune-head"><h2>Vas-y, joue-la</h2><p>Chaque étoile du parcours est une de ces notes. Touche-les.</p></div>
+      <div class="stave" id="stave"></div>
     </section>
-    <section class="tips"><div>
-    <h2>Qu’écrire sur une carte d’anniversaire virtuelle ?</h2>
-    <ul>
-      <li><b>Son prénom.</b> Ou le surnom que personne d’autre n’utilise, c’est encore mieux.</li>
-      <li><b>Son âge.</b> 30, 50 ou 8. Les gros chiffres ronds sont un régal à parcourir.</li>
-      <li><b>Un petit dessin.</b> Un gâteau, un chat, votre blague de toujours.</li>
-      <li><b>Le reste va dans le petit mot.</b> Il y a de la place pour 140 caractères, et il s’ouvre après les bougies.</li>
-    </ul>
-    </div><div>
-    <h2>Conseils pour une belle balade</h2>
-    <ul>
-      <li><b>Attache tes lettres.</b> Une longue ligne donne une glisse toute douce. Des traits séparés donnent plus de sauts.</li>
-      <li><b>Écris en grand.</b> De larges boucles laissent de l’air entre les notes.</li>
-      <li><b>Essaie d’abord.</b> Le bouton « Essayer » joue toute la carte ici même.</li>
-      <li><b>Une seule consigne à donner.</b> « Mets le son », et c’est tout.</li>
-    </ul>
-    </div></section>
+
     <section>
-    <h2>Questions fréquentes</h2>
-    <details><summary>Cette carte d’anniversaire virtuelle est-elle gratuite ?</summary><p>Oui. Tu peux en créer autant que tu veux, sans compte et sans rien installer.</p></details>
-    <details><summary>Que voit la personne qui la reçoit ?</summary><p>Un petit personnage sur un donut et un bouton Commencer. Elle glisse le long de ta ligne et attrape une étoile par note : la chanson d’anniversaire se joue au fil du parcours. À la fin, la caméra s’élève, la lumière baisse, et ce que tu as écrit apparaît en bougies allumées. Elle les souffle et ton petit mot s’ouvre.</p></details>
-    <details><summary>La chanson est-elle toujours juste ?</summary><p>Oui. Les étoiles suivent l’ordre de la mélodie, et chacune est placée là où le personnage passera au bon moment. Si on en rate une, sa note sonne quand même, simplement moins fort. Un prénom court joue la chanson une fois. Un texte long la joue deux, trois ou quatre fois, avec plus d’instruments à chaque tour.</p></details>
-    <details><summary>Quelle est cette chanson ?</summary><p>La mélodie d’anniversaire traditionnelle, imprimée pour la première fois en 1893 et aujourd’hui dans le domaine public aux États-Unis et dans l’Union européenne. Il n’y a ni enregistrement ni paroles : c’est le navigateur qui fabrique chaque note.</p></details>
-    <details><summary>Pourquoi je n’entends rien ?</summary><p>Vérifie le volume, et que le bouton en haut indique Son activé. Certains téléphones coupent aussi le son des pages web en mode silencieux. La carte marche aussi sans le son, avec le bouton Commencer sans le son.</p></details>
-    <details><summary>Puis-je taper le prénom au lieu de l’écrire ?</summary><p>Oui. Tape jusqu’à 24 lettres ou chiffres, accents compris, et la page les dessine pour toi. Tu peux aussi partir d’un gâteau, d’un ballon, d’un cœur, d’une étoile ou d’un sourire.</p></details>
-    <details><summary>Est-ce que ça marche sur téléphone ?</summary><p>Elle est faite pour ça. Glisse le doigt pour diriger, touche l’écran pendant un saut pour tourner. Sur ordinateur, utilise la souris ou les flèches du clavier.</p></details>
-    <details><summary>Et si la personne ne peut pas ou ne veut pas jouer ?</summary><p>Le bouton Passer mène tout droit aux bougies, et elles s’éteignent toutes seules au bout de 15 secondes. Si l’appareil est réglé pour réduire les animations, la carte s’ouvre en image fixe, avec les bougies, ton petit mot et un bouton pour jouer la chanson.</p></details>
-    <details><summary>D’autres personnes peuvent-elles lire ma carte ?</summary><p>Toute personne qui a le lien peut l’ouvrir. Le dessin et le petit mot sont dans le lien lui-même, après le signe #, et ne sont pas envoyés sur ce site. Ils sont codés, pas chiffrés : n’y mets rien de confidentiel.</p></details>
-    <details><summary>Le lien expire-t-il ?</summary><p>Non. Il marche tant que ce site est en ligne.</p></details>
+      <h2 class="is-long">Comment marche la carte</h2>
+      <ol class="steps wide"><li><b>Écris son prénom.</b> À la main, d’un seul trait ou de plusieurs. Les gâteaux et les bougies s’écartent pour laisser passer.</li><li><b>La chanson se pose sur ta ligne.</b> Chaque note de la mélodie devient une étoile, placée pile à l’endroit où elle doit sonner.</li><li><b>Envoie le lien.</b> La personne glisse et joue la chanson, étoile après étoile. Chaque espace dans ton écriture devient un saut.</li><li><b>On éteint la lumière.</b> Vu d’en haut, le parcours devient son prénom en bougies. Un vœu, on souffle, et ton petit mot apparaît.</li></ol>
     </section>
-    <section>
-    <h2>Plus de surprises</h2>
-    <ul class="more-links">
-      <li><a href="../../fr/veux-tu-etre-ma-valentine/">Veux-tu être ma Valentine ?</a> : pose la question avec un bouton Non qui s'enfuit.</li>
-      <li><a href="../../digital-valentine-card/" hreflang="en">Digital Valentine Card</a> (en anglais) : écris à la main, et ton écriture devient une piste de ski.</li>
-      <li><a href="../../digital-scratch-card/" hreflang="en">Digital Scratch Card</a> (en anglais) : cache un message à gratter.</li>
-    </ul>
+
+    <section class="split top-split">
+      <div><h2 class="is-long">Qu’écrire sur une carte d’anniversaire virtuelle ?</h2><ol class="steps "><li><b>Son prénom.</b> Ou le surnom que personne d’autre n’utilise, c’est encore mieux.</li><li><b>Son âge.</b> 30, 50 ou 8. Les gros chiffres ronds sont un régal à parcourir.</li><li><b>Un petit dessin.</b> Un gâteau, un chat, votre blague de toujours.</li><li><b>Le reste va dans le petit mot.</b> Il y a de la place pour 140 caractères, et il s’ouvre après les bougies.</li></ol></div>
+      <div><h2 class="is-long">Conseils pour une belle balade</h2><ol class="steps "><li><b>Attache tes lettres.</b> Une longue ligne donne une glisse toute douce. Des traits séparés donnent plus de sauts.</li><li><b>Écris en grand.</b> De larges boucles laissent de l’air entre les notes.</li><li><b>Essaie d’abord.</b> Le bouton « Essayer » joue toute la carte ici même.</li><li><b>Une seule consigne à donner.</b> « Mets le son », et c’est tout.</li></ol></div>
+    </section>
+
+    <section class="faq ">
+      <h2>Questions fréquentes</h2>
+      <div>
+        <details><summary>Cette carte d’anniversaire virtuelle est-elle gratuite ?</summary><p>Oui. Tu peux en créer autant que tu veux, sans compte et sans rien installer.</p></details>
+        <details><summary>Que voit la personne qui la reçoit ?</summary><p>Un petit personnage sur un donut et un bouton Commencer. Elle glisse le long de ta ligne et attrape une étoile par note : la chanson d’anniversaire se joue au fil du parcours. À la fin, la caméra s’élève, la lumière baisse, et ce que tu as écrit apparaît en bougies allumées. Elle les souffle et ton petit mot s’ouvre.</p></details>
+        <details><summary>La chanson est-elle toujours juste ?</summary><p>Oui. Les étoiles suivent l’ordre de la mélodie, et chacune est placée là où le personnage passera au bon moment. Si on en rate une, sa note sonne quand même, simplement moins fort. Un prénom court joue la chanson une fois. Un texte long la joue deux, trois ou quatre fois, avec plus d’instruments à chaque tour.</p></details>
+        <details><summary>Quelle est cette chanson ?</summary><p>La mélodie d’anniversaire traditionnelle, imprimée pour la première fois en 1893 et aujourd’hui dans le domaine public aux États-Unis et dans l’Union européenne. Il n’y a ni enregistrement ni paroles : c’est le navigateur qui fabrique chaque note.</p></details>
+        <details><summary>Pourquoi je n’entends rien ?</summary><p>Vérifie le volume, et que le bouton en haut indique Son activé. Certains téléphones coupent aussi le son des pages web en mode silencieux. La carte marche aussi sans le son, avec le bouton Commencer sans le son.</p></details>
+        <details><summary>Puis-je taper le prénom au lieu de l’écrire ?</summary><p>Oui. Tape jusqu’à 24 lettres ou chiffres, accents compris, et la page les dessine pour toi. Tu peux aussi partir d’un gâteau, d’un ballon, d’un cœur, d’une étoile ou d’un sourire.</p></details>
+        <details><summary>Est-ce que ça marche sur téléphone ?</summary><p>Elle est faite pour ça. Glisse le doigt pour diriger, touche l’écran pendant un saut pour tourner. Sur ordinateur, utilise la souris ou les flèches du clavier.</p></details>
+        <details><summary>Et si la personne ne peut pas ou ne veut pas jouer ?</summary><p>Le bouton Passer mène tout droit aux bougies, et elles s’éteignent toutes seules au bout de 15 secondes. Si l’appareil est réglé pour réduire les animations, la carte s’ouvre en image fixe, avec les bougies, ton petit mot et un bouton pour jouer la chanson.</p></details>
+        <details><summary>D’autres personnes peuvent-elles lire ma carte ?</summary><p>Toute personne qui a le lien peut l’ouvrir. Le dessin et le petit mot sont dans le lien lui-même, après le signe #, et ne sont pas envoyés sur ce site. Ils sont codés, pas chiffrés : n’y mets rien de confidentiel.</p></details>
+        <details><summary>Le lien expire-t-il ?</summary><p>Non. Il marche tant que ce site est en ligne.</p></details>
+      </div>
+    </section>
+
+    <section class="more">
+      <h2>Plus de surprises</h2>
+      <div class="more-row">
+      <a class="more-card" href="../../fr/veux-tu-etre-ma-valentine/"><video muted loop playsinline preload="none" poster="../../assets/clips/valentine.webp" data-src="../../assets/clips/valentine.mp4" width="720" height="540" aria-hidden="true"></video><b>Veux-tu être ma Valentine ?</b><span>Pose la question avec un bouton Non qui s'enfuit.</span></a>
+      <a class="more-card" href="../../digital-valentine-card/" hreflang="en"><video muted loop playsinline preload="none" poster="../../assets/clips/trail.webp" data-src="../../assets/clips/trail.mp4" width="720" height="540" aria-hidden="true"></video><b>Digital Valentine Card</b><span>(en anglais) écris à la main, et ton écriture devient une piste de ski.</span></a>
+      <a class="more-card" href="../../digital-scratch-card/" hreflang="en"><video muted loop playsinline preload="none" poster="../../assets/clips/scratch.webp" data-src="../../assets/clips/scratch.mp4" width="720" height="540" aria-hidden="true"></video><b>Digital Scratch Card</b><span>(en anglais) cache un message à gratter.</span></a>
+      </div>
     </section>
   </div>
 </main>
 
-<footer class="site-footer maker-only">
-  <div class="wrap">
-    <span>© 2026 Surprise by Link. Des liens surprise gratuits à envoyer.</span>
-    <span><a href="../../ideas/" hreflang="en">Toutes les idées</a> · <a href="../../about/" hreflang="en">À propos</a> · <a href="../../contact/" hreflang="en">Contact</a> · <a href="../../privacy/" hreflang="en">Confidentialité</a></span>
-  </div>
+<footer class="bottom maker-only">
+  <span>© 2026 Surprise by Link. Des liens surprise gratuits à envoyer.</span>
+  <span><a href="../../ideas/" hreflang="en">Toutes les idées</a> · <a href="../../about/" hreflang="en">À propos</a> · <a href="../../contact/" hreflang="en">Contact</a> · <a href="../../privacy/" hreflang="en">Confidentialité</a></span>
 </footer>
 
 <script src="../../assets/link.js"></script>
@@ -352,5 +308,8 @@
 <script src="../../assets/trail/tune.js"></script>
 <script>window.CARD_TEXT = {"write": "Écris ou dessine ici", "example": "Ceci est un exemple. Dessine par-dessus", "takes": "La balade dure environ @ secondes", "full": "La balade est complète. Annule un trait pour la changer", "of": "@ sur #", "spin": "Touche pour tourner", "wish": "Le parcours est un dessin fait pour toi, en bougies. Fais un vœu et souffle.", "all": "Tu as joué toutes les notes.", "some": "Tu as joué @ notes sur #.", "made": "Le parcours est un dessin fait pour toi.", "slide": "Glisse le doigt pour diriger", "keys": "Bouge la souris ou utilise les flèches", "song": "Jouer la chanson d’anniversaire", "stop": "Arrêter la chanson", "soundOn": "Son activé", "soundOff": "Son coupé", "nothing": "Dessine d’abord quelque chose", "letters": "Seuls les lettres et les chiffres peuvent être tapés. Pour le reste, écris à la main.", "colors": ["Rouge", "Orange", "Vert", "Bleu", "Violet", "Bleu nuit"], "scenes": ["Neige au crépuscule", "Mer de lanternes", "Au-dessus des nuages", "Gâteau d’anniversaire"], "copied": "Lien copié. Colle-le dans n’importe quel message.", "copyBad": "Impossible de copier. Sélectionne le lien ci-dessus et copie-le à la main.", "openIt": "Ouvrir", "seeIt": "Voir", "openLine": "Ouvre la carte pour voir ce qui est écrit."};</script>
 <script src="../../assets/trail/trail-page.js"></script>
+<script src="../../assets/studio.js"></script>
+<script src="../../assets/fill.js"></script>
+<script src="../../assets/trail/stave.js"></script>
 </body>
 </html>

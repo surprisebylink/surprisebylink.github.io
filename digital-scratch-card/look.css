@@ -1,0 +1,14 @@
+/* Two tickets side by side: one you write, one you can already scratch. */
+.p-scratch { --deep: #0d1d52; --pop: #ffd23f; --pop-ink: #10204d; --soft: #c8d3f5; --on: #fff; }
+.scard { --on-stage: #fff; }
+.scard[data-foil="rose"] { --on-stage: #4a0a25; }
+.scard[data-foil="night"] { --on-stage: #1f1945; }
+.p-scratch h1 { font-size: clamp(2.7rem, 4.6vw, 4.9rem); }
+.p-scratch .ticket { max-width: 500px; }
+.p-scratch .side .lede { max-width: 44ch; }
+.p-scratch .lines { --line: #9db6ff; --line-bg: #ffd23f; --line-on: #10204d; }
+.under > .foil { color: #10204d; --soft: #2b3a68; --strong: #10204d; background: linear-gradient(105deg, #aeb7c6, #f4f6fa 24%, #bcc5d3 42%, #fff 58%, #a9b3c3 78%, #e9edf3); }
+.top-split { align-items: start; }
+.p-scratch .long { margin: 38px 0 0; font-size: 1.14rem; color: var(--soft); }
+@media (min-width: 901px) and (max-height: 800px) { .p-scratch .side .lede { display: none; } }
+@media (max-width: 900px) { .scard .ticket { margin: 6px auto; } }

@@ -22,11 +22,14 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="El nombre Mia con velas encendidas sobre betún rosa">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#3a1470">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/site.css">
 <link rel="stylesheet" href="../../assets/trail/trail-page.css">
+<link rel="stylesheet" href="../../assets/studio.css">
+<link rel="stylesheet" href="../../assets/trail/look.css">
+<link rel="stylesheet" href="../../assets/fill.css">
 <script type="application/ld+json">
 
 {
@@ -155,26 +158,24 @@
 </script>
 <script src="../../assets/stats.js" defer></script>
 </head>
-<body data-tune="birthday" data-scenes="cake snow sea sky" data-scene="cake" data-color="3" data-draw="MIA" data-note="¡Feliz cumpleaños!" data-title="Alguien te mandó un paseo de cumpleaños">
+<body class="studio has-fill wide p-song" data-tune="birthday" data-scenes="cake snow sea sky" data-scene="cake" data-color="3" data-draw="MIA" data-note="¡Feliz cumpleaños!" data-title="Alguien te mandó un paseo de cumpleaños">
 <a class="skip maker-only" href="#controls">Ir a las opciones de la tarjeta</a>
 
-<header class="site-header maker-only">
-  <div class="wrap">
-    <a class="brand" href="../../">Surprise <span>by Link</span></a>
-    <nav class="site-nav is-abroad" aria-label="Principal">
-      <a href="../../ideas/" hreflang="en">Todas las ideas</a>
-      <details class="lang"><summary aria-label="Language: Español">Español</summary><ul><li><a href="../../digital-birthday-card/" lang="en" hreflang="en">English</a></li><li><a href="../../fr/carte-anniversaire-virtuelle/" lang="fr" hreflang="fr">Français</a></li><li><a href="../../de/digitale-geburtstagskarte/" lang="de" hreflang="de">Deutsch</a></li></ul></details>
-    </nav>
-  </div>
+<header class="top maker-only">
+  <a class="brand" href="../../">Surprise <span>by Link</span></a>
+  <nav aria-label="Principal">
+    <a href="../../ideas/" hreflang="en">Todas las ideas</a>
+    <details class="lang"><summary aria-label="Language: Español">Español</summary><ul><li><a href="../../digital-birthday-card/" lang="en" hreflang="en">English</a></li><li><a href="../../fr/carte-anniversaire-virtuelle/" lang="fr" hreflang="fr">Français</a></li><li><a href="../../de/digitale-geburtstagskarte/" lang="de" hreflang="de">Deutsch</a></li></ul></details>
+  </nav>
 </header>
 
 <main>
   <div class="maker" id="tool">
     <div class="side maker-only">
       <nav class="breadcrumb" aria-label="Ruta"><a href="../../">Inicio</a> / Tarjeta de cumpleaños virtual</nav>
-      <h1>Una tarjeta de cumpleaños virtual que toca la canción</h1>
-      <p class="lede">Escribe su nombre a mano. Se desliza sobre las letras y va tocando la canción de cumpleaños, estrella por estrella. Al final el nombre se enciende en velas para que las sople. Gratis y sin registro.</p>
+      <h1 class="is-long">Una tarjeta de cumpleaños virtual que toca la canción</h1>
       <p class="notice" id="bad-link" hidden>Ese enlace está incompleto y no se pudo abrir. Pide que te lo copien otra vez, o haz el tuyo aquí abajo.</p>
+      <p class="lede">Escribe su nombre a mano. Se desliza sobre las letras y va tocando la canción de cumpleaños, estrella por estrella. Al final el nombre se enciende en velas para que las sople. Gratis y sin registro.</p>
     </div>
 
     <section class="preview" aria-label="La tarjeta">
@@ -218,132 +219,87 @@
           <button type="button" class="linklike maker-only" id="btn-back">Volver a escribir</button>
         </div>
         <p class="sr" id="live" role="status" aria-live="polite"></p>
-      </article>
+      <div class="peek maker-only" aria-hidden="true"><p class="peek-cap">Después de las velas, tu mensaje</p><p data-echo="f-to"></p><p class="big" data-echo="f-note" data-or></p><p data-echo="f-from"></p></div></article>
       <p class="recipient-only own-link"><a href="./">Haz una para alguien más</a></p>
       </div>
     </section>
 
     <form class="controls maker-only" id="controls" autocomplete="off" onsubmit="return false">
-      <fieldset>
-        <legend>Su nombre</legend>
-        <p class="hint">Escríbelo en la tarjeta con el dedo o el mouse. ¿Prefieres el teclado? Úsalo aquí.</p>
-        <label class="field">
-          <span>Con el teclado</span>
-          <input type="text" id="f-type" maxlength="24" placeholder="p. ej. Íñigo 30" aria-describedby="type-note">
-        </label>
-        <p class="hint" id="type-note" role="status"></p>
-        <div class="ideas" aria-label="Empezar con una figura">
-          <button type="button" data-shape="cake">Pastel</button>
-          <button type="button" data-shape="balloon">Globo</button>
-          <button type="button" data-shape="heart">Corazón</button>
-          <button type="button" data-shape="star">Estrella</button>
-          <button type="button" data-shape="smile">Carita</button>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>El lugar</legend>
-        <div class="field">
-          <span id="lbl-scene">Paisaje</span>
-          <div class="chips" role="radiogroup" aria-labelledby="lbl-scene" id="scene-list"></div>
-        </div>
-        <div class="field">
-          <span id="lbl-color">Color del personaje</span>
-          <div class="swatches" role="radiogroup" aria-labelledby="lbl-color" id="color-list"></div>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>El mensaje del final</legend>
-        <label class="field">
-          <span>Su nombre <i>(opcional)</i></span>
-          <input type="text" id="f-to" maxlength="24" placeholder="p. ej. Sofi" autocapitalize="words">
-        </label>
-        <label class="field">
-          <span>Tu mensaje</span>
-          <textarea id="f-note" maxlength="140" rows="2" placeholder="¡Feliz cumpleaños!"></textarea>
-        </label>
-        <label class="field">
-          <span>Firma <i>(opcional)</i></span>
-          <input type="text" id="f-from" maxlength="40" placeholder="p. ej. Con cariño, Alex">
-        </label>
-      </fieldset>
-
-      <fieldset>
-        <legend>Manda el enlace</legend>
-        <label class="field">
-          <span>Tu enlace</span>
-          <input type="text" id="link-out" readonly aria-describedby="link-note">
-        </label>
-        <div class="actions">
-          <button type="button" class="btn btn-primary" id="btn-copy">Copiar enlace</button>
-          <button type="button" class="btn" id="btn-share" hidden>Compartir…</button>
-          <a class="btn" id="btn-open" href="#" target="_blank" rel="noopener">Ver como la verá</a>
-        </div>
-        <p class="hint" id="copy-status" role="status" aria-live="polite"></p>
-        <p class="hint" id="link-note">El enlace es largo porque tu dibujo va adentro, no en un servidor. Cualquiera que tenga el enlace puede abrir la tarjeta.</p>
-      </fieldset>
+<div class="fill maker-only">
+        <ol class="fill-tabs" aria-label="Pasos"><li><button type="button" data-name="Nombre"><i>1</i>Nombre</button></li><li><button type="button" data-name="Mensaje"><i>2</i>Mensaje</button></li><li><button type="button" data-name="Escena"><i>3</i>Escena</button></li><li><button type="button" data-name="Enviar"><i>4</i>Enviar</button></li></ol>
+        <section class="fill-step" data-name="name" data-scene="">
+          <h2 tabindex="-1">Su nombre</h2>
+          <p class="hint">Escríbelo en la tarjeta con el dedo o el mouse. ¿Prefieres el teclado? Úsalo aquí.</p><label class="field main"><span>Con el teclado</span><input type="text" id="f-type" maxlength="24" placeholder="p. ej. Íñigo 30" aria-describedby="type-note"></label><p class="hint" id="type-note" role="status"></p><div class="set"><span aria-hidden="true">O empieza con una figura</span><div class="swift" role="group" aria-label="Empezar con una figura"><button type="button" data-shape="cake">Pastel</button><button type="button" data-shape="balloon">Globo</button><button type="button" data-shape="heart">Corazón</button><button type="button" data-shape="star">Estrella</button><button type="button" data-shape="smile">Carita</button></div></div>
+        </section>
+        <section class="fill-step" data-name="note" data-scene="" hidden>
+          <h2 tabindex="-1">El mensaje del final</h2>
+          <label class="field main"><span>Tu mensaje</span><textarea class="grow" id="f-note" maxlength="140" placeholder="¡Feliz cumpleaños!" rows="2"></textarea></label><div class="two"><label class="field"><span>Su nombre <i>(opcional)</i></span><input type="text" id="f-to" maxlength="24" placeholder="p. ej. Sofi" autocapitalize="words"></label><label class="field"><span>Firma <i>(opcional)</i></span><input type="text" id="f-from" maxlength="40" placeholder="p. ej. Con cariño, Alex"></label></div>
+        </section>
+        <section class="fill-step" data-name="look" data-scene="" hidden>
+          <h2 tabindex="-1">El lugar</h2>
+          <div class="set"><span aria-hidden="true">Paisaje</span><div class="chipset" role="radiogroup" aria-label="Paisaje" id="scene-list"></div></div><div class="set"><span aria-hidden="true">Color del personaje</span><div class="dyes" role="radiogroup" aria-label="Color del personaje" id="color-list"></div></div>
+        </section>
+        <section class="fill-step" data-name="send" data-scene="env" hidden>
+          <h2 tabindex="-1">Manda el enlace</h2>
+          <button type="button" class="go" id="btn-copy">Copiar enlace</button>
+          <p id="copy-status" role="status" aria-live="polite"></p>
+          <div class="also"><button type="button" class="play" data-play="btn-ride">Probar aquí</button><a class="play" id="btn-open" href="#" target="_blank" rel="noopener">Ver como la verá</a><button type="button" class="play" id="btn-share" hidden>Compartir…</button></div>
+          <label class="field"><span>Tu enlace</span><input type="text" id="link-out" readonly aria-describedby="link-note"></label>
+          <p class="hint" id="link-note">El enlace es largo porque tu dibujo va adentro, no en un servidor. Cualquiera que tenga el enlace puede abrir la tarjeta.</p>
+        </section>
+        <div class="fill-nav"><button type="button" class="fill-back" hidden>Atrás</button><button type="button" class="fill-next">Sigue: <span>Mensaje</span></button></div>
+      </div>
     </form>
   </div>
 
   <!-- Ad slot placeholder: one unit below the tool, only on the maker view, never on the page the recipient sees. Leave empty until an ad account is approved. -->
 
-  <div class="wrap read maker-only">
-    <section>
-    <h2>Cómo funciona la tarjeta</h2>
-    <ol>
-      <li><b>Escribe su nombre.</b> A mano, de un solo trazo o de varios. Los pasteles y las velas se hacen a un lado.</li>
-      <li><b>La canción cae sobre tu línea.</b> Cada nota de la melodía se vuelve una estrella, justo en el punto donde le toca sonar.</li>
-      <li><b>Manda el enlace.</b> Se desliza y toca la canción, estrella por estrella. Cada espacio en tu letra es un salto.</li>
-      <li><b>Se apagan las luces.</b> Desde arriba, el camino se convierte en su nombre hecho de velas. Pide un deseo, sopla y aparece tu mensaje.</li>
-    </ol>
+  <div class="under maker-only">
+    <section class="band tune">
+      <div class="tune-head"><h2>Anda, tócala</h2><p>Cada estrella del camino es una de estas notas. Tócalas.</p></div>
+      <div class="stave" id="stave"></div>
     </section>
-    <section class="tips"><div>
-    <h2>Qué escribir en una tarjeta de cumpleaños virtual</h2>
-    <ul>
-      <li><b>Su nombre.</b> O el apodo que solo tú usas, que es mejor todavía.</li>
-      <li><b>La edad.</b> 30, 50 u 8. Los números grandes y redondos se recorren de maravilla.</li>
-      <li><b>Un dibujito.</b> Un pastel, un gato, el chiste de siempre.</li>
-      <li><b>Lo demás va en el mensaje.</b> Caben 140 caracteres y aparece después de las velas.</li>
-    </ul>
-    </div><div>
-    <h2>Consejos para un buen paseo</h2>
-    <ul>
-      <li><b>Une las letras.</b> Una línea larga da un paseo suave. Los trazos sueltos dan más saltos.</li>
-      <li><b>Escribe en grande.</b> Las curvas amplias dejan espacio entre las notas.</li>
-      <li><b>Pruébala antes.</b> El botón «Probar» muestra toda la tarjeta aquí mismo.</li>
-      <li><b>Solo dile una cosa.</b> «Sube el volumen». No hace falta más.</li>
-    </ul>
-    </div></section>
+
     <section>
-    <h2>Preguntas frecuentes</h2>
-    <details><summary>¿La tarjeta de cumpleaños virtual es gratis?</summary><p>Sí. Puedes hacer todas las que quieras, sin crear una cuenta y sin instalar nada.</p></details>
-    <details><summary>¿Qué ve la persona que la recibe?</summary><p>Un personaje sobre una dona y el botón Empezar. Se desliza por tu línea y toma una estrella por cada nota, así que la canción de cumpleaños suena en el camino. Al final la cámara sube, se apagan las luces y lo que escribiste aparece hecho de velas encendidas. Las sopla y se abre tu mensaje.</p></details>
-    <details><summary>¿La canción siempre sale bien?</summary><p>Sí. Las estrellas siguen el orden de la melodía y cada una está donde el personaje va a pasar en ese momento. Si se le escapa una, la nota suena igual, solo que más bajito. Un nombre corto toca la canción una vez. Uno largo la toca dos, tres o cuatro veces, cada vez con más instrumentos.</p></details>
-    <details><summary>¿Qué canción es?</summary><p>La melodía tradicional de cumpleaños, impresa por primera vez en 1893 y hoy de dominio público en Estados Unidos y en la Unión Europea. No hay grabación ni letra: el navegador crea cada nota.</p></details>
-    <details><summary>¿Por qué no oigo nada?</summary><p>Revisa el volumen y que el botón de arriba diga Con sonido. Algunos teléfonos también callan las páginas web cuando están en silencio. La tarjeta funciona sin sonido con el botón Empezar sin sonido.</p></details>
-    <details><summary>¿Puedo usar el teclado en vez de escribir a mano?</summary><p>Sí. Escribe hasta 24 letras o números, con acentos y ñ, y la página los dibuja por ti. También puedes empezar con un pastel, un globo, un corazón, una estrella o una carita.</p></details>
-    <details><summary>¿Funciona en el celular?</summary><p>Está hecha para eso. Desliza el dedo para dirigir y toca durante un salto para girar. En la computadora, usa el mouse o las flechas.</p></details>
-    <details><summary>¿Y si no puede o no quiere jugar?</summary><p>El botón Saltar lleva directo a las velas, y se apagan solas después de 15 segundos. Si el aparato está configurado para reducir el movimiento, la tarjeta se abre como un dibujo fijo con velas, tu mensaje y un botón que toca la canción.</p></details>
-    <details><summary>¿Otras personas pueden leer mi tarjeta?</summary><p>Cualquiera que tenga el enlace puede abrirla. El dibujo y el mensaje van dentro del enlace, después del signo #, y no se suben a este sitio. Están codificados, no cifrados, así que no pongas nada privado.</p></details>
-    <details><summary>¿El enlace caduca?</summary><p>No. Funciona mientras este sitio esté en línea.</p></details>
+      <h2 class="is-long">Cómo funciona la tarjeta</h2>
+      <ol class="steps wide"><li><b>Escribe su nombre.</b> A mano, de un solo trazo o de varios. Los pasteles y las velas se hacen a un lado.</li><li><b>La canción cae sobre tu línea.</b> Cada nota de la melodía se vuelve una estrella, justo en el punto donde le toca sonar.</li><li><b>Manda el enlace.</b> Se desliza y toca la canción, estrella por estrella. Cada espacio en tu letra es un salto.</li><li><b>Se apagan las luces.</b> Desde arriba, el camino se convierte en su nombre hecho de velas. Pide un deseo, sopla y aparece tu mensaje.</li></ol>
     </section>
-    <section>
-    <h2>Más sorpresas</h2>
-    <ul class="more-links">
-      <li><a href="../../es/quieres-ser-mi-san-valentin/">¿Quieres ser mi San Valentín?</a>: haz la pregunta con un botón No que se escapa.</li>
-      <li><a href="../../digital-valentine-card/" hreflang="en">Digital Valentine Card</a> (en inglés): escribe a mano y tu letra se convierte en una pista de esquí.</li>
-      <li><a href="../../digital-scratch-card/" hreflang="en">Digital Scratch Card</a> (en inglés): esconde un mensaje para rascar.</li>
-    </ul>
+
+    <section class="split top-split">
+      <div><h2 class="is-long">Qué escribir en una tarjeta de cumpleaños virtual</h2><ol class="steps "><li><b>Su nombre.</b> O el apodo que solo tú usas, que es mejor todavía.</li><li><b>La edad.</b> 30, 50 u 8. Los números grandes y redondos se recorren de maravilla.</li><li><b>Un dibujito.</b> Un pastel, un gato, el chiste de siempre.</li><li><b>Lo demás va en el mensaje.</b> Caben 140 caracteres y aparece después de las velas.</li></ol></div>
+      <div><h2 class="is-long">Consejos para un buen paseo</h2><ol class="steps "><li><b>Une las letras.</b> Una línea larga da un paseo suave. Los trazos sueltos dan más saltos.</li><li><b>Escribe en grande.</b> Las curvas amplias dejan espacio entre las notas.</li><li><b>Pruébala antes.</b> El botón «Probar» muestra toda la tarjeta aquí mismo.</li><li><b>Solo dile una cosa.</b> «Sube el volumen». No hace falta más.</li></ol></div>
+    </section>
+
+    <section class="faq ">
+      <h2>Preguntas frecuentes</h2>
+      <div>
+        <details><summary>¿La tarjeta de cumpleaños virtual es gratis?</summary><p>Sí. Puedes hacer todas las que quieras, sin crear una cuenta y sin instalar nada.</p></details>
+        <details><summary>¿Qué ve la persona que la recibe?</summary><p>Un personaje sobre una dona y el botón Empezar. Se desliza por tu línea y toma una estrella por cada nota, así que la canción de cumpleaños suena en el camino. Al final la cámara sube, se apagan las luces y lo que escribiste aparece hecho de velas encendidas. Las sopla y se abre tu mensaje.</p></details>
+        <details><summary>¿La canción siempre sale bien?</summary><p>Sí. Las estrellas siguen el orden de la melodía y cada una está donde el personaje va a pasar en ese momento. Si se le escapa una, la nota suena igual, solo que más bajito. Un nombre corto toca la canción una vez. Uno largo la toca dos, tres o cuatro veces, cada vez con más instrumentos.</p></details>
+        <details><summary>¿Qué canción es?</summary><p>La melodía tradicional de cumpleaños, impresa por primera vez en 1893 y hoy de dominio público en Estados Unidos y en la Unión Europea. No hay grabación ni letra: el navegador crea cada nota.</p></details>
+        <details><summary>¿Por qué no oigo nada?</summary><p>Revisa el volumen y que el botón de arriba diga Con sonido. Algunos teléfonos también callan las páginas web cuando están en silencio. La tarjeta funciona sin sonido con el botón Empezar sin sonido.</p></details>
+        <details><summary>¿Puedo usar el teclado en vez de escribir a mano?</summary><p>Sí. Escribe hasta 24 letras o números, con acentos y ñ, y la página los dibuja por ti. También puedes empezar con un pastel, un globo, un corazón, una estrella o una carita.</p></details>
+        <details><summary>¿Funciona en el celular?</summary><p>Está hecha para eso. Desliza el dedo para dirigir y toca durante un salto para girar. En la computadora, usa el mouse o las flechas.</p></details>
+        <details><summary>¿Y si no puede o no quiere jugar?</summary><p>El botón Saltar lleva directo a las velas, y se apagan solas después de 15 segundos. Si el aparato está configurado para reducir el movimiento, la tarjeta se abre como un dibujo fijo con velas, tu mensaje y un botón que toca la canción.</p></details>
+        <details><summary>¿Otras personas pueden leer mi tarjeta?</summary><p>Cualquiera que tenga el enlace puede abrirla. El dibujo y el mensaje van dentro del enlace, después del signo #, y no se suben a este sitio. Están codificados, no cifrados, así que no pongas nada privado.</p></details>
+        <details><summary>¿El enlace caduca?</summary><p>No. Funciona mientras este sitio esté en línea.</p></details>
+      </div>
+    </section>
+
+    <section class="more">
+      <h2>Más sorpresas</h2>
+      <div class="more-row">
+      <a class="more-card" href="../../es/quieres-ser-mi-san-valentin/"><video muted loop playsinline preload="none" poster="../../assets/clips/valentine.webp" data-src="../../assets/clips/valentine.mp4" width="720" height="540" aria-hidden="true"></video><b>¿Quieres ser mi San Valentín?</b><span>Haz la pregunta con un botón No que se escapa.</span></a>
+      <a class="more-card" href="../../digital-valentine-card/" hreflang="en"><video muted loop playsinline preload="none" poster="../../assets/clips/trail.webp" data-src="../../assets/clips/trail.mp4" width="720" height="540" aria-hidden="true"></video><b>Digital Valentine Card</b><span>(en inglés) escribe a mano y tu letra se convierte en una pista de esquí.</span></a>
+      <a class="more-card" href="../../digital-scratch-card/" hreflang="en"><video muted loop playsinline preload="none" poster="../../assets/clips/scratch.webp" data-src="../../assets/clips/scratch.mp4" width="720" height="540" aria-hidden="true"></video><b>Digital Scratch Card</b><span>(en inglés) esconde un mensaje para rascar.</span></a>
+      </div>
     </section>
   </div>
 </main>
 
-<footer class="site-footer maker-only">
-  <div class="wrap">
-    <span>© 2026 Surprise by Link. Enlaces sorpresa gratis.</span>
-    <span><a href="../../ideas/" hreflang="en">Todas las ideas</a> · <a href="../../about/" hreflang="en">Acerca de</a> · <a href="../../contact/" hreflang="en">Contacto</a> · <a href="../../privacy/" hreflang="en">Privacidad</a></span>
-  </div>
+<footer class="bottom maker-only">
+  <span>© 2026 Surprise by Link. Enlaces sorpresa gratis.</span>
+  <span><a href="../../ideas/" hreflang="en">Todas las ideas</a> · <a href="../../about/" hreflang="en">Acerca de</a> · <a href="../../contact/" hreflang="en">Contacto</a> · <a href="../../privacy/" hreflang="en">Privacidad</a></span>
 </footer>
 
 <script src="../../assets/link.js"></script>
@@ -352,5 +308,8 @@
 <script src="../../assets/trail/tune.js"></script>
 <script>window.CARD_TEXT = {"write": "Escribe o dibuja aquí", "example": "Esto es un ejemplo. Dibuja encima", "takes": "El paseo dura unos @ segundos", "full": "El paseo está completo. Deshaz un trazo para cambiarlo", "of": "@ de #", "spin": "Toca para girar", "wish": "El camino es un dibujo hecho para ti, con velas. Pide un deseo y sóplalas.", "all": "Tocaste todas las notas.", "some": "Tocaste @ de # notas.", "made": "El camino es un dibujo hecho para ti.", "slide": "Desliza el dedo para dirigir", "keys": "Mueve el mouse o usa las flechas", "song": "Tocar la canción de cumpleaños", "stop": "Parar la canción", "soundOn": "Con sonido", "soundOff": "Sin sonido", "nothing": "Primero dibuja algo", "letters": "Con el teclado solo se pueden usar letras y números. Lo demás, escríbelo a mano.", "colors": ["Rojo", "Naranja", "Verde", "Azul", "Morado", "Azul marino"], "scenes": ["Nieve al atardecer", "Mar de faroles", "Sobre las nubes", "Pastel de cumpleaños"], "copied": "Enlace copiado. Pégalo en cualquier chat.", "copyBad": "No se pudo copiar. Selecciona el enlace de arriba y cópialo a mano.", "openIt": "Abrir", "seeIt": "Ver", "openLine": "Ábrela para ver qué dice."};</script>
 <script src="../../assets/trail/trail-page.js"></script>
+<script src="../../assets/studio.js"></script>
+<script src="../../assets/fill.js"></script>
+<script src="../../assets/trail/stave.js"></script>
 </body>
 </html>

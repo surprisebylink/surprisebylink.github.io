@@ -16,7 +16,7 @@
       s.src = here + 'party3d.min.js';
       s.onload = function () {
         var layer;
-        try { layer = window.Party3D.createStage(el, options); } catch (e) { return; }
+        try { if (window.StageArea && !options.area) options.area = window.StageArea; layer = window.Party3D.createStage(el, options); } catch (e) { return; }
         el.classList.add('has-3d');
         ready(layer);
       };
