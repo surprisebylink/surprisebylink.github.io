@@ -25,3 +25,5 @@ div.say { display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px 60px; max-
 
 .words .desk { display: grid; place-items: center; aspect-ratio: 1; border-radius: 12px; overflow: hidden; margin-bottom: 14px; } .words .desk img { width: auto; height: auto; max-width: 78%; max-height: 82%; aspect-ratio: auto; border-radius: 0; margin: 0; rotate: -3deg; box-shadow: 0 16px 30px rgb(10 20 60 / .26); }
 @media (max-width: 900px) { .w-contact .poster, div.say, .rule { grid-template-columns: minmax(0, 1fr); } .poster { padding: 90px 18px 30px; } .w-contact .poster { gap: 26px; } .letterbox { rotate: none; } .words h1 { font-size: clamp(3rem, 16vw, 7rem); } .w-contact h1 { font-size: clamp(2.5rem, 11.5vw, 5rem); max-width: 10ch; } .w-privacy h1 { font-size: 1.5rem; } .w-privacy .poster { padding: 84px 18px 32px; } }
+/* White on a white form looked as if the button had gone. */
+.words.sl .letterbox .go:hover { background: #8a1746; color: #fff; }

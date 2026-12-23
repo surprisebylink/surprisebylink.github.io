@@ -117,3 +117,6 @@
 .top .lang summary { color: #fff; padding: 10px 0; }
 .top .lang li a { display: block; padding: 10px 16px; font-weight: 500; color: #2a0a12; }
 @media (max-width: 480px) { .top nav > a[href$="about/"] { display: none; } }
+/* Says plainly that the chat bubbles are not real reviews. */
+.cards-title:has(+ .imagined) { margin-bottom: 26px; }
+.imagined { position: relative; margin: 0 0 clamp(60px, 11vh, 120px); font-size: 1.15rem; color: #d6c8ee; }

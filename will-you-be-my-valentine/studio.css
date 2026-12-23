@@ -163,3 +163,5 @@
 
 .top .brand span { color: inherit; }
 @media (max-width: 1000px) and (min-width: 901px) { .long-title .nos b { padding: 0 8px !important; font-size: .9rem; } .long-title .play { padding: 0 10px; } .long-title .go { padding: 0 14px; } }
+/* A long German word must not push the page wider than a small phone. */
+.long-title .more h2 { hyphens: auto; overflow-wrap: anywhere; }
