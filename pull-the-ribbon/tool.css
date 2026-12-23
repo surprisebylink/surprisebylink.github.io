@@ -1,0 +1,10 @@
+/* Pull the ribbon */
+.p-ribbon { --deep: #3a0d18; --pop: #ffd98a; --pop-ink: #2a1600; --soft: #efcdd0; }
+.p-ribbon .fill { --act: #a81a2b; }
+.studio .stage.view { --stage: #e8c39d; --on-stage: #fff; }
+.p-ribbon .lines { --line: #f5b3b3; --line-bg: #c81d30; --line-on: #fff; }
+.sw-red { background: linear-gradient(120deg, #7c0b18, #c81d30 45%, #ff8d8d); } .sw-green { background: linear-gradient(120deg, #083f2c, #17825a 45%, #8fe3bb); } .sw-blue { background: linear-gradient(120deg, #10225f, #2f55c4 45%, #a5c3ff); } .sw-gold { background: linear-gradient(120deg, #6d4508, #d79a26 45%, #ffecb0); }
+/* The note lies on the open box, under the words. */
+.is-recipient .view .card, body:not(.is-recipient) .view .card { top: auto; bottom: 86px; width: min(84%, 380px); padding: 16px 20px; } .view .card #c-text { font-size: clamp(1.15rem, 5.4cqw, 1.6rem); line-height: 1.12; } body:not(.is-recipient) .view .card { bottom: 40px; }
+@container (min-aspect-ratio: 23/20) { .view .say, .is-recipient .view .say { top: 22px; } .is-recipient .view .card { left: auto; right: 5%; bottom: 8cqh; width: 42%; } .view .end { right: 52%; justify-content: flex-start; } .is-recipient .view .card #c-text { font-size: clamp(1.05rem, 2.2cqw, 1.7rem); } }
+@container (min-aspect-ratio: 23/20) and (max-height: 460px) { .is-recipient .view .card { top: auto; } .view .end .btn { padding: 0 16px; } }

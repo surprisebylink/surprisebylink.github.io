@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gold Foil Card Online: Tilt It and the Words Light Up</title>
+<meta name="description" content="A card that looks blank until they tilt it. Then light runs over the paper and your words turn to gold. For Valentines and proposals. Free, no sign-up.">
+
+<link rel="canonical" href="https://surprisebylink.com/foil-card/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A blank card for you">
+<meta property="og:description" content="Tilt it to the light.">
+<meta property="og:url" content="https://surprisebylink.com/foil-card/">
+<meta property="og:image" content="https://surprisebylink.com/assets/og/foil-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A dark blue card with words in shining gold foil">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1023">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/studio.css">
+<link rel="stylesheet" href="../assets/fill.css">
+<link rel="stylesheet" href="../assets/play.css">
+<link rel="stylesheet" href="tool.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "Gold Foil Card Maker",
+   "url": "https://surprisebylink.com/foil-card/",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any",
+   "browserRequirements": "Requires JavaScript",
+   "description": "A card that looks blank until they tilt it. Then light runs over the paper and your words turn to gold. For Valentines and proposals. Free, no sign-up.",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://surprisebylink.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Foil Card",
+     "item": "https://surprisebylink.com/foil-card/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is it free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Make as many as you like. There is no account and nothing to install."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does the other person need an app?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The link opens as a normal web page on a phone or a computer."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do they tilt it?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "They tilt the phone or drag the card with a finger. An iPhone may ask to use motion after the first touch. If they say no, dragging still works."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What if their phone is old?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "If it cannot draw the foil, they get the same words printed in gold."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I use other languages?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Most alphabets work. The slanted typeface covers Latin letters, and other scripts appear in the phone’s own font. Emoji turn into flat gold shapes, so words are the better choice."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is there sound?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, after the first touch: a quiet piano, a shimmer as the light moves and a chime at the end. One button turns it all off."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Who can read it?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Anyone who has the link. The words are kept inside the link itself, after the # sign, and are not uploaded to this site. They are encoded, not encrypted, so keep passwords and private things out of it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does the link expire?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It works for as long as this site is online, and it can be opened as many times as they like."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script src="../assets/stats.js" defer></script>
+</head>
+<body class="studio has-fill wide p-foil">
+<a class="skip maker-only" href="#controls">Skip to the maker</a>
+
+<header class="top maker-only">
+  <a class="brand" href="../">Surprise <span>by Link</span></a>
+  <nav aria-label="Main">
+    <a href="../ideas/">All ideas</a>
+    <a href="../about/">About</a>
+  </nav>
+</header>
+
+<main>
+  <div class="maker" id="tool">
+    <div class="side maker-only">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a> / Foil Card</nav>
+      <h1>A gold foil card that looks blank at first</h1>
+      <p class="notice" id="bad-link" hidden>That link looks incomplete, so it could not be opened. Ask the sender to copy it again, or make your own below.</p>
+      <p class="lede">They open it and see dark paper. They tilt it, and the light finds your words one by one.</p>
+    </div>
+
+    <section class="preview" aria-label="The foil card">
+      <div class="sticky">
+      <article class="stage view" id="stage" data-theme="navy">
+        <canvas class="art" id="art" role="group" tabindex="0" aria-label="A card with foil on it. Tilt it with the arrow keys, or use the Show me button."></canvas><div class="flat" aria-hidden="true"><p id="flat-m"></p><p id="flat-l"></p><p id="flat-f"></p></div>
+        <button type="button" class="mute" id="btn-mute" aria-pressed="false">Sound on</button>
+        <p class="say" id="say" role="status"></p>
+        <button type="button" class="btn help" id="help" hidden>Show me</button>
+        <div class="end" id="end" hidden><button type="button" class="btn" id="btn-back">Send a card back</button><button type="button" class="btn quiet" id="btn-again">Again</button></div>
+        <div class="sr" id="plain" role="status"></div>
+      </article>
+      <p class="recipient-only own-link"><a href="./">Make your own</a></p>
+      </div>
+    </section>
+
+    <form class="controls maker-only" id="controls" autocomplete="off" onsubmit="return false">
+      <div class="fill maker-only">
+        <ol class="fill-tabs" aria-label="Steps"><li><button type="button" data-name="Words"><i>1</i>Words</button></li><li><button type="button" data-name="Card"><i>2</i>Card</button></li><li><button type="button" data-name="Send"><i>3</i>Send</button></li></ol>
+        <section class="fill-step" data-name="words">
+          <h2 tabindex="-1">What is stamped in foil?</h2>
+          <label class="field main"><span>The big words</span><input type="text" id="f-m" maxlength="40" value="You light up my life"></label><div class="swift"><button type="button" data-fill="f-m">Be my Valentine</button><button type="button" data-fill="f-m">Marry me</button><button type="button" data-fill="f-m">Happy anniversary</button><button type="button" data-fill="f-m">I love you</button></div><label class="field"><span>One smaller line <i>(optional)</i></span><input type="text" id="f-line" maxlength="90" value="Even on a Monday."></label><label class="field"><span>Your name <i>(optional)</i></span><input type="text" id="f-from" maxlength="24" placeholder="e.g. Alex" autocapitalize="words"></label><p class="hint">Two to five words shine best.</p>
+        </section>
+        <section class="fill-step" data-name="card" hidden>
+          <h2 tabindex="-1">Choose the paper and the foil</h2>
+          <div class="set"><span aria-hidden="true">Paper</span><div class="named" role="radiogroup" aria-label="Paper"><label><input type="radio" name="paper" value="navy" checked><i class="sw-navy"></i>Midnight</label><label><input type="radio" name="paper" value="wine"><i class="sw-wine"></i>Wine</label><label><input type="radio" name="paper" value="green"><i class="sw-green"></i>Forest</label><label><input type="radio" name="paper" value="ivory"><i class="sw-ivory"></i>Ivory</label></div></div><div class="set"><span aria-hidden="true">Foil</span><div class="named" role="radiogroup" aria-label="Foil"><label><input type="radio" name="foil" value="gold" checked><i class="sw-gold"></i>Gold</label><label><input type="radio" name="foil" value="rose"><i class="sw-rose"></i>Rose gold</label><label><input type="radio" name="foil" value="silver"><i class="sw-silver"></i>Silver</label></div></div><div class="set"><span aria-hidden="true">Pattern</span><div class="named" role="radiogroup" aria-label="Pattern"><label><input type="radio" name="motif" value="rays" checked><i class="sw-rays"></i>Rays</label><label><input type="radio" name="motif" value="hearts"><i class="sw-hearts"></i>Hearts</label><label><input type="radio" name="motif" value="stars"><i class="sw-stars"></i>Stars</label></div></div>
+        </section>
+        <section class="fill-step" data-name="send" hidden>
+          <h2 tabindex="-1">Send the link</h2>
+          <button type="button" class="go" id="btn-copy">Copy link</button>
+          <p class="need"><button type="button" id="btn-need" data-goto="words"></button></p>
+          <p id="copy-status" role="status" aria-live="polite"></p>
+          <div class="also"><a class="play" id="btn-open" target="_blank" rel="noopener">Open it as they will</a><button type="button" class="play" id="btn-share" hidden>Share…</button></div>
+          <label class="field"><span>Your link</span><input type="text" id="link-out" readonly aria-describedby="link-note" placeholder="Write the words first"></label>
+          <p class="hint" id="link-note">Your words are kept inside the link, not on a server, so anyone who has the link can read them.</p>
+        </section>
+        <div class="fill-nav"><button type="button" class="fill-back" hidden>Back</button><button type="button" class="fill-next">Next: <span>Card</span></button></div>
+      </div>
+    </form>
+  </div>
+
+  <div class="under maker-only">
+    <section>
+      <h2>What is the occasion?</h2>
+      <div class="lines"><button type="button" data-set='{"f-m":"Be my Valentine","f-line":"I checked. The card is not blank."}'>Be my Valentine</button><button type="button" data-set='{"f-m":"Marry me","f-line":"Look up when you have read this."}'>Marry me</button><button type="button" data-set='{"f-m":"Happy anniversary","f-line":"Same table, same time, same person."}'>Happy anniversary</button><button type="button" data-set='{"f-m":"Happy birthday","f-line":"You are not older. You are vintage."}'>Happy birthday</button><button type="button" data-set='{"f-m":"Thank you","f-line":"It did not go unnoticed."}'>Thank you</button></div>
+    </section>
+
+    <section class="band rack" style="--rack:#101a3d;--rack-ink:#ffe7ae;--rack-soft:#cdd3ea">
+      <h2>Blank paper, until the light comes.</h2>
+      <ol class="steps wide"><li><b>Write a few words.</b> Up to 40 characters, and a smaller line under them.</li><li><b>Pick the paper.</b> Four papers, three foils and three patterns.</li><li><b>Send the link.</b> They tilt the phone, or drag the card, and the light does the rest.</li></ol>
+    </section>
+
+    <section class="split top-split">
+      <div><h2 class="is-long">A foil card without the stationery shop</h2><ol class="steps "><li><b>The light is live.</b> It moves with their hand, so no two people see quite the same shine.</li><li><b>The gold stays warm.</b> Where the light has been, the letters keep a glow. Nothing has to be read in one go.</li><li><b>No tilting needed.</b> On a computer they drag the card. There is also a button that does it for them.</li></ol></div>
+      <div><h2 class="is-long">When a card should feel expensive</h2><ol class="steps "><li><b>A question that matters.</b> “Marry me” in gold on midnight paper is hard to misread.</li><li><b>An anniversary.</b> Ivory and rose gold, like a wedding invitation.</li><li><b>A thank you with weight.</b> For the person who would never ask for one.</li></ol></div>
+    </section>
+
+    <section class="faq ">
+      <h2>Before you send it</h2>
+      <div>
+        <details><summary>Is it free?</summary><p>Yes. Make as many as you like. There is no account and nothing to install.</p></details>
+        <details><summary>Does the other person need an app?</summary><p>No. The link opens as a normal web page on a phone or a computer.</p></details>
+        <details><summary>How do they tilt it?</summary><p>They tilt the phone or drag the card with a finger. An iPhone may ask to use motion after the first touch. If they say no, dragging still works.</p></details>
+        <details><summary>What if their phone is old?</summary><p>If it cannot draw the foil, they get the same words printed in gold.</p></details>
+        <details><summary>Can I use other languages?</summary><p>Most alphabets work. The slanted typeface covers Latin letters, and other scripts appear in the phone’s own font. Emoji turn into flat gold shapes, so words are the better choice.</p></details>
+        <details><summary>Is there sound?</summary><p>Yes, after the first touch: a quiet piano, a shimmer as the light moves and a chime at the end. One button turns it all off.</p></details>
+        <details><summary>Who can read it?</summary><p>Anyone who has the link. The words are kept inside the link itself, after the # sign, and are not uploaded to this site. They are encoded, not encrypted, so keep passwords and private things out of it.</p></details>
+        <details><summary>Does the link expire?</summary><p>No. It works for as long as this site is online, and it can be opened as many times as they like.</p></details>
+      </div>
+    </section>
+
+    <section class="more">
+      <h2>Send something else</h2>
+      <div class="more-row">
+      <a class="more-card" href="../how-well-do-you-know-me/"><video muted loop playsinline preload="none" poster="../assets/ideas/three-locks.webp" data-src="../assets/ideas/three-locks.mp4" width="720" height="540" aria-hidden="true"></video><b>How Well Do You Know Me?</b><span>Three questions guard one message.</span></a>
+      <a class="more-card" href="../digital-bouquet/"><video muted loop playsinline preload="none" poster="../assets/ideas/rain-bouquet.webp" data-src="../assets/ideas/rain-bouquet.mp4" width="720" height="540" aria-hidden="true"></video><b>Digital Bouquet</b><span>They make it rain and the flowers bloom.</span></a>
+      <a class="more-card" href="../snow-globe/"><video muted loop playsinline preload="none" poster="../assets/ideas/snow-globe.webp" data-src="../assets/ideas/snow-globe.mp4" width="720" height="540" aria-hidden="true"></video><b>Snow Globe</b><span>They shake it and the snow turns into words.</span></a>
+      <a class="more-card" href="../santa-is-stuck/"><video muted loop playsinline preload="none" poster="../assets/ideas/santa-stuck.webp" data-src="../assets/ideas/santa-stuck.mp4" width="720" height="540" aria-hidden="true"></video><b>Santa Is Stuck</b><span>Two boots in the fireplace. Somebody has to pull.</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="bottom maker-only">
+  <span>© 2026 Surprise by Link. Free surprise links to send to someone.</span>
+  <span><a href="../ideas/">All ideas</a> · <a href="../about/">About</a> · <a href="../contact/">Contact</a> · <a href="../privacy/">Privacy</a></span>
+    <span>Cards in other languages: <a href="../fr/carte-anniversaire-virtuelle/" lang="fr" hreflang="fr">Carte d’anniversaire virtuelle</a> · <a href="../de/digitale-geburtstagskarte/" lang="de" hreflang="de">Digitale Geburtstagskarte</a> · <a href="../es/tarjeta-de-cumpleanos-virtual/" lang="es" hreflang="es">Tarjeta de cumpleaños virtual</a></span>
+</footer>
+
+<script src="../assets/link.js"></script>
+<script src="../assets/idea.js"></script>
+<script src="../assets/motion.js"></script>
+<script src="../assets/play.js"></script>
+<script src="../assets/hear.js"></script>
+<script src="tool.js"></script>
+<script src="../assets/studio.js"></script>
+<script src="../assets/fill.js"></script>
+</body>
+</html>

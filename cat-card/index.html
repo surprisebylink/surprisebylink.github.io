@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cat Birthday Card Online: A Cat Sits on Your Letter</title>
+<meta name="description" content="Write a birthday note, a thank you or a sorry. A cat sits on it and will not move until they find the one thing that works. Free link, no sign-up.">
+
+<link rel="canonical" href="https://surprisebylink.com/cat-card/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="There is a cat on your letter">
+<meta property="og:description" content="It likes being petted. It is not leaving.">
+<meta property="og:url" content="https://surprisebylink.com/cat-card/">
+<meta property="og:image" content="https://surprisebylink.com/assets/og/cat-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A round orange cat sitting on a letter">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2f6f5e">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/studio.css">
+<link rel="stylesheet" href="../assets/fill.css">
+<link rel="stylesheet" href="../assets/play.css">
+<link rel="stylesheet" href="tool.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "Cat Card Maker",
+   "url": "https://surprisebylink.com/cat-card/",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any",
+   "browserRequirements": "Requires JavaScript",
+   "description": "Write a birthday note, a thank you or a sorry. A cat sits on it and will not move until they find the one thing that works. Free link, no sign-up.",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://surprisebylink.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Cat Card",
+     "item": "https://surprisebylink.com/cat-card/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is it free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Make as many as you like. There is no account and nothing to install."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does the other person need an app?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The link opens as a normal web page on a phone or a computer."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What if they do not work it out?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "They will not get stuck. After a few strokes the box arrives by itself, with a button next to it that says what to do."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is there sound?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, once they touch the screen: purring, a complaint or two, and some lazy music. One button turns it all off."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I use a photo of my own cat?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not yet. You can match the fur and give it the right name."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Who can read it?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Anyone who has the link. The words are kept inside the link itself, after the # sign, and are not uploaded to this site. They are encoded, not encrypted, so keep passwords and private things out of it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does the link expire?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It works for as long as this site is online, and it can be opened as many times as they like."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script src="../assets/stats.js" defer></script>
+</head>
+<body class="studio has-fill wide p-cat">
+<a class="skip maker-only" href="#controls">Skip to the maker</a>
+
+<header class="top maker-only">
+  <a class="brand" href="../">Surprise <span>by Link</span></a>
+  <nav aria-label="Main">
+    <a href="../ideas/">All ideas</a>
+    <a href="../about/">About</a>
+  </nav>
+</header>
+
+<main>
+  <div class="maker" id="tool">
+    <div class="side maker-only">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a> / Cat Card</nav>
+      <h1>A cat card with a cat in the way</h1>
+      <p class="notice" id="bad-link" hidden>That link looks incomplete, so it could not be opened. Ask the sender to copy it again, or make your own below.</p>
+      <p class="lede">You write the letter. The cat sits on it. They will have to do something about that.</p>
+    </div>
+
+    <section class="preview" aria-label="The letter and the cat">
+      <div class="sticky">
+      <article class="stage view" id="stage" data-theme="green">
+        <canvas class="art" id="art" aria-hidden="true"></canvas>
+        <button type="button" class="mute" id="btn-mute" aria-pressed="false">Sound on</button>
+        <p class="say" id="say" role="status"></p>
+        <button type="button" class="btn help" id="help" hidden>Pet the cat</button>
+        <div class="end" id="end" hidden><button type="button" class="btn" id="btn-back">Send a cat back</button><button type="button" class="btn quiet" id="btn-again">Again</button></div>
+        <div class="sr" id="plain" role="status"></div>
+      </article>
+      <p class="recipient-only own-link"><a href="./">Make your own</a></p>
+      </div>
+    </section>
+
+    <form class="controls maker-only" id="controls" autocomplete="off" onsubmit="return false">
+      <div class="fill maker-only">
+        <ol class="fill-tabs" aria-label="Steps"><li><button type="button" data-name="Letter"><i>1</i>Letter</button></li><li><button type="button" data-name="Cat"><i>2</i>Cat</button></li><li><button type="button" data-name="Send"><i>3</i>Send</button></li></ol>
+        <section class="fill-step" data-name="letter">
+          <h2 tabindex="-1">What does the letter say?</h2>
+          <label class="field main"><span>Your letter</span><textarea class="grow" id="f-m" maxlength="200" rows="3">Happy birthday! I had a longer speech ready, but somebody sat on it.</textarea></label><div class="swift"><button type="button" data-fill="f-m">I miss you. Come over on Friday and I will cook the one thing I can cook.</button><button type="button" data-fill="f-m">I am sorry. You were right about the map, and the exit, and the parking.</button><button type="button" data-fill="f-m">Thank you for picking up every time I call to ask how laundry works.</button></div><div class="two"><label class="field"><span>Their name <i>(optional)</i></span><input type="text" id="f-to" maxlength="24" placeholder="e.g. Sam" autocapitalize="words"></label><label class="field"><span>Your name <i>(optional)</i></span><input type="text" id="f-from" maxlength="24" placeholder="e.g. Alex" autocapitalize="words"></label></div>
+        </section>
+        <section class="fill-step" data-name="cat" hidden>
+          <h2 tabindex="-1">Whose cat is it?</h2>
+          <div class="set"><span aria-hidden="true">Fur</span><div class="named" role="radiogroup" aria-label="Fur"><label><input type="radio" name="fur" value="orange" checked><i class="sw-orange"></i>Orange</label><label><input type="radio" name="fur" value="black"><i class="sw-black"></i>Black</label><label><input type="radio" name="fur" value="grey"><i class="sw-grey"></i>Grey</label><label><input type="radio" name="fur" value="cream"><i class="sw-cream"></i>Cream</label></div></div><label class="field"><span>The cat’s name <i>(optional)</i></span><input type="text" id="f-pet" maxlength="16" placeholder="e.g. Biscuit" autocapitalize="words"></label><div class="set"><span aria-hidden="true">Background</span><div class="named" role="radiogroup" aria-label="Background"><label><input type="radio" name="back" value="green" checked><i class="sw-green"></i>Green</label><label><input type="radio" name="back" value="rose"><i class="sw-rose"></i>Rose</label><label><input type="radio" name="back" value="night"><i class="sw-night"></i>Night</label></div></div>
+        </section>
+        <section class="fill-step" data-name="send" hidden>
+          <h2 tabindex="-1">Send the link</h2>
+          <button type="button" class="go" id="btn-copy">Copy link</button>
+          <p class="need"><button type="button" id="btn-need" data-goto="letter"></button></p>
+          <p id="copy-status" role="status" aria-live="polite"></p>
+          <div class="also"><a class="play" id="btn-open" target="_blank" rel="noopener">Open it as they will</a><button type="button" class="play" id="btn-share" hidden>Share…</button></div>
+          <label class="field"><span>Your link</span><input type="text" id="link-out" readonly aria-describedby="link-note" placeholder="Write the letter first"></label>
+          <p class="hint" id="link-note">Your letter is kept inside the link, not on a server, so anyone who has the link can read it.</p>
+        </section>
+        <div class="fill-nav"><button type="button" class="fill-back" hidden>Back</button><button type="button" class="fill-next">Next: <span>Cat</span></button></div>
+      </div>
+    </form>
+  </div>
+
+  <div class="under maker-only">
+    <section>
+      <h2>What is under the cat?</h2>
+      <div class="lines"><button type="button" data-set='{"f-m":"Happy birthday! There was cake in this envelope. Ask the cat."}'>Happy birthday</button><button type="button" data-set='{"f-m":"I am sorry about Tuesday. I was tired and wrong, mostly wrong. Can I bring dinner over?"}'>I am sorry</button><button type="button" data-set='{"f-m":"Be my Valentine? The cat has already said yes."}'>Be my Valentine</button><button type="button" data-set='{"f-m":"Get well soon. Doctor’s orders: soup, blankets, and one warm animal on your chest."}'>Get well soon</button><button type="button" data-set='{"f-m":"This is your cat. You were gone for eleven minutes. I counted. Please bring snacks next time.","f-from":"Your cat"}'>A note from your own cat</button></div>
+    </section>
+
+    <section class="band rack" style="--rack:#f39a3d;--rack-ink:#2a1400;--rack-soft:#4f2a06">
+      <h2>Petting helps. Not with the letter.</h2>
+      <ol class="steps wide"><li><b>Write the letter.</b> Up to 200 characters. A couple of sentences read best on a phone.</li><li><b>Choose the cat.</b> Give it the name and color of a cat they know, and it gets funnier.</li><li><b>Send the link.</b> They pet it with a finger. It purrs, stretches and stays. Then a box slides in.</li></ol>
+    </section>
+
+    <section class="split top-split">
+      <div><h2 class="is-long">A cat birthday card that is not a picture of a cat</h2><ol class="steps "><li><b>It reacts.</b> It follows the finger with its eyes, purrs while it is petted and swats when it has had enough.</li><li><b>They earn the note.</b> The words come out half at a time, so they read every one of them.</li><li><b>It takes about twenty seconds.</b> Long enough to laugh, short enough for the bus.</li></ol></div>
+      <div><h2 class="is-long">Who gets one</h2><ol class="steps "><li><b>A cat person’s birthday.</b> Use the name of their cat.</li><li><b>Someone you owe an apology.</b> It is hard to stay cross while petting something.</li><li><b>A friend far away.</b> Say what you would say if you were on the same couch.</li></ol></div>
+    </section>
+
+    <section class="faq ">
+      <h2>Before you send it</h2>
+      <div>
+        <details><summary>Is it free?</summary><p>Yes. Make as many as you like. There is no account and nothing to install.</p></details>
+        <details><summary>Does the other person need an app?</summary><p>No. The link opens as a normal web page on a phone or a computer.</p></details>
+        <details><summary>What if they do not work it out?</summary><p>They will not get stuck. After a few strokes the box arrives by itself, with a button next to it that says what to do.</p></details>
+        <details><summary>Is there sound?</summary><p>Yes, once they touch the screen: purring, a complaint or two, and some lazy music. One button turns it all off.</p></details>
+        <details><summary>Can I use a photo of my own cat?</summary><p>Not yet. You can match the fur and give it the right name.</p></details>
+        <details><summary>Who can read it?</summary><p>Anyone who has the link. The words are kept inside the link itself, after the # sign, and are not uploaded to this site. They are encoded, not encrypted, so keep passwords and private things out of it.</p></details>
+        <details><summary>Does the link expire?</summary><p>No. It works for as long as this site is online, and it can be opened as many times as they like.</p></details>
+      </div>
+    </section>
+
+    <section class="more">
+      <h2>Send something else</h2>
+      <div class="more-row">
+      <a class="more-card" href="../hidden-message/"><video muted loop playsinline preload="none" poster="../assets/ideas/shadow-words.webp" data-src="../assets/ideas/shadow-words.mp4" width="720" height="540" aria-hidden="true"></video><b>Hidden Message</b><span>They move a lamp until the shadow makes sense.</span></a>
+      <a class="more-card" href="../foil-card/"><video muted loop playsinline preload="none" poster="../assets/ideas/foil-card.webp" data-src="../assets/ideas/foil-card.mp4" width="720" height="540" aria-hidden="true"></video><b>Foil Card</b><span>Blank paper, until they tilt it to the light.</span></a>
+      <a class="more-card" href="../how-well-do-you-know-me/"><video muted loop playsinline preload="none" poster="../assets/ideas/three-locks.webp" data-src="../assets/ideas/three-locks.mp4" width="720" height="540" aria-hidden="true"></video><b>How Well Do You Know Me?</b><span>Three questions guard one message.</span></a>
+      <a class="more-card" href="../digital-bouquet/"><video muted loop playsinline preload="none" poster="../assets/ideas/rain-bouquet.webp" data-src="../assets/ideas/rain-bouquet.mp4" width="720" height="540" aria-hidden="true"></video><b>Digital Bouquet</b><span>They make it rain and the flowers bloom.</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="bottom maker-only">
+  <span>© 2026 Surprise by Link. Free surprise links to send to someone.</span>
+  <span><a href="../ideas/">All ideas</a> · <a href="../about/">About</a> · <a href="../contact/">Contact</a> · <a href="../privacy/">Privacy</a></span>
+    <span>Cards in other languages: <a href="../fr/carte-anniversaire-virtuelle/" lang="fr" hreflang="fr">Carte d’anniversaire virtuelle</a> · <a href="../de/digitale-geburtstagskarte/" lang="de" hreflang="de">Digitale Geburtstagskarte</a> · <a href="../es/tarjeta-de-cumpleanos-virtual/" lang="es" hreflang="es">Tarjeta de cumpleaños virtual</a></span>
+</footer>
+
+<script src="../assets/link.js"></script>
+<script src="../assets/idea.js"></script>
+<script src="../assets/motion.js"></script>
+<script src="../assets/play.js"></script>
+<script src="../assets/hear.js"></script>
+<script src="tool.js"></script>
+<script src="../assets/studio.js"></script>
+<script src="../assets/fill.js"></script>
+</body>
+</html>

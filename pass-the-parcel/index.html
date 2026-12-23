@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pass the Parcel Online: The Party Game on One Phone</title>
+<meta name="description" content="The phone goes round while the music plays. When it stops, tear off a layer and do what the slip says. Write your own slips. Free, no sign-up.">
+
+<link rel="canonical" href="https://surprisebylink.com/pass-the-parcel/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pass the parcel">
+<meta property="og:description" content="Get everyone together. You only need one phone.">
+<meta property="og:url" content="https://surprisebylink.com/pass-the-parcel/">
+<meta property="og:image" content="https://surprisebylink.com/assets/og/pass-the-parcel.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A wrapped parcel in striped paper with a big bow">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#24130b">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/studio.css">
+<link rel="stylesheet" href="../assets/fill.css">
+<link rel="stylesheet" href="../assets/play.css">
+<link rel="stylesheet" href="../assets/draw.css">
+<link rel="stylesheet" href="tool.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "Pass the Parcel Maker",
+   "url": "https://surprisebylink.com/pass-the-parcel/",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any",
+   "browserRequirements": "Requires JavaScript",
+   "description": "The phone goes round while the music plays. When it stops, tear off a layer and do what the slip says. Write your own slips. Free, no sign-up.",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://surprisebylink.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pass the Parcel",
+     "item": "https://surprisebylink.com/pass-the-parcel/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is it free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Make as many as you like. There is no account and nothing to install."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does the other person need an app?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The link opens as a normal web page on a phone or a computer."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How many people can play?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Three or more is best. You only need one phone."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What if the sound is off?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The screen shows when the music plays and when it stops, so you can play without sound."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is there sound?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, and it matters: a party tune plays while the phone goes round, then stops with a scratch. One button turns it off."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Who can read it?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Anyone who has the link. The words are kept inside the link itself, after the # sign, and are not uploaded to this site. They are encoded, not encrypted, so keep passwords and private things out of it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does the link expire?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It works for as long as this site is online, and it can be opened as many times as they like."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script src="../assets/stats.js" defer></script>
+</head>
+<body class="studio has-fill wide p-parcel">
+<a class="skip maker-only" href="#controls">Skip to the maker</a>
+
+<header class="top maker-only">
+  <a class="brand" href="../">Surprise <span>by Link</span></a>
+  <nav aria-label="Main">
+    <a href="../ideas/">All ideas</a>
+    <a href="../about/">About</a>
+  </nav>
+</header>
+
+<main>
+  <div class="maker" id="tool">
+    <div class="side maker-only">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a> / Pass the Parcel</nav>
+      <h1>Pass the parcel, on one phone</h1>
+      <p class="notice" id="bad-link" hidden>That link looks incomplete, so it could not be opened. Ask the sender to copy it again, or make your own below.</p>
+      <p class="lede">The phone goes round the table. When the music stops, whoever has it tears off a layer.</p>
+    </div>
+
+    <section class="preview" aria-label="The parcel">
+      <div class="sticky">
+      <article class="stage view" id="stage" data-theme="">
+        <canvas class="art" id="art" aria-hidden="true"></canvas><div class="card" id="card" role="status" hidden><p id="c-to"></p><p id="c-text"></p><p id="c-from"></p></div>
+        <button type="button" class="mute" id="btn-mute" aria-pressed="false">Sound on</button>
+        <p class="say" id="say" role="status"></p>
+        <button type="button" class="btn help" id="help" hidden>Start the music</button>
+        <div class="end" id="end" hidden><button type="button" class="btn" id="btn-back">Wrap one back</button><button type="button" class="btn quiet" id="btn-again">Play again</button></div>
+        <div class="sr" id="plain" role="status"></div>
+      </article>
+      <p class="recipient-only own-link"><a href="./">Make your own</a></p>
+      </div>
+    </section>
+
+    <form class="controls maker-only" id="controls" autocomplete="off" onsubmit="return false">
+      <div class="fill maker-only">
+        <ol class="fill-tabs" aria-label="Steps"><li><button type="button" data-name="Middle"><i>1</i>Middle</button></li><li><button type="button" data-name="Layers"><i>2</i>Layers</button></li><li><button type="button" data-name="Send"><i>3</i>Send</button></li></ol>
+        <section class="fill-step" data-name="inside">
+          <h2 tabindex="-1">What is in the middle?</h2>
+          <label class="field main"><span>The last thing they read</span><textarea class="grow" id="f-m" maxlength="140" rows="2">You are my favorite people. Merry Christmas!</textarea></label><div class="swift"><button type="button" data-fill="f-m">Dessert is in the fridge, second shelf.</button><button type="button" data-fill="f-m">The last one to touch this does the dishes. Merry Christmas!</button><button type="button" data-fill="f-m">We are all going away together in June. Start packing.</button><button type="button" data-fill="f-m">Look under the couch.</button></div><label class="field"><span>Your name <i>(optional)</i></span><input type="text" id="f-from" maxlength="24" placeholder="e.g. Grandma" autocapitalize="words"></label>
+        </section>
+        <section class="fill-step" data-name="layers" hidden>
+          <h2 tabindex="-1">What is on the slips?</h2>
+          <label class="field"><span>Layer 1</span><input type="text" id="f-l1" maxlength="70" value="Sing one line of a Christmas song."></label><label class="field"><span>Layer 2</span><input type="text" id="f-l2" maxlength="70" value="Say something nice about the person on your left."></label><label class="field"><span>Layer 3</span><input type="text" id="f-l3" maxlength="70" value="Do your best reindeer."></label><label class="field"><span>Layer 4</span><input type="text" id="f-l4" maxlength="70" value="Swap seats with somebody."></label><p class="hint">Leave a box empty for fewer layers.</p>
+        </section>
+        <section class="fill-step" data-name="send" hidden>
+          <h2 tabindex="-1">Send the link</h2>
+          <button type="button" class="go" id="btn-copy">Copy link</button>
+          <p class="need"><button type="button" id="btn-need" data-goto="inside"></button></p>
+          <p id="copy-status" role="status" aria-live="polite"></p>
+          <div class="also"><a class="play" id="btn-open" target="_blank" rel="noopener">Open it as they will</a><button type="button" class="play" id="btn-share" hidden>Share…</button></div>
+          <label class="field"><span>Your link</span><input type="text" id="link-out" readonly aria-describedby="link-note" placeholder="Finish the parcel first"></label>
+          <p class="hint" id="link-note">Your words are kept inside the link, not on a server, so anyone who has the link can read them.</p>
+        </section>
+        <div class="fill-nav"><button type="button" class="fill-back" hidden>Back</button><button type="button" class="fill-next">Next: <span>Layers</span></button></div>
+      </div>
+    </form>
+  </div>
+
+  <div class="under maker-only">
+    <section>
+      <h2>Who is at the table?</h2>
+      <div class="lines"><button type="button" data-set='{"f-m":"You are my favorite people. Merry Christmas!","f-l1":"Sing one line of a Christmas song.","f-l2":"Say something nice about the person on your left.","f-l3":"Do your best reindeer.","f-l4":"Swap seats with somebody."}'>The whole family</button><button type="button" data-set='{"f-m":"Everybody gets a cookie. Well done, team!","f-l1":"Hop like a bunny three times.","f-l2":"Make the silliest face you can.","f-l3":"Name three animals that live in the snow.","f-l4":"Give somebody a high five."}'>Small kids</button><button type="button" data-set='{"f-m":"Next round is on whoever is holding this.","f-l1":"Tell us the last photo you took.","f-l2":"Who here would survive a zombie movie?","f-l3":"Confess a small crime.","f-l4":"Do an impression of a famous person."}'>Friends who know too much</button><button type="button" data-set='{"f-m":"Thank you for this year. Go home early.","f-l1":"Say what you do here in five words.","f-l2":"Name one thing the person on your right is good at.","f-l3":"What was your first job?","f-l4":"Hum a tune until somebody guesses it."}'>The office party</button><button type="button" data-set='{"f-m":"Happy birthday! Turn around. There is cake.","f-l1":"Sing happy birthday, very quietly.","f-l2":"Tell your best memory of the birthday person.","f-l3":"Guess their favorite food.","f-l4":"Give a ten second speech."}'>A birthday</button></div>
+    </section>
+
+    <section class="band rack" style="--rack:#ffd23f;--rack-ink:#2a1600;--rack-soft:#543a10">
+      <h2>Music. Stop. Rip.</h2>
+      <ol class="steps wide"><li><b>Put something in the middle.</b> A message, a hiding place, some news. Everyone reads it together.</li><li><b>Write the slips.</b> One small dare for each layer, up to four.</li><li><b>Send the link to one person.</b> They open it at the table, start the music and pass the phone on.</li></ol>
+    </section>
+
+    <section class="split top-split">
+      <div><h2 class="is-long">An old party game, minus the wrapping</h2><ol class="steps "><li><b>Nobody runs the music.</b> It stops by itself after a few seconds, never at the same moment.</li><li><b>The paper tears.</b> Swipe across it. It comes off in strips.</li><li><b>Nobody loses.</b> Everyone who gets caught only has to be a little silly.</li></ol></div>
+      <div><h2 class="is-long">Good slips</h2><ol class="steps "><li><b>Ten seconds or less.</b> Then the phone moves on and the mood stays up.</li><li><b>Things anyone can do.</b> Think of the smallest person and the oldest one.</li><li><b>One kind one.</b> A sentence about the person next to you is the one people remember.</li></ol></div>
+    </section>
+
+    <section class="faq ">
+      <h2>Before you send it</h2>
+      <div>
+        <details><summary>Is it free?</summary><p>Yes. Make as many as you like. There is no account and nothing to install.</p></details>
+        <details><summary>Does the other person need an app?</summary><p>No. The link opens as a normal web page on a phone or a computer.</p></details>
+        <details><summary>How many people can play?</summary><p>Three or more is best. You only need one phone.</p></details>
+        <details><summary>What if the sound is off?</summary><p>The screen shows when the music plays and when it stops, so you can play without sound.</p></details>
+        <details><summary>Is there sound?</summary><p>Yes, and it matters: a party tune plays while the phone goes round, then stops with a scratch. One button turns it off.</p></details>
+        <details><summary>Who can read it?</summary><p>Anyone who has the link. The words are kept inside the link itself, after the # sign, and are not uploaded to this site. They are encoded, not encrypted, so keep passwords and private things out of it.</p></details>
+        <details><summary>Does the link expire?</summary><p>No. It works for as long as this site is online, and it can be opened as many times as they like.</p></details>
+      </div>
+    </section>
+
+    <section class="more">
+      <h2>Send something else</h2>
+      <div class="more-row">
+      <a class="more-card" href="../pull-the-ribbon/"><video muted loop playsinline preload="none" poster="../assets/ideas/pull-the-ribbon.webp" data-src="../assets/ideas/pull-the-ribbon.mp4" width="720" height="540" aria-hidden="true"></video><b>Pull the Ribbon</b><span>The bow comes loose and writes your words.</span></a>
+      <a class="more-card" href="../cat-card/"><video muted loop playsinline preload="none" poster="../assets/ideas/cat-letter.webp" data-src="../assets/ideas/cat-letter.mp4" width="720" height="540" aria-hidden="true"></video><b>Cat Card</b><span>A cat sits on your letter and will not move.</span></a>
+      <a class="more-card" href="../hidden-message/"><video muted loop playsinline preload="none" poster="../assets/ideas/shadow-words.webp" data-src="../assets/ideas/shadow-words.mp4" width="720" height="540" aria-hidden="true"></video><b>Hidden Message</b><span>They move a lamp until the shadow makes sense.</span></a>
+      <a class="more-card" href="../foil-card/"><video muted loop playsinline preload="none" poster="../assets/ideas/foil-card.webp" data-src="../assets/ideas/foil-card.mp4" width="720" height="540" aria-hidden="true"></video><b>Foil Card</b><span>Blank paper, until they tilt it to the light.</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="bottom maker-only">
+  <span>© 2026 Surprise by Link. Free surprise links to send to someone.</span>
+  <span><a href="../ideas/">All ideas</a> · <a href="../about/">About</a> · <a href="../contact/">Contact</a> · <a href="../privacy/">Privacy</a></span>
+    <span>Cards in other languages: <a href="../fr/carte-anniversaire-virtuelle/" lang="fr" hreflang="fr">Carte d’anniversaire virtuelle</a> · <a href="../de/digitale-geburtstagskarte/" lang="de" hreflang="de">Digitale Geburtstagskarte</a> · <a href="../es/tarjeta-de-cumpleanos-virtual/" lang="es" hreflang="es">Tarjeta de cumpleaños virtual</a></span>
+</footer>
+
+<script src="../assets/link.js"></script>
+<script src="../assets/idea.js"></script>
+<script src="../assets/motion.js"></script>
+<script src="../assets/play.js"></script>
+<script src="../assets/draw.js"></script>
+<script src="../assets/hear.js"></script>
+<script src="tool.js"></script>
+<script src="../assets/studio.js"></script>
+<script src="../assets/fill.js"></script>
+</body>
+</html>

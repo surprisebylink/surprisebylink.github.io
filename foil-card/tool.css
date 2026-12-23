@@ -1,0 +1,22 @@
+/* Foil card */
+@font-face { font-family: "Foil Italic"; src: url("foil-italic.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+.p-foil { --deep: #0c1430; --pop: #f0c35a; --pop-ink: #241500; --soft: #d5d2df; }
+.p-foil .fill { --act: #7a5410; }
+.studio .stage.view { --stage: #0b1023; }
+.studio .view[data-theme="wine"] { --stage: #250710; } .studio .view[data-theme="green"] { --stage: #061a15; } .studio .view[data-theme="ivory"] { --stage: #4a3325; }
+#art { touch-action: none; cursor: grab; } #art:active { cursor: grabbing; } body:not(.is-recipient) #art { touch-action: pan-y; }
+#art:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
+.view .say { transition: opacity .4s; }
+.view .help { left: auto; right: 14px; translate: none; } .p-foil.is-recipient .own-link { text-align: left; left: 14px; right: auto; }
+/* Phones that cannot draw the foil get a plain gold print. */
+.view .flat { display: none; } .view.is-flat #art { visibility: hidden; }
+.view.is-flat .flat { position: absolute; inset: 112px 22px 92px; display: grid; place-content: center; gap: 18px; padding: 24px; border: 6px double #d79a26; background: #0f1a3c; color: #f3cf7a; text-align: center; font-family: "Foil Italic", Georgia, serif; font-style: italic; }
+.view.is-flat[data-theme="ivory"] .flat { background: #efe3cd; color: #7a5410; }
+.view.is-flat .flat p { margin: 0; opacity: 0; overflow-wrap: anywhere; transition: opacity .8s; } .view.is-flat.is-read .flat p { opacity: 1; }
+#flat-m { font-size: clamp(2rem, 12cqw, 4.6rem); font-weight: 800; line-height: 1.05; } #flat-l { font-size: 1.3rem; } #flat-f { font-size: 1.15rem; }
+.p-foil .lines { --line: #e0c083; --line-bg: #101a3d; --line-on: #ffe7ae; }
+.sw-navy { background: #13204a; } .sw-wine { background: #5e0f22; } .sw-green { background: #0e3d30; } .sw-ivory { background: #efe3cd; }
+.sw-gold { background: linear-gradient(120deg, #7a4d0c, #e3a530 45%, #fff0b8); } .sw-rose { background: linear-gradient(120deg, #84392f, #ee8f76 45%, #ffe2d6); } .sw-silver { background: linear-gradient(120deg, #59616e, #b4bfcd 45%, #fff); }
+.sw-rays { background: repeating-conic-gradient(#f0c35a 0 6deg, #13204a 6deg 24deg); } .sw-hearts { background: #13204a radial-gradient(circle at 50% 50%, #f0c35a 0 32%, transparent 34%); } .sw-stars { background: #13204a conic-gradient(from 45deg, transparent 0 20deg, #f0c35a 20deg 25deg, transparent 25deg 110deg, #f0c35a 110deg 115deg, transparent 115deg 200deg, #f0c35a 200deg 205deg, transparent 205deg 290deg, #f0c35a 290deg 295deg, transparent 295deg); }
+@container (min-aspect-ratio: 23/20) { .is-recipient .view .say { left: 16px; right: 62%; top: 40%; } .is-recipient .view .end { right: 66%; flex-direction: column; align-items: center; bottom: 14px; } .view.is-flat .flat { inset: 14px 130px 14px 39%; } }
+@container (min-aspect-ratio: 23/20) and (max-height: 460px) { .view .end .btn, .view .help { padding: 0 15px; } }

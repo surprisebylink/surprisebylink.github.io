@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hidden Message Maker: Words Inside a Shadow, Sent by Link</title>
+<meta name="description" content="Type a few words and they turn into a heap of paper scraps. Move the lamp to the right place and the shadow spells them out. Free, no sign-up.">
+
+<link rel="canonical" href="https://surprisebylink.com/hidden-message/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Something is hiding in the mess">
+<meta property="og:description" content="Move the lamp and find it.">
+<meta property="og:url" content="https://surprisebylink.com/hidden-message/">
+<meta property="og:image" content="https://surprisebylink.com/assets/og/hidden-message.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Colored paper scraps in lamplight, with letters in their shadow">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#20244a">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/studio.css">
+<link rel="stylesheet" href="../assets/fill.css">
+<link rel="stylesheet" href="../assets/play.css">
+<link rel="stylesheet" href="tool.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "Hidden Message Maker",
+   "url": "https://surprisebylink.com/hidden-message/",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any",
+   "browserRequirements": "Requires JavaScript",
+   "description": "Type a few words and they turn into a heap of paper scraps. Move the lamp to the right place and the shadow spells them out. Free, no sign-up.",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://surprisebylink.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Hidden Message",
+     "item": "https://surprisebylink.com/hidden-message/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is it free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Make as many as you like. There is no account and nothing to install."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does the other person need an app?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The link opens as a normal web page on a phone or a computer."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do they solve it?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "They drag the lamp with a finger or a mouse, or use the arrow keys. When it is close, the lamp slides into place and the words turn clear."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What if their phone is old?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "If it cannot draw in 3D, they get a plain page with a Show me button and the same words."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I use other languages or emoji?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Most alphabets work. Emoji lose their colors in a shadow, so words are the better choice."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is there sound?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, after the first touch: quiet music and a chime when they find it. One button turns it all off."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Who can read it?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Anyone who has the link. The words are kept inside the link itself, after the # sign, and are not uploaded to this site. They are encoded, not encrypted, so keep passwords and private things out of it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does the link expire?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It works for as long as this site is online, and it can be opened as many times as they like."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script src="../assets/stats.js" defer></script>
+</head>
+<body class="studio has-fill wide p-shadow">
+<a class="skip maker-only" href="#controls">Skip to the maker</a>
+
+<header class="top maker-only">
+  <a class="brand" href="../">Surprise <span>by Link</span></a>
+  <nav aria-label="Main">
+    <a href="../ideas/">All ideas</a>
+    <a href="../about/">About</a>
+  </nav>
+</header>
+
+<main>
+  <div class="maker" id="tool">
+    <div class="side maker-only">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a> / Hidden Message</nav>
+      <h1>Hide a message in a shadow</h1>
+      <p class="notice" id="bad-link" hidden>That link looks incomplete, so it could not be opened. Ask the sender to copy it again, or make your own below.</p>
+      <p class="lede">They get a mess of paper scraps and a lamp. In one place, and only there, the shadow turns into your words.</p>
+    </div>
+
+    <section class="preview" aria-label="The lamp and the paper scraps">
+      <div class="sticky">
+      <article class="stage view" id="stage" data-theme="rose">
+        <div class="art" id="art" role="group" tabindex="0" aria-label="A lamp in front of paper scraps. Move it with the arrow keys, or use the Show me button."></div><p id="flat" aria-hidden="true" hidden></p><div class="after" aria-hidden="true"><p id="line"></p><p id="from"></p></div>
+        <button type="button" class="mute" id="btn-mute" aria-pressed="false">Sound on</button>
+        <p class="say" id="say" role="status"></p>
+        <button type="button" class="btn help" id="help" hidden>Show me</button>
+        <div class="end" id="end" hidden><button type="button" class="btn" id="btn-back">Hide one back</button><button type="button" class="btn quiet" id="btn-again">Again</button></div>
+        <div class="sr" id="plain" role="status"></div>
+      </article>
+      <p class="recipient-only own-link"><a href="./">Make your own</a></p>
+      </div>
+    </section>
+
+    <form class="controls maker-only" id="controls" autocomplete="off" onsubmit="return false">
+      <div class="fill maker-only">
+        <ol class="fill-tabs" aria-label="Steps"><li><button type="button" data-name="Words"><i>1</i>Words</button></li><li><button type="button" data-name="After"><i>2</i>After</button></li><li><button type="button" data-name="Send"><i>3</i>Send</button></li></ol>
+        <section class="fill-step" data-name="words">
+          <h2 tabindex="-1">What is the shadow going to say?</h2>
+          <label class="field main"><span>The hidden words</span><input type="text" id="f-m" maxlength="28" value="Stay a little longer"></label><div class="swift"><button type="button" data-fill="f-m">Marry me</button><button type="button" data-fill="f-m">I still pick you</button><button type="button" data-fill="f-m">We are having a baby</button><button type="button" data-fill="f-m">Look in the fridge</button></div><p class="hint">Two to five short words are the easiest to read in a shadow.</p><div class="set"><span aria-hidden="true">Light</span><div class="named" role="radiogroup" aria-label="Light"><label><input type="radio" name="look" value="rose" checked><i class="sw-rose"></i>Rose</label><label><input type="radio" name="look" value="sea"><i class="sw-sea"></i>Sea</label><label><input type="radio" name="look" value="gold"><i class="sw-gold"></i>Gold</label></div></div>
+        </section>
+        <section class="fill-step" data-name="line" hidden>
+          <h2 tabindex="-1">What do they read next?</h2>
+          <label class="field main"><span>One line under it <i>(optional)</i></span><textarea class="grow" id="f-line" maxlength="90" rows="2">It was there the whole time.</textarea></label><div class="swift"><button type="button" data-fill="f-line">You only had to look at it right.</button><button type="button" data-fill="f-line">I have wanted to tell you for weeks.</button><button type="button" data-fill="f-line">Now come downstairs.</button></div><label class="field"><span>Your name <i>(optional)</i></span><input type="text" id="f-from" maxlength="24" placeholder="e.g. Alex" autocapitalize="words"></label>
+        </section>
+        <section class="fill-step" data-name="send" hidden>
+          <h2 tabindex="-1">Send the link</h2>
+          <button type="button" class="go" id="btn-copy">Copy link</button>
+          <p class="need"><button type="button" id="btn-need" data-goto="words"></button></p>
+          <p id="copy-status" role="status" aria-live="polite"></p>
+          <div class="also"><a class="play" id="btn-open" target="_blank" rel="noopener">Open it as they will</a><button type="button" class="play" id="btn-share" hidden>Share…</button></div>
+          <label class="field"><span>Your link</span><input type="text" id="link-out" readonly aria-describedby="link-note" placeholder="Write the words first"></label>
+          <p class="hint" id="link-note">Your words are kept inside the link, not on a server, so anyone who has the link can read them.</p>
+        </section>
+        <div class="fill-nav"><button type="button" class="fill-back" hidden>Back</button><button type="button" class="fill-next">Next: <span>After</span></button></div>
+      </div>
+    </form>
+  </div>
+
+  <div class="under maker-only">
+    <section>
+      <h2>What are you hiding?</h2>
+      <div class="lines"><button type="button" data-set='{"f-m":"Marry me","f-line":"I practiced this in front of the fridge."}'>Marry me</button><button type="button" data-set='{"f-m":"We are having a baby","f-line":"You are the first to know. Act surprised at dinner."}'>We are having a baby</button><button type="button" data-set='{"f-m":"Happy birthday","f-line":"Your real present is in the hall cupboard."}'>Happy birthday</button><button type="button" data-set='{"f-m":"I still pick you","f-line":"Every single time."}'>I still pick you</button><button type="button" data-set='{"f-m":"Pack a bag","f-line":"We leave on Friday. Bring something warm."}'>Pack a bag</button></div>
+    </section>
+
+    <section class="band rack" style="--rack:#ff9f78;--rack-ink:#3c0a1b;--rack-soft:#5e1f2c">
+      <h2>It only reads from one place.</h2>
+      <ol class="steps wide"><li><b>Type a few words.</b> Up to 28 characters. The page cuts them into scraps and scatters the scraps between the lamp and the wall.</li><li><b>Add a line for after.</b> It fades in under the shadow once they have found it.</li><li><b>Send the link.</b> They drag the lamp around until the heap makes sense. The last bit of the way, the lamp helps.</li></ol>
+    </section>
+
+    <section class="split top-split">
+      <div><h2 class="is-long">A secret message they have to find</h2><ol class="steps "><li><b>No password.</b> Nothing to type and nothing to guess. They only need to look.</li><li><b>It is a real shadow.</b> The scraps hang in a small 3D room and the light does the rest, so every sentence makes a different mess.</li><li><b>There is a way out.</b> A Show me button moves the lamp for anyone who would rather just read it.</li></ol></div>
+      <div><h2 class="is-long">Good words to hide</h2><ol class="steps "><li><b>Short beats long.</b> “Marry me” is huge on a phone. A whole sentence gets small.</li><li><b>Save the detail.</b> Put the time, the place and the joke in the line under it.</li><li><b>Think about where they open it.</b> It looks best in a dim room, late, on the couch.</li></ol></div>
+    </section>
+
+    <section class="faq ">
+      <h2>Before you send it</h2>
+      <div>
+        <details><summary>Is it free?</summary><p>Yes. Make as many as you like. There is no account and nothing to install.</p></details>
+        <details><summary>Does the other person need an app?</summary><p>No. The link opens as a normal web page on a phone or a computer.</p></details>
+        <details><summary>How do they solve it?</summary><p>They drag the lamp with a finger or a mouse, or use the arrow keys. When it is close, the lamp slides into place and the words turn clear.</p></details>
+        <details><summary>What if their phone is old?</summary><p>If it cannot draw in 3D, they get a plain page with a Show me button and the same words.</p></details>
+        <details><summary>Can I use other languages or emoji?</summary><p>Most alphabets work. Emoji lose their colors in a shadow, so words are the better choice.</p></details>
+        <details><summary>Is there sound?</summary><p>Yes, after the first touch: quiet music and a chime when they find it. One button turns it all off.</p></details>
+        <details><summary>Who can read it?</summary><p>Anyone who has the link. The words are kept inside the link itself, after the # sign, and are not uploaded to this site. They are encoded, not encrypted, so keep passwords and private things out of it.</p></details>
+        <details><summary>Does the link expire?</summary><p>No. It works for as long as this site is online, and it can be opened as many times as they like.</p></details>
+      </div>
+    </section>
+
+    <section class="more">
+      <h2>Send something else</h2>
+      <div class="more-row">
+      <a class="more-card" href="../foil-card/"><video muted loop playsinline preload="none" poster="../assets/ideas/foil-card.webp" data-src="../assets/ideas/foil-card.mp4" width="720" height="540" aria-hidden="true"></video><b>Foil Card</b><span>Blank paper, until they tilt it to the light.</span></a>
+      <a class="more-card" href="../how-well-do-you-know-me/"><video muted loop playsinline preload="none" poster="../assets/ideas/three-locks.webp" data-src="../assets/ideas/three-locks.mp4" width="720" height="540" aria-hidden="true"></video><b>How Well Do You Know Me?</b><span>Three questions guard one message.</span></a>
+      <a class="more-card" href="../digital-bouquet/"><video muted loop playsinline preload="none" poster="../assets/ideas/rain-bouquet.webp" data-src="../assets/ideas/rain-bouquet.mp4" width="720" height="540" aria-hidden="true"></video><b>Digital Bouquet</b><span>They make it rain and the flowers bloom.</span></a>
+      <a class="more-card" href="../snow-globe/"><video muted loop playsinline preload="none" poster="../assets/ideas/snow-globe.webp" data-src="../assets/ideas/snow-globe.mp4" width="720" height="540" aria-hidden="true"></video><b>Snow Globe</b><span>They shake it and the snow turns into words.</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="bottom maker-only">
+  <span>© 2026 Surprise by Link. Free surprise links to send to someone.</span>
+  <span><a href="../ideas/">All ideas</a> · <a href="../about/">About</a> · <a href="../contact/">Contact</a> · <a href="../privacy/">Privacy</a></span>
+    <span>Cards in other languages: <a href="../fr/carte-anniversaire-virtuelle/" lang="fr" hreflang="fr">Carte d’anniversaire virtuelle</a> · <a href="../de/digitale-geburtstagskarte/" lang="de" hreflang="de">Digitale Geburtstagskarte</a> · <a href="../es/tarjeta-de-cumpleanos-virtual/" lang="es" hreflang="es">Tarjeta de cumpleaños virtual</a></span>
+</footer>
+
+<script src="../assets/link.js"></script>
+<script src="../assets/idea.js"></script>
+<script src="../assets/motion.js"></script>
+<script src="../assets/play.js"></script>
+<script src="../assets/hear.js"></script>
+<script src="tool.js"></script>
+<script src="../assets/studio.js"></script>
+<script src="../assets/fill.js"></script>
+</body>
+</html>

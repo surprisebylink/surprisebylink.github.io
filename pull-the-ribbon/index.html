@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Gift Box: Pull the Ribbon and It Writes Your Words</title>
+<meta name="description" content="A wrapped box in a link. They pull the bow loose, and the ribbon flies up and writes your words in silk. For birthdays and Valentines. Free, no sign-up.">
+
+<link rel="canonical" href="https://surprisebylink.com/pull-the-ribbon/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="There is a box for you">
+<meta property="og:description" content="Pull the ribbon.">
+<meta property="og:url" content="https://surprisebylink.com/pull-the-ribbon/">
+<meta property="og:image" content="https://surprisebylink.com/assets/og/pull-the-ribbon.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A cream gift box with a red silk ribbon that writes words in the air">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e8c39d">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/studio.css">
+<link rel="stylesheet" href="../assets/fill.css">
+<link rel="stylesheet" href="../assets/play.css">
+<link rel="stylesheet" href="../assets/draw.css">
+<link rel="stylesheet" href="tool.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "Digital Gift Box Maker",
+   "url": "https://surprisebylink.com/pull-the-ribbon/",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any",
+   "browserRequirements": "Requires JavaScript",
+   "description": "A wrapped box in a link. They pull the bow loose, and the ribbon flies up and writes your words in silk. For birthdays and Valentines. Free, no sign-up.",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://surprisebylink.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pull the Ribbon",
+     "item": "https://surprisebylink.com/pull-the-ribbon/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is it free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Make as many as you like. There is no account and nothing to install."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does the other person need an app?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The link opens as a normal web page on a phone or a computer."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can the ribbon write any language?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It knows the English alphabet, numbers and a few marks. Accents are left out, so é becomes e. It cannot write emoji or other alphabets yet, and the page tells you when it finds one."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What if they cannot pull it?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "There is a button that pulls the ribbon for them. It also works with a keyboard."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is there sound?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, after the first touch: the ribbon sliding loose, a small waltz, and the box opening. One button turns it all off."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Who can read it?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Anyone who has the link. The words are kept inside the link itself, after the # sign, and are not uploaded to this site. They are encoded, not encrypted, so keep passwords and private things out of it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does the link expire?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It works for as long as this site is online, and it can be opened as many times as they like."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script src="../assets/stats.js" defer></script>
+</head>
+<body class="studio has-fill wide p-ribbon">
+<a class="skip maker-only" href="#controls">Skip to the maker</a>
+
+<header class="top maker-only">
+  <a class="brand" href="../">Surprise <span>by Link</span></a>
+  <nav aria-label="Main">
+    <a href="../ideas/">All ideas</a>
+    <a href="../about/">About</a>
+  </nav>
+</header>
+
+<main>
+  <div class="maker" id="tool">
+    <div class="side maker-only">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a> / Pull the Ribbon</nav>
+      <h1>A gift box whose ribbon writes your words</h1>
+      <p class="notice" id="bad-link" hidden>That link looks incomplete, so it could not be opened. Ask the sender to copy it again, or make your own below.</p>
+      <p class="lede">They pull the bow. The ribbon comes loose, flies up and writes what you wanted to say.</p>
+    </div>
+
+    <section class="preview" aria-label="The gift box">
+      <div class="sticky">
+      <article class="stage view" id="stage" data-theme="red">
+        <canvas class="art" id="art" aria-hidden="true"></canvas><div class="card" id="card" role="status" hidden><p id="c-to"></p><p id="c-text"></p><p id="c-from"></p></div>
+        <button type="button" class="mute" id="btn-mute" aria-pressed="false">Sound on</button>
+        <p class="say" id="say" role="status"></p>
+        <button type="button" class="btn help" id="help" hidden>Pull the ribbon</button>
+        <div class="end" id="end" hidden><button type="button" class="btn" id="btn-back">Wrap one back</button><button type="button" class="btn quiet" id="btn-again">Again</button></div>
+        <div class="sr" id="plain" role="status"></div>
+      </article>
+      <p class="recipient-only own-link"><a href="./">Make your own</a></p>
+      </div>
+    </section>
+
+    <form class="controls maker-only" id="controls" autocomplete="off" onsubmit="return false">
+      <div class="fill maker-only">
+        <ol class="fill-tabs" aria-label="Steps"><li><button type="button" data-name="Ribbon"><i>1</i>Ribbon</button></li><li><button type="button" data-name="Box"><i>2</i>Box</button></li><li><button type="button" data-name="Send"><i>3</i>Send</button></li></ol>
+        <section class="fill-step" data-name="words">
+          <h2 tabindex="-1">What does the ribbon write?</h2>
+          <label class="field main"><span>The words in silk</span><input type="text" id="f-m" maxlength="28" value="Merry Christmas"></label><div class="swift"><button type="button" data-fill="f-m">Happy birthday</button><button type="button" data-fill="f-m">I love you</button><button type="button" data-fill="f-m">Thank you</button><button type="button" data-fill="f-m">Be mine</button></div><p class="hint">Two to four words look best. Letters and numbers only.</p><div class="set"><span aria-hidden="true">Ribbon</span><div class="named" role="radiogroup" aria-label="Ribbon"><label><input type="radio" name="silk" value="red" checked><i class="sw-red"></i>Red</label><label><input type="radio" name="silk" value="green"><i class="sw-green"></i>Green</label><label><input type="radio" name="silk" value="blue"><i class="sw-blue"></i>Blue</label><label><input type="radio" name="silk" value="gold"><i class="sw-gold"></i>Gold</label></div></div>
+        </section>
+        <section class="fill-step" data-name="box" hidden>
+          <h2 tabindex="-1">What is in the box?</h2>
+          <label class="field main"><span>A note inside <i>(optional)</i></span><textarea class="grow" id="f-note" maxlength="120" rows="2">The real one is on its way. This is the ribbon.</textarea></label><div class="swift"><button type="button" data-fill="f-note">Dinner on Friday. Wear something nice.</button><button type="button" data-fill="f-note">I could not fit a hug in here, so come and get it.</button></div><div class="two"><label class="field"><span>Name on the box <i>(optional)</i></span><input type="text" id="f-to" maxlength="20" placeholder="e.g. Sam" autocapitalize="words"></label><label class="field"><span>Your name <i>(optional)</i></span><input type="text" id="f-from" maxlength="24" placeholder="e.g. Alex" autocapitalize="words"></label></div>
+        </section>
+        <section class="fill-step" data-name="send" hidden>
+          <h2 tabindex="-1">Send the link</h2>
+          <button type="button" class="go" id="btn-copy">Copy link</button>
+          <p class="need"><button type="button" id="btn-need" data-goto="words"></button></p>
+          <p id="copy-status" role="status" aria-live="polite"></p>
+          <div class="also"><a class="play" id="btn-open" target="_blank" rel="noopener">Open it as they will</a><button type="button" class="play" id="btn-share" hidden>Share…</button></div>
+          <label class="field"><span>Your link</span><input type="text" id="link-out" readonly aria-describedby="link-note" placeholder="Write the words first"></label>
+          <p class="hint" id="link-note">Your words are kept inside the link, not on a server, so anyone who has the link can read them.</p>
+        </section>
+        <div class="fill-nav"><button type="button" class="fill-back" hidden>Back</button><button type="button" class="fill-next">Next: <span>Box</span></button></div>
+      </div>
+    </form>
+  </div>
+
+  <div class="under maker-only">
+    <section>
+      <h2>What is the occasion?</h2>
+      <div class="lines"><button type="button" data-set='{"f-m":"Merry Christmas","f-note":"The real one is on its way. This is the ribbon."}'>Merry Christmas</button><button type="button" data-set='{"f-m":"Happy birthday","f-note":"There is cake at my place. Bring yourself."}'>Happy birthday</button><button type="button" data-set='{"f-m":"Be my Valentine","f-note":"You already pulled the ribbon. The rest is up to you."}'>Be my Valentine</button><button type="button" data-set='{"f-m":"Marry me","f-note":"Now look up from your phone."}'>Marry me</button><button type="button" data-set='{"f-m":"Thank you","f-note":"For all of it. You made this year better."}'>Thank you</button></div>
+    </section>
+
+    <section class="band rack" style="--rack:#c81d30;--rack-ink:#ffffff;--rack-soft:#ffe1e1">
+      <h2>One pull. One line of silk.</h2>
+      <ol class="steps wide"><li><b>Write a few words.</b> Up to 28 letters. The ribbon joins them up in handwriting.</li><li><b>Fill the box.</b> A short note, and their name in gold on the side.</li><li><b>Send the link.</b> They take the end of the bow and pull until it gives.</li></ol>
+    </section>
+
+    <section class="split top-split">
+      <div><h2 class="is-long">A digital gift box that is worth unwrapping</h2><ol class="steps "><li><b>The bow really comes undone.</b> The loops get smaller the further they pull. Let go too early and it ties itself again.</li><li><b>Cursive letters.</b> The alphabet was drawn for this page, so the words come out in one long line.</li><li><b>It can be tied again.</b> One button puts the bow back, for anyone who wants another go.</li></ol></div>
+      <div><h2 class="is-long">When to send one</h2><ol class="steps "><li><b>With a present that is late.</b> The box arrives today, the parcel when it likes.</li><li><b>With a question.</b> “Marry me” and “Be mine” both fit on a ribbon.</li><li><b>With nothing at all.</b> “Thank you” is a present too.</li></ol></div>
+    </section>
+
+    <section class="faq ">
+      <h2>Before you send it</h2>
+      <div>
+        <details><summary>Is it free?</summary><p>Yes. Make as many as you like. There is no account and nothing to install.</p></details>
+        <details><summary>Does the other person need an app?</summary><p>No. The link opens as a normal web page on a phone or a computer.</p></details>
+        <details><summary>Can the ribbon write any language?</summary><p>It knows the English alphabet, numbers and a few marks. Accents are left out, so é becomes e. It cannot write emoji or other alphabets yet, and the page tells you when it finds one.</p></details>
+        <details><summary>What if they cannot pull it?</summary><p>There is a button that pulls the ribbon for them. It also works with a keyboard.</p></details>
+        <details><summary>Is there sound?</summary><p>Yes, after the first touch: the ribbon sliding loose, a small waltz, and the box opening. One button turns it all off.</p></details>
+        <details><summary>Who can read it?</summary><p>Anyone who has the link. The words are kept inside the link itself, after the # sign, and are not uploaded to this site. They are encoded, not encrypted, so keep passwords and private things out of it.</p></details>
+        <details><summary>Does the link expire?</summary><p>No. It works for as long as this site is online, and it can be opened as many times as they like.</p></details>
+      </div>
+    </section>
+
+    <section class="more">
+      <h2>Send something else</h2>
+      <div class="more-row">
+      <a class="more-card" href="../cat-card/"><video muted loop playsinline preload="none" poster="../assets/ideas/cat-letter.webp" data-src="../assets/ideas/cat-letter.mp4" width="720" height="540" aria-hidden="true"></video><b>Cat Card</b><span>A cat sits on your letter and will not move.</span></a>
+      <a class="more-card" href="../hidden-message/"><video muted loop playsinline preload="none" poster="../assets/ideas/shadow-words.webp" data-src="../assets/ideas/shadow-words.mp4" width="720" height="540" aria-hidden="true"></video><b>Hidden Message</b><span>They move a lamp until the shadow makes sense.</span></a>
+      <a class="more-card" href="../foil-card/"><video muted loop playsinline preload="none" poster="../assets/ideas/foil-card.webp" data-src="../assets/ideas/foil-card.mp4" width="720" height="540" aria-hidden="true"></video><b>Foil Card</b><span>Blank paper, until they tilt it to the light.</span></a>
+      <a class="more-card" href="../how-well-do-you-know-me/"><video muted loop playsinline preload="none" poster="../assets/ideas/three-locks.webp" data-src="../assets/ideas/three-locks.mp4" width="720" height="540" aria-hidden="true"></video><b>How Well Do You Know Me?</b><span>Three questions guard one message.</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="bottom maker-only">
+  <span>© 2026 Surprise by Link. Free surprise links to send to someone.</span>
+  <span><a href="../ideas/">All ideas</a> · <a href="../about/">About</a> · <a href="../contact/">Contact</a> · <a href="../privacy/">Privacy</a></span>
+    <span>Cards in other languages: <a href="../fr/carte-anniversaire-virtuelle/" lang="fr" hreflang="fr">Carte d’anniversaire virtuelle</a> · <a href="../de/digitale-geburtstagskarte/" lang="de" hreflang="de">Digitale Geburtstagskarte</a> · <a href="../es/tarjeta-de-cumpleanos-virtual/" lang="es" hreflang="es">Tarjeta de cumpleaños virtual</a></span>
+</footer>
+
+<script src="../assets/link.js"></script>
+<script src="../assets/idea.js"></script>
+<script src="../assets/motion.js"></script>
+<script src="../assets/play.js"></script>
+<script src="../assets/draw.js"></script>
+<script src="../assets/hear.js"></script>
+<script src="tool.js"></script>
+<script src="../assets/studio.js"></script>
+<script src="../assets/fill.js"></script>
+</body>
+</html>
