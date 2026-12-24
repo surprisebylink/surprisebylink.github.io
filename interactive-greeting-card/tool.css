@@ -1,0 +1,26 @@
+/* The last drop of color */
+@font-face { font-family: "Drop Italic"; src: url("foil-italic.woff2") format("woff2"); font-weight: 800; font-style: italic; font-display: swap; }
+.p-drop { --deep: #2b2622; --pop: #ffb287; --pop-ink: #2a1208; --soft: #d9cfc3; }
+.p-drop .fill { --act: #a33c22; }
+.p-drop .stage.view { --stage: #2b2622; --say: #38332f; background: #e9e4da; }
+.p-drop .view .art { touch-action: none; cursor: grab; } .p-drop .view .art.is-held { cursor: grabbing; } .p-drop:not(.is-recipient) .view .art { touch-action: pan-y; }
+.p-drop .view .over { pointer-events: none; } .p-drop .view.is-flat #art { opacity: 0; }
+.p-drop .view .say { left: 0; right: 0; top: 9cqh; max-width: 15em; margin: 0 auto; padding: 0 20px; font: italic 800 clamp(1.5rem, min(7cqw, 4.6cqh), 2.7rem)/1.12 "Drop Italic", Georgia, serif; letter-spacing: 0; white-space: pre-line; transition: opacity .35s; }
+.p-drop.is-recipient .view .say { top: max(66px, 9cqh); }
+.p-drop .view .mute { background: rgb(43 38 34 / .74); }
+.p-drop .view .btn { background: #fff6e2; color: #38180c; } .p-drop .view .btn.quiet { background: rgb(43 28 34 / .78); color: #fff; }
+.p-drop .view .btn:focus-visible, .p-drop .view .mute:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 7px #2447d8; }
+.p-drop .lines { --line: #ffc9a8; --line-bg: #a33c22; --line-on: #fff; }
+.sw-sunset { background: linear-gradient(#3158c6, #c48fcd 45%, #ffb07c 80%, #ef6a4e); } .sw-morning { background: linear-gradient(#4a9db0, #a7d8cc 45%, #fff0cd 80%, #f5b3bf); } .sw-night { background: radial-gradient(circle at 70% 28%, #ffe2a0 0 12%, transparent 14%), linear-gradient(#111b4d, #43368a 60%, #7a559f); }
+/* A wide screen: a sheet of paper on a table. The buttons go on the table. */
+@container (min-aspect-ratio: 4/5) {
+  .p-drop .view .say, .p-drop.is-recipient .view .say { top: 9cqh; max-width: 56cqh; font-size: clamp(1.2rem, 4.4cqh, 2.7rem); }
+}
+@container (min-aspect-ratio: 23/20) {
+  .p-drop.is-recipient .view .help { left: auto; right: 24px; bottom: 24px; translate: none; } .p-drop .view .end { left: auto; right: 24px; bottom: 24px; flex-direction: column; align-items: stretch; }
+}
+@media (min-aspect-ratio: 23/20) { .p-drop.is-recipient .own-link { left: 24px; right: auto; } }
+/* A phone on its side: the sheet is small, so the talking moves next to it. */
+@container (min-aspect-ratio: 23/20) and (max-height: 560px) {
+  .p-drop.is-recipient .view .say { left: 16px; right: auto; top: 22cqh; width: calc(50cqw - 31cqh - 28px); max-width: none; padding: 0; color: #fffaf0; text-shadow: 0 1px 10px #0009, 0 0 2px #0008; font-size: clamp(1.1rem, 7cqh, 1.8rem); }
+}

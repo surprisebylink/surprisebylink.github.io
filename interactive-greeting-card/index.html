@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive Greeting Card: They Paint It, Your Words Appear</title>
+<meta name="description" content="A town drawn in pencil and one drop of paint. Wherever they drop it, the color comes back, and then the sky says your words. Free, no sign-up.">
+
+<link rel="canonical" href="https://surprisebylink.com/interactive-greeting-card/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="This place ran out of color">
+<meta property="og:description" content="You have one drop left. Where will you put it?">
+<meta property="og:url" content="https://surprisebylink.com/interactive-greeting-card/">
+<meta property="og:image" content="https://surprisebylink.com/assets/og/interactive-greeting-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A seaside town, half in pencil and half in thick oil paint">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2b2622">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/studio.css">
+<link rel="stylesheet" href="../assets/fill.css">
+<link rel="stylesheet" href="../assets/play.css">
+<link rel="stylesheet" href="tool.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "The Last Drop of Color",
+   "url": "https://surprisebylink.com/interactive-greeting-card/",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any",
+   "browserRequirements": "Requires JavaScript",
+   "description": "A town drawn in pencil and one drop of paint. Wherever they drop it, the color comes back, and then the sky says your words. Free, no sign-up.",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://surprisebylink.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "The Last Drop of Color",
+     "item": "https://surprisebylink.com/interactive-greeting-card/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is it free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Make as many as you like. There is no account and nothing to install."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does the other person need an app?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The link opens as a normal web page on a phone or a computer."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What if they do not know what to do?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A pencil arrow shows them, and a button that does it for them comes up if they wait. Every spot on the picture works, so there is no wrong place to drop it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is there sound?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, once they touch the screen: pencil, wind, sea and a tune that starts out muffled. One button turns it all off."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I use my own photo?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not yet. The town is the only place so far, in three kinds of light."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can they save the picture?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The Save button makes an image on their own phone or computer. It is not uploaded."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Who can read it?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Anyone who has the link. The words are kept inside the link itself, after the # sign, and are not uploaded to this site. They are encoded, not encrypted, so keep passwords and private things out of it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does the link expire?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It works for as long as this site is online, and it can be opened as many times as they like."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script src="../assets/stats.js" defer></script>
+</head>
+<body class="studio has-fill wide p-drop">
+<a class="skip maker-only" href="#controls">Skip to the maker</a>
+
+<header class="top maker-only">
+  <a class="brand" href="../">Surprise <span>by Link</span></a>
+  <nav aria-label="Main">
+    <a href="../ideas/">All ideas</a>
+    <a href="../about/">About</a>
+  </nav>
+</header>
+
+<main>
+  <div class="maker" id="tool">
+    <div class="side maker-only">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a> / The Last Drop of Color</nav>
+      <h1>A card that has run out of color</h1>
+      <p class="notice" id="bad-link" hidden>That link looks incomplete, so it could not be opened. Ask the sender to copy it again, or make your own below.</p>
+      <p class="lede">They get a town in pencil and one drop of paint. Where it lands, everything wakes up. The sky goes last, and it says your words.</p>
+    </div>
+
+    <section class="preview" aria-label="The painting">
+      <div class="sticky">
+      <article class="stage view" id="stage" data-theme="sunset">
+        <canvas class="art" id="art" aria-hidden="true"></canvas><canvas class="art over" id="fx" aria-hidden="true"></canvas>
+        <button type="button" class="mute" id="btn-mute" aria-pressed="false">Sound on</button>
+        <p class="say" id="say" role="status"></p>
+        <button type="button" class="btn help" id="help" hidden>Drop it for me</button>
+        <div class="end" id="end" hidden><button type="button" class="btn" id="btn-back">Send one back</button><button type="button" class="btn quiet" id="btn-save">Save the painting</button><button type="button" class="btn quiet" id="btn-again">Again</button></div>
+        <div class="sr" id="plain" role="status"></div>
+      </article>
+      <p class="recipient-only own-link"><a href="./">Make your own</a></p>
+      </div>
+    </section>
+
+    <form class="controls maker-only" id="controls" autocomplete="off" onsubmit="return false">
+      <div class="fill maker-only">
+        <ol class="fill-tabs" aria-label="Steps"><li><button type="button" data-name="Words"><i>1</i>Words</button></li><li><button type="button" data-name="Light"><i>2</i>Light</button></li><li><button type="button" data-name="Send"><i>3</i>Send</button></li></ol>
+        <section class="fill-step" data-name="words">
+          <h2 tabindex="-1">What does the sky say?</h2>
+          <label class="field main"><span>Your words</span><textarea class="grow" id="f-m" maxlength="60" rows="2">You put the color in everything</textarea></label><div class="swift"><button type="button" data-fill="f-m">Happy birthday, sunshine</button><button type="button" data-fill="f-m">The world is gray without you</button><button type="button" data-fill="f-m">Thank you for everything</button></div><div class="two"><label class="field"><span>Their name <i>(optional)</i></span><input type="text" id="f-to" maxlength="24" placeholder="e.g. Sam" autocapitalize="words"></label><label class="field"><span>Your name <i>(optional)</i></span><input type="text" id="f-from" maxlength="24" placeholder="e.g. Alex" autocapitalize="words"></label></div><p class="hint">Your name goes in the corner of the sky, the way painters sign.</p>
+        </section>
+        <section class="fill-step" data-name="light" hidden>
+          <h2 tabindex="-1">What time is it there?</h2>
+          <div class="set"><span aria-hidden="true">The light</span><div class="named" role="radiogroup" aria-label="The light"><label><input type="radio" name="sky" value="sunset" checked><i class="sw-sunset"></i>Sunset</label><label><input type="radio" name="sky" value="morning"><i class="sw-morning"></i>Morning</label><label><input type="radio" name="sky" value="night"><i class="sw-night"></i>Night</label></div></div><p class="hint">They do not see this until they paint it. All they get at first is pencil.</p>
+        </section>
+        <section class="fill-step" data-name="send" hidden>
+          <h2 tabindex="-1">Send the link</h2>
+          <button type="button" class="go" id="btn-copy">Copy link</button>
+          <p class="need"><button type="button" id="btn-need" data-goto="words"></button></p>
+          <p id="copy-status" role="status" aria-live="polite"></p>
+          <div class="also"><a class="play" id="btn-open" target="_blank" rel="noopener">Open it as they will</a><button type="button" class="play" id="btn-share" hidden>Share…</button></div>
+          <label class="field"><span>Your link</span><input type="text" id="link-out" readonly aria-describedby="link-note" placeholder="Write the words first"></label>
+          <p class="hint" id="link-note">Your words are kept inside the link, not on a server, so anyone who has the link can read them.</p>
+        </section>
+        <div class="fill-nav"><button type="button" class="fill-back" hidden>Back</button><button type="button" class="fill-next">Next: <span>Light</span></button></div>
+      </div>
+    </form>
+  </div>
+
+  <div class="under maker-only">
+    <section>
+      <h2>What should the sky say?</h2>
+      <div class="lines"><button type="button" data-set='{"f-m":"Happy birthday, sunshine","sky":"morning"}'>Happy birthday</button><button type="button" data-set='{"f-m":"It is all a bit gray without you","sky":"sunset"}'>I miss you</button><button type="button" data-set='{"f-m":"You made my whole year brighter","sky":"morning"}'>Thank you</button><button type="button" data-set='{"f-m":"Come back in full color soon","sky":"sunset"}'>Get well soon</button><button type="button" data-set='{"f-m":"I love you more every night","sky":"night"}'>I love you</button></div>
+    </section>
+
+    <section class="band rack" style="--rack:#f6a57c;--rack-ink:#2a1208;--rack-soft:#54301e">
+      <h2>Five drops, one town</h2>
+      <ol class="steps wide"><li><b>Write a few words.</b> Up to 60 characters. Fewer words come out bigger, and they fill the sky.</li><li><b>Pick the light.</b> Sunset, morning or night. The same town, painted three ways.</li><li><b>Send the link.</b> They drag a drop onto the tree, the sea, the houses and the hills, in any order they like. Then they throw one at the sky.</li></ol>
+    </section>
+
+    <section class="split top-split">
+      <div><h2 class="is-long">Pencil first, then oil paint</h2><ol class="steps "><li><b>It starts silent and gray.</b> The town draws itself in graphite while they watch.</li><li><b>Every drop does something.</b> Petals come loose, the sea starts to move, the windows light up. The music opens a little more each time.</li><li><b>They keep it.</b> At the end they can save the finished painting, with your words in it, as a picture.</li></ol></div>
+      <div><h2 class="is-long">Good for the gray days</h2><ol class="steps "><li><b>Someone having a rough month.</b> It says it without a speech.</li><li><b>A birthday far away.</b> An interactive greeting card gives them something to do, and it takes less than a minute.</li><li><b>A thank you that is overdue.</b> Say it with the whole sky.</li></ol></div>
+    </section>
+
+    <section class="faq ">
+      <h2>Before you send it</h2>
+      <div>
+        <details><summary>Is it free?</summary><p>Yes. Make as many as you like. There is no account and nothing to install.</p></details>
+        <details><summary>Does the other person need an app?</summary><p>No. The link opens as a normal web page on a phone or a computer.</p></details>
+        <details><summary>What if they do not know what to do?</summary><p>A pencil arrow shows them, and a button that does it for them comes up if they wait. Every spot on the picture works, so there is no wrong place to drop it.</p></details>
+        <details><summary>Is there sound?</summary><p>Yes, once they touch the screen: pencil, wind, sea and a tune that starts out muffled. One button turns it all off.</p></details>
+        <details><summary>Can I use my own photo?</summary><p>Not yet. The town is the only place so far, in three kinds of light.</p></details>
+        <details><summary>Can they save the picture?</summary><p>Yes. The Save button makes an image on their own phone or computer. It is not uploaded.</p></details>
+        <details><summary>Who can read it?</summary><p>Anyone who has the link. The words are kept inside the link itself, after the # sign, and are not uploaded to this site. They are encoded, not encrypted, so keep passwords and private things out of it.</p></details>
+        <details><summary>Does the link expire?</summary><p>No. It works for as long as this site is online, and it can be opened as many times as they like.</p></details>
+      </div>
+    </section>
+
+    <section class="more">
+      <h2>Send something else</h2>
+      <div class="more-row">
+      <a class="more-card" href="../good-luck-card/"><video muted loop playsinline preload="none" poster="../assets/ideas/koi-pond.webp" data-src="../assets/ideas/koi-pond.mp4" width="720" height="540" aria-hidden="true"></video><b>Koi Good Luck Card</b><span>They feed the koi, and the koi write your words.</span></a>
+      <a class="more-card" href="../hidden-message/"><video muted loop playsinline preload="none" poster="../assets/ideas/shadow-words.webp" data-src="../assets/ideas/shadow-words.mp4" width="720" height="540" aria-hidden="true"></video><b>Hidden Message</b><span>They move a lamp until the shadow makes sense.</span></a>
+      <a class="more-card" href="../phone-train/"><video muted loop playsinline preload="none" poster="../assets/ideas/phone-train.webp" data-src="../assets/ideas/phone-train.mp4" width="720" height="540" aria-hidden="true"></video><b>Phone Train</b><span>One train across everybody’s phones.</span></a>
+      <a class="more-card" href="../foil-card/"><video muted loop playsinline preload="none" poster="../assets/ideas/foil-card.webp" data-src="../assets/ideas/foil-card.mp4" width="720" height="540" aria-hidden="true"></video><b>Foil Card</b><span>Written by hand in gold. They pull the cover open.</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="bottom maker-only">
+  <span>© 2026 Surprise by Link. Free surprise links to send to someone.</span>
+  <span><a href="../ideas/">All ideas</a> · <a href="../about/">About</a> · <a href="../contact/">Contact</a> · <a href="../privacy/">Privacy</a></span>
+    <span>Other languages: <a href="../fr/" lang="fr" hreflang="fr">Français</a> · <a href="../de/" lang="de" hreflang="de">Deutsch</a> · <a href="../es/" lang="es" hreflang="es">Español</a></span>
+</footer>
+
+<script src="../assets/link.js"></script>
+<script src="../assets/idea.js"></script>
+<script src="../assets/motion.js"></script>
+<script src="../assets/play.js"></script>
+<script src="../assets/hear.js"></script>
+<script src="tool.js"></script>
+<script src="../assets/studio.js"></script>
+<script src="../assets/fill.js"></script>
+</body>
+</html>

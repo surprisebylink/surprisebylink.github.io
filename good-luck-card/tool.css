@@ -1,0 +1,21 @@
+/* Koi that write */
+@font-face { font-family: "Koi Italic"; src: url("foil-italic.woff2") format("woff2"); font-weight: 800; font-style: italic; font-display: swap; }
+@font-face { font-family: "Koi Brush"; src: url("koi-brush.woff2") format("woff2"); font-display: swap; }
+.p-koi { --deep: #123a4c; --pop: #ffb49a; --pop-ink: #2b0d06; --soft: #d4e4e4; }
+.p-koi .fill { --act: #17586b; }
+.p-koi .stage.view { --stage: #e8f1ea; --say: #123a4c; background: #f8f5ee; }
+.p-koi .stage.view[data-theme="dusk"] { --say: #4d1838; } .p-koi .stage.view[data-theme="night"] { --say: #fff3da; }
+.p-koi .view .art { touch-action: none; } .p-koi:not(.is-recipient):not([data-step="send"]) .view .art { touch-action: pan-y; }
+.p-koi .view .over { pointer-events: none; display: none; } .p-koi .view.is-flat .over { display: block; } .p-koi .view.is-flat #art { opacity: 0; }
+.p-koi .view .say { left: 0; right: 0; top: 9cqh; max-width: 15em; margin: 0 auto; padding: 0 20px; font: italic 800 clamp(1.5rem, min(7.4cqw, 4.8cqh), 2.9rem)/1.14 "Koi Italic", Georgia, serif; letter-spacing: 0; white-space: pre-line; transition: opacity .35s; }
+.p-koi.is-recipient .view .say { top: max(66px, 10cqh); }
+.p-koi .view .mute { top: 18px; right: 18px; background: rgb(14 44 60 / .78); }
+.p-koi .view .help { bottom: 26px; } .p-koi .view .end { bottom: 26px; left: 16px; right: 16px; }
+.p-koi .view .btn { background: #123a4c; color: #fff; } .p-koi .view .btn.quiet { background: #fffaf0; color: #123a4c; box-shadow: 0 4px 14px rgb(8 30 42 / .22); }
+.p-koi .view[data-theme="night"] .btn { background: #fff3da; color: #14204a; } .p-koi .view[data-theme="night"] .btn.quiet { background: rgb(20 34 78 / .92); color: #fff3da; box-shadow: inset 0 0 0 1.5px rgb(255 243 218 / .5); }
+.p-koi .view .btn:focus-visible, .p-koi .view .mute:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 7px #2447d8; }
+.p-koi .lines { --line: #bfe0da; --line-bg: #17586b; --line-on: #fff; }
+.p-koi .m-left { min-height: 1.5em; } .p-koi .m-left.is-full { color: #9a2c12; font-weight: 700; }
+.sw-jade { background: radial-gradient(circle at 40% 40%, #f1f8ec, #a9d9d2 55%, #3f8ba0); } .sw-dusk { background: radial-gradient(circle at 40% 40%, #fff0da, #f6b492 55%, #94588a); } .sw-night { background: radial-gradient(circle at 64% 34%, #fff0c4 0 10%, transparent 12%), radial-gradient(circle at 40% 40%, #2c4d7d, #0b1436 80%); }
+@container (max-height: 480px) { .p-koi .view .help, .p-koi .view .end { bottom: 18px; } .p-koi.is-recipient .view .say { top: 24px; font-size: 1.5rem; } }
+@container (max-width: 420px) { .p-koi .view .end .btn { min-height: 48px; padding: 0 17px; font-size: 1rem; } }
