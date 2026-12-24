@@ -4,7 +4,22 @@
   var form = document.getElementById('filters'), found = document.getElementById('found'), grid = document.getElementById('ideas');
   var tiles = Array.prototype.slice.call(document.querySelectorAll('.idea'));
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var pick = { when: '', how: '' };
+  var pick = '';
+
+  /* ---------- What comes first ---------- */
+  /* The page starts with Valentine's Day. In other seasons what fits them moves up, the ones made only for them first,
+     and what is only for a day that has passed goes to the end. */
+  var now = new Date(), day = (now.getMonth() + 1) * 100 + now.getDate();
+  var season = day >= 1101 && day <= 1226 ? 'christmas' : day >= 215 && day < 1101 ? 'birthday' : '';
+  var past = season === 'christmas' ? [] : ['christmas', 'valentine'];
+  function tags(t) { return t.dataset.when.split(' '); }
+  function rank(t) { var g = tags(t); return g.indexOf(season) >= 0 ? g.length : g.every(function (x) { return past.indexOf(x) >= 0; }) ? 99 : 50; }
+  if (season) {
+    tiles.sort(function (a, b) { return rank(a) - rank(b); });
+    tiles.forEach(function (t, n) { if (n < 8) t.querySelector('img').loading = 'eager'; grid.appendChild(t); });
+    var chip = form && form.querySelector('input[value="' + season + '"]');
+    if (chip) form.querySelector('label').after(chip.parentNode);
+  }
 
   /* ---------- Playing ---------- */
   function play(t) {
@@ -37,18 +52,23 @@
   document.addEventListener('visibilitychange', function () { if (document.hidden) tiles.forEach(stop); });
 
   /* ---------- Filters ---------- */
-  function fits(t, when, how) { return (!when || t.dataset.when.split(' ').indexOf(when) >= 0) && (!how || t.dataset.how === how); }
+  if (!form) return;   /* The short walls in other languages have none. */
+  function fits(t, when) { return !when || tags(t).indexOf(when) >= 0; }
+  /* With a filter on, what is made only for that day comes first. */
+  var laid = '';
+  function lay(pick) {
+    if (pick === laid) return;
+    laid = pick;
+    (pick ? tiles.slice().sort(function (a, b) { return tags(a).length - tags(b).length; }) : tiles).forEach(function (t) { grid.appendChild(t); });
+  }
 
   function apply(quiet) {
     var move = !quiet && !still && tiles[0].animate, was = move && tiles.map(function (t) { return t.hidden ? null : t.getBoundingClientRect(); });
     var n = 0;
-    tiles.forEach(function (t) { t.hidden = !fits(t, pick.when, pick.how); if (t.hidden) stop(t); else n++; });
-    /* A choice that would leave nothing cannot be made. */
-    form.querySelectorAll('input').forEach(function (i) {
-      i.checked = pick[i.name] === i.value;
-      i.disabled = !tiles.some(function (t) { return i.name === 'when' ? fits(t, i.value, pick.how) : fits(t, pick.when, i.value); });
-    });
-    found.textContent = n + ' ' + (n === 1 ? found.dataset.one || 'idea' : found.dataset.many || 'ideas');
+    lay(pick);
+    tiles.forEach(function (t) { t.hidden = !fits(t, pick); if (t.hidden) stop(t); else n++; });
+    form.querySelectorAll('input').forEach(function (i) { i.checked = pick === i.value; });
+    found.textContent = n + (n === 1 ? ' idea' : ' ideas');
     if (quiet) return;
     /* Far down the wall: go back up to where the results start. */
     var start = grid.getBoundingClientRect().top + scrollY - form.offsetHeight;
@@ -63,19 +83,14 @@
     });
   }
 
-  /* ideas/#birthday or ideas/#birthday+scratch can be linked to directly. */
+  /* ideas/#birthday can be linked to directly. Older links may say #birthday+scratch: the second word is ignored. */
   function fromAddress() {
-    pick = { when: '', how: '' };
-    location.hash.slice(1).split('+').forEach(function (w) {
-      if (!/^[a-z]+$/.test(w)) return;
-      ['when', 'how'].forEach(function (k) { if (form.querySelector('input[name=' + k + '][value="' + w + '"]')) pick[k] = w; });
-    });
-    if (!tiles.some(function (t) { return fits(t, pick.when, pick.how); })) pick.how = '';
+    var w = location.hash.slice(1).split('+')[0];
+    pick = /^[a-z]+$/.test(w) && form.querySelector('input[value="' + w + '"]') ? w : '';
   }
   form.addEventListener('change', function (e) {
-    pick[e.target.name] = e.target.value;
-    var h = [pick.when, pick.how].filter(Boolean).join('+');
-    history.replaceState(null, '', h ? '#' + h : location.pathname);
+    pick = e.target.value;
+    history.replaceState(null, '', pick ? '#' + pick : location.pathname);
     apply();
   });
   addEventListener('hashchange', function () { if (location.hash !== '#ideas') { fromAddress(); apply(); } });

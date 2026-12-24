@@ -21,10 +21,9 @@
 .filters label:hover b { border-color: #fff; }
 .filters input:checked + b { background: var(--cream); border-color: var(--cream); color: var(--night); }
 .filters input:focus-visible + b { outline-color: #fff; }
-.filters input:disabled { cursor: default; }
-.filters input:disabled + b { border-color: #43346f; border-style: dashed; color: #9a8bbf; }
 
 .grid { list-style: none; margin: 0; padding-top: 10px; padding-bottom: 80px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 44vw), 1fr)); gap: 30px 18px; align-items: start; }
+.head + .grid { padding-top: 30px; }
 .idea { min-width: 0; }
 .idea a { display: block; color: #fff; text-decoration: none; border-radius: 14px; }
 .show { position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 3; border-radius: 14px; background: #2c1a5e; transition: scale .5s var(--ease), box-shadow .4s; }
@@ -45,7 +44,7 @@
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 24px; padding-bottom: 34px; font-size: .95rem; color: var(--soft); }
 .foot a { color: #fff; }
 
-/* Phones: filters become two rows you slide, so the wall starts high up. */
+/* Phones: the filters are one row you slide, so the wall starts high up. */
 @media (max-width: 760px) {
   .filters { gap: 8px; padding-top: 14px; padding-bottom: 10px; }
   .filters fieldset { width: 100%; }
