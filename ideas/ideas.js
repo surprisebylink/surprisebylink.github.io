@@ -48,7 +48,7 @@
       i.checked = pick[i.name] === i.value;
       i.disabled = !tiles.some(function (t) { return i.name === 'when' ? fits(t, i.value, pick.how) : fits(t, pick.when, i.value); });
     });
-    found.textContent = n + (n === 1 ? ' idea' : ' ideas');
+    found.textContent = n + ' ' + (n === 1 ? found.dataset.one || 'idea' : found.dataset.many || 'ideas');
     if (quiet) return;
     /* Far down the wall: go back up to where the results start. */
     var start = grid.getBoundingClientRect().top + scrollY - form.offsetHeight;

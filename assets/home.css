@@ -120,3 +120,10 @@
 /* Says plainly that the chat bubbles are not real reviews. */
 .cards-title:has(+ .imagined) { margin-bottom: 26px; }
 .imagined { position: relative; margin: 0 0 clamp(60px, 11vh, 120px); font-size: 1.15rem; color: #d6c8ee; }
+
+/* Other languages: longer words. */
+.home:lang(de) .hello h1 { font-size: clamp(2.4rem, 5.200vw, 5.800rem); }
+@media (max-width: 860px), (max-aspect-ratio: 1/1) { .home:lang(de) .hello h1 { font-size: clamp(2.300rem, 11.400vw, 5.600rem); } }
+.home:not(:lang(en)) .cards-title { max-width: 12ch; }
+@media (min-width: 861px) { .home:not(:lang(en)) .turn p { max-width: 32ch; } }
+@media (max-width: 860px) { .home:not(:lang(en)) .turn p { max-width: 23ch; font-size: 1.05rem; } }

@@ -8,6 +8,8 @@
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
   var TAN = Math.tan(52 * Math.PI / 360);
+  /* A page in another language sets window.HOME_TEXT first. */
+  var X = Object.assign({ page: 'digital-valentine-card/', note: 'Now make one for somebody else', letters: 'Typing works with the letters A to Z. On a computer you can also draw on the snow.', again: 'Start over', pen: null }, window.HOME_TEXT);
   var trail = null, W = 1, H = 1, strokes = [], sample = true;
 
   /* The example: "love", written in one go. */
@@ -89,22 +91,22 @@
   function change(list) {
     strokes = list;
     if (trail && root.classList.contains('is-live')) trail.setStrokes(strokes); else pen(1);
-    $('make').href = 'digital-valentine-card/' + (strokes.length ? '#start=' + S.pack(strokes) + '&s=snow' : '');
+    $('make').href = X.page + (strokes.length ? '#start=' + S.pack(strokes) + '&s=snow' : '');
   }
 
   /* ---------- Try it: type a word or draw one ---------- */
   function type(text) {
     var list = S.write(text, 108, 56);
-    $('word-note').textContent = S.can(text) ? '' : 'Typing works with the letters A to Z. On a computer you can also draw on the snow.';
+    $('word-note').textContent = S.can(text) ? '' : X.letters;
     sample = !text.trim();
     change(sample ? example() : list);
   }
-  function example() { return S.fit([curve(PEN, 150)], 112, 58); }
+  function example() { return S.fit((X.pen || [PEN]).map(function (p) { return curve(p, 150); }), 112, 58); }
   $('word').addEventListener('input', function () { type(this.value); if (scrollY > 40) scrollTo({ top: 0 }); });
   $('try').addEventListener('submit', function (e) {
     e.preventDefault();
     if (!strokes.length) { $('word').focus(); return; }
-    location.href = 'digital-valentine-card/' + L.url('g', { v: 1, s: 'snow', c: 0, t: '', m: 'Now make one for somebody else', f: '' }).split(/(?=#)/)[1] + '&d=' + S.pack(strokes);
+    location.href = X.page + L.url('g', { v: 1, s: 'snow', c: 0, t: '', m: X.note, f: '' }).split(/(?=#)/)[1] + '&d=' + S.pack(strokes);
   });
 
   var stroke = null;
@@ -135,7 +137,7 @@
     ctx.clearRect(0, 0, W, H);
     $('word-note').innerHTML = '';
     var again = document.createElement('a');
-    again.href = '#'; again.textContent = 'Start over';
+    again.href = '#'; again.textContent = X.again;
     again.addEventListener('click', function (e) { e.preventDefault(); sample = true; holding = false; $('word-note').textContent = ''; change(example()); });
     $('word-note').appendChild(again);
   }
