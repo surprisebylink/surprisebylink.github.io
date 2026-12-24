@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Surprise by Link//Reminders//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:christmas-en-2028@surprisebylink.com
+DTSTAMP:20261224T000000Z
+DTSTART:20281218T100000
+DTEND:20281218T101500
+SUMMARY:Christmas is in a week: make a surprise link
+DESCRIPTION:https://surprisebylink.com/ideas/?utm_source=calendar&utm_medi
+ um=reminder
+URL:https://surprisebylink.com/ideas/?utm_source=calendar&utm_medium=remin
+ der
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Christmas is in a week: make a surprise link
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+END:VCALENDAR

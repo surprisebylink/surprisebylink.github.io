@@ -62,3 +62,29 @@
   form.addEventListener('input', echo); form.addEventListener('change', echo);
   echo(); go(0);
 })();
+
+/* After the first copy or share, after.js asks whether it was easy and offers a holiday reminder. */
+(function () {
+  'use strict';
+  var base = document.currentScript.src.replace(/[^\/]*$/, ''), done = false;
+  function after() {
+    if (done) return;
+    done = true;
+    var c = document.createElement('link'), s = document.createElement('script');
+    c.rel = 'stylesheet'; c.href = base + 'after.css';
+    c.onload = function () { s.src = base + 'after.js'; document.body.appendChild(s); };
+    document.head.appendChild(c);
+  }
+  /* Only when the link really was copied or shared from the Copy link and Share buttons. */
+  var L = window.SurpriseLink, from = '';
+  document.addEventListener('click', function (e) { var b = e.target.closest('button'); from = b ? b.id : ''; }, true);
+  function watch(name, id) {
+    var real = L[name];
+    L[name] = function (x) {
+      var mine = from === id, p = real(x);
+      if (mine) p.then(function (ok) { if (ok) after(); });
+      return p;
+    };
+  }
+  if (L) { watch('copy', 'btn-copy'); watch('share', 'btn-share'); }
+})();

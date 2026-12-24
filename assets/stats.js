@@ -4,7 +4,7 @@
   'use strict';
   var ID = 'G-22M146CNB1', HOSTS = ['surprisebylink.github.io', 'surprisebylink.com', 'www.surprisebylink.com'], KEY = 'stats-choice';
   if (HOSTS.indexOf(location.hostname) < 0) return;
-  var hash = location.hash, title = document.title, on = false;
+  var hash = location.hash, title = document.title, on = false, loaded = false;
   /* Someone opening a surprise is not counted. */
   var guest = /=/.test(hash) && !/^#(idea|start)=/.test(hash);
 
@@ -51,6 +51,7 @@
     gtag('config', ID, { page_title: title, allow_google_signals: false, allow_ad_personalization_signals: false, cookie_expires: 180 * 24 * 60 * 60 });
     var s = document.createElement('script');
     s.async = true;
+    s.onload = function () { loaded = true; };
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
     document.head.appendChild(s);
   }
@@ -86,6 +87,12 @@
     var b = e.target.closest && e.target.closest('button[id]'), name = b && ACTION[b.id];
     if (on && name && allowed()) gtag('event', name);
   }, true);
+
+  /* For after.js: the yes or no under the tool, and the reminder buttons. Only these three names are sent. */
+  window.siteStats = {
+    ready: function () { return loaded && on && allowed(); },
+    say: function (name) { if (on && allowed() && /^(easy_yes|easy_no|add_reminder)$/.test(name)) gtag('event', name); }
+  };
 
   status();
   if (guest) return;

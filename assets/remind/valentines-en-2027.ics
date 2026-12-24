@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Surprise by Link//Reminders//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:valentines-en-2027@surprisebylink.com
+DTSTAMP:20261224T000000Z
+DTSTART:20270207T100000
+DTEND:20270207T101500
+SUMMARY:Valentine’s Day is in a week: make a surprise link
+DESCRIPTION:https://surprisebylink.com/ideas/?utm_source=calendar&utm_medi
+ um=reminder
+URL:https://surprisebylink.com/ideas/?utm_source=calendar&utm_medium=remin
+ der
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Valentine’s Day is in a week: make a surprise link
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+END:VCALENDAR
