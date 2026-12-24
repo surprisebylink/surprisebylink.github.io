@@ -1,22 +1,58 @@
 /* Foil card */
 @font-face { font-family: "Foil Italic"; src: url("foil-italic.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Foil Text"; src: url("foil-text.woff2") format("woff2"); font-weight: 520; font-display: swap; }
 .p-foil { --deep: #0c1430; --pop: #f0c35a; --pop-ink: #241500; --soft: #d5d2df; }
 .p-foil .fill { --act: #7a5410; }
-.studio .stage.view { --stage: #0b1023; }
-.studio .view[data-theme="wine"] { --stage: #250710; } .studio .view[data-theme="green"] { --stage: #061a15; } .studio .view[data-theme="ivory"] { --stage: #4a3325; }
-#art { touch-action: none; cursor: grab; } #art:active { cursor: grabbing; } body:not(.is-recipient) #art { touch-action: pan-y; }
+.studio .stage.view { --stage: #24140b; }
+#art { touch-action: none; cursor: grab; } #art:active { cursor: grabbing; } body:not(.is-recipient) #art { touch-action: pan-y; } body:not(.is-recipient) .is-drawing #art { touch-action: none; cursor: crosshair; } .is-drawing.is-stamp #art { cursor: move; }
 #art:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
-.view .say { transition: opacity .4s; }
-.view .help { left: auto; right: 14px; translate: none; } .p-foil.is-recipient .own-link { text-align: left; left: 14px; right: auto; }
-/* Phones that cannot draw the foil get a plain gold print. */
-.view .flat { display: none; } .view.is-flat #art { visibility: hidden; }
-.view.is-flat .flat { position: absolute; inset: 112px 22px 92px; display: grid; place-content: center; gap: 18px; padding: 24px; border: 6px double #d79a26; background: #0f1a3c; color: #f3cf7a; text-align: center; font-family: "Foil Italic", Georgia, serif; font-style: italic; }
-.view.is-flat[data-theme="ivory"] .flat { background: #efe3cd; color: #7a5410; }
-.view.is-flat .flat p { margin: 0; opacity: 0; overflow-wrap: anywhere; transition: opacity .8s; } .view.is-flat.is-read .flat p { opacity: 1; }
-#flat-m { font-size: clamp(2rem, 12cqw, 4.6rem); font-weight: 800; line-height: 1.05; } #flat-l { font-size: 1.3rem; } #flat-f { font-size: 1.15rem; }
+.view .say { width: fit-content; max-width: calc(100% - 32px); margin: 0 auto; padding: 9px 18px 11px; border-radius: 999px; background: rgb(24 12 5 / .66); font-size: clamp(1.15rem, 5cqw, 1.6rem); } .view .say:empty { display: none; }
+/* Phones that cannot draw the card get its pages flat. */
+.view .flat { display: none; }
+.view.is-flat .flat { display: block; position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; pointer-events: none; background: radial-gradient(circle at 50% 45%, #6b4327, #2c1509 80%); }
+.view.is-flat #art { opacity: 0; }
+/* Pens and metals, under the page being drawn on */
+.view .tools { position: absolute; z-index: 5; left: 8px; right: 8px; bottom: calc(12px + var(--under, 0px)); display: none; flex-wrap: wrap; justify-content: center; gap: 8px; pointer-events: none; }
+.view.is-drawing .tools { display: flex; }
+.tools > div { display: flex; gap: 2px; padding: 4px; border-radius: 999px; background: rgb(24 12 5 / .78); pointer-events: auto; }
+.tools button { min-width: 46px; height: 46px; padding: 0 5px; border: 0; border-radius: 999px; background: none; color: #ffe9c4; font: 700 1rem var(--font-ui); cursor: pointer; display: grid; place-items: center; }
+.tools svg { width: 34px; height: 22px; }
+.tools .t-undo button, .tools #size-done { padding: 0 13px; }
+.tools button:hover { background: rgb(255 233 196 / .16); }
+.tools [aria-pressed="true"] { background: #ffe9c4; color: #2b1607; }
+.tools button:disabled { opacity: .45; cursor: default; background: none; }
+.tools button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.tools i { width: 28px; height: 28px; border-radius: 50%; }
+.tools .t-metal [aria-pressed="true"] { background: none; box-shadow: inset 0 0 0 3px #ffe9c4; }
+.tools .t-size { display: none; } .is-stamp .t-size { display: flex; } .is-stamp .t-pens { display: none; }
+/* While drawing, the whole page and its tools fit a short phone. */
+@media (max-width: 900px) { .studio.wide:not(.is-recipient) .preview .stage.view.is-drawing { height: min(640px, 100vh); height: min(640px, 100svh); min-height: 0; } }
+@media (max-width: 360px) { .is-drawing .say { font-size: 1rem; }
+  .tools > div { gap: 0; padding: 3px; } .view .tools { gap: 6px; left: 4px; right: 4px; } .tools button { min-width: 40px; padding: 0 3px; } .tools svg { width: 30px; } }
+.view .end .btn.quiet { background: rgb(24 12 5 / .84); }
+.view.is-open ~ .own-link { display: none !important; }
+.tools #ink-next, .fill #to-card { display: none; }
+@media (max-width: 900px) { .tools #ink-next { display: grid; background: #ffe9c4; color: #2b1607; } .fill #to-card { display: block; min-height: 54px; font-size: 1.1rem; } }
+.fill .stamps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.stamps button { aspect-ratio: 1.15; padding: 6px; border: 0; border-radius: 10px; background: #f4eee3; cursor: pointer; display: grid; place-items: center; }
+.stamps button:hover { background: #eadfc9; }
+.stamps canvas { width: 100%; max-width: 62px; height: auto; }
+.fill #ink-long { color: #8c1d10; font-weight: 700; }
 .p-foil .lines { --line: #e0c083; --line-bg: #101a3d; --line-on: #ffe7ae; }
-.sw-navy { background: #13204a; } .sw-wine { background: #5e0f22; } .sw-green { background: #0e3d30; } .sw-ivory { background: #efe3cd; }
+.sw-navy { background: #1f2c58; } .sw-wine { background: #701a2c; } .sw-green { background: #1a4a3b; } .sw-ivory { background: #efe3cd; }
 .sw-gold { background: linear-gradient(120deg, #7a4d0c, #e3a530 45%, #fff0b8); } .sw-rose { background: linear-gradient(120deg, #84392f, #ee8f76 45%, #ffe2d6); } .sw-silver { background: linear-gradient(120deg, #59616e, #b4bfcd 45%, #fff); }
 .sw-rays { background: repeating-conic-gradient(#f0c35a 0 6deg, #13204a 6deg 24deg); } .sw-hearts { background: #13204a radial-gradient(circle at 50% 50%, #f0c35a 0 32%, transparent 34%); } .sw-stars { background: #13204a conic-gradient(from 45deg, transparent 0 20deg, #f0c35a 20deg 25deg, transparent 25deg 110deg, #f0c35a 110deg 115deg, transparent 115deg 200deg, #f0c35a 200deg 205deg, transparent 205deg 290deg, #f0c35a 290deg 295deg, transparent 295deg); }
-@container (min-aspect-ratio: 23/20) { .is-recipient .view .say { left: 16px; right: 62%; top: 40%; } .is-recipient .view .end { right: 66%; flex-direction: column; align-items: center; bottom: 14px; } .view.is-flat .flat { inset: 14px 130px 14px 39%; } }
-@container (min-aspect-ratio: 23/20) and (max-height: 460px) { .view .end .btn, .view .help { padding: 0 15px; } }
+/* While filming, only the card shows. */
+.is-film > :not(canvas), .is-film ~ .own-link { visibility: hidden !important; }
+/* One button at a time at the bottom */
+.view:has(.help:not([hidden])) ~ .own-link { display: none !important; }
+/* Held sideways: words on the left, buttons on the right, the card in between. */
+@container (min-aspect-ratio: 23/20) {
+  .is-recipient .view .say { left: 14px; right: auto; top: 14px; max-width: 21cqw; border-radius: 22px; text-align: left; }
+  .is-recipient .view .end { left: auto; right: 14px; flex-direction: column; align-items: stretch; }
+  .is-recipient .view .help { left: auto; right: 14px; translate: none; }
+}
+@container (min-aspect-ratio: 23/20) and (max-height: 460px) {
+  body:not(.is-recipient) .is-drawing .say { left: 10px; right: auto; top: 12px; max-width: 124px; margin: 0; padding: 8px 12px; border-radius: 16px; font-size: 1rem; text-align: left; }
+  .is-drawing .tools { left: auto; right: 8px; top: 8px; bottom: 8px; width: 206px; align-content: center; }
+  .is-recipient .view .say { font-size: 1.05rem; } .view .end .btn, .view .help { padding: 0 15px; } }

@@ -1,10 +1,30 @@
-/* A gift box with a bow. Pull the ribbon: it comes loose, flies up and writes the words in one line of silk.
+/* A gift box with a bow. Pull it loose, follow the ribbon through a snowy forest to a lit cabin, and look up: it writes the words.
+   The picture is drawn live by journey3d.min.js. If the phone cannot do that, or asks for less motion, flat.js shows the quieter version.
    The joined-up alphabet was drawn for this page. The words come from the link after "#r=". Nothing is uploaded. */
 (function () {
   'use strict';
-  /* One-line joined letters. Baseline at 10, small letters from 5, tall ones from 0, tails down to 15.
-     The first line of each runs in and out along the baseline; the rest (dots, bars) are laid on top. */
-  var ABC = {
+  var body = document.body, art = document.getElementById('art');
+  function script(src, ok, no) { var e = document.createElement('script'); e.src = src; e.onload = ok; e.onerror = no; document.body.appendChild(e); }
+  /* Somebody opened a present: show that at once, while the picture is still on its way. */
+  var gift = window.SurpriseLink.read('r'), KEEP = 'ribbon-kept', LOST = 'ribbon-lost', kept = null, lost = 0;
+  if (gift && typeof gift.m === 'string' && gift.m.trim()) { body.classList.add('is-recipient', 'is-late'); document.getElementById('say').textContent = 'One moment.'; document.getElementById('stage').style.setProperty('--say', '#33202a'); }
+  /* If the phone drops the picture, the page is loaded again once, and after that in the quieter version. It carries on where it was. */
+  try { lost = +sessionStorage.getItem(LOST) || 0; kept = JSON.parse(sessionStorage.getItem(KEEP)); sessionStorage.removeItem(KEEP); } catch (e) { kept = null; }
+  if (kept && kept.hash !== location.hash) kept = null;
+  if (kept && kept.form) Object.keys(kept.form).forEach(function (k) { var e = document.getElementById(k) || document.querySelector('input[name="' + k + '"][value="' + kept.form[k] + '"]'); if (!e) return; if (e.type === 'radio') e.checked = true; else e.value = kept.form[k]; });
+  window.RibbonAtEnd = !!(kept && kept.end);
+  function dropped(end) {
+    var form = {}; if (!body.classList.contains('is-recipient')) document.querySelectorAll('#controls input, #controls textarea').forEach(function (e) { if (e.type === 'radio') { if (e.checked) form[e.name] = e.value; } else if (e.id) form[e.id] = e.value; });
+    try { sessionStorage.setItem(LOST, lost + 1); sessionStorage.setItem(KEEP, JSON.stringify({ hash: location.hash, end: end, form: form })); } catch (e) { return; }
+    location.reload();
+  }
+  function flat() { body.classList.add('is-simple'); script('flat.js'); }
+  function able() { try { var c = document.createElement('canvas'); return !!(c.getContext('webgl2')); } catch (e) { return false; } }
+  if (window.Motion.reduce || lost > 1 || !able() || /[?&]flat\b/.test(location.search)) return flat();
+  script('journey3d.min.js', function () { try { play(); } catch (e) { if (window.console) console.warn(e); if (!window.__play) flat(); } }, flat);
+
+  function play() {
+    var ABC = {
     a: [9, 'M0 10C2 9.600 4 5 6.500 5.200C2.500 4.200 1.200 10 3.800 10C5.500 10 6.400 7 6.600 5.200C6.200 8 6.300 10 9 10'],
     b: [8.4, 'M0 10C3 8 5 2 3.800 0C2.200-.6 1.800 5 2.200 8C2.400 10.600 6.400 10.600 6.300 7.400C6.200 5.200 3.400 5.400 2.500 8.200C4 10.400 6.500 10 8.400 10'],
     c: [7.8, 'M0 10C2 9 4 5 6.200 5.900C4.500 4 1.600 6 2 8.200C2.400 10.600 5.500 10.200 7.800 10'],
@@ -35,133 +55,93 @@
     5: [7.6, 'M0 10L.6 10M6.500 1.500L2.400 1.500L1.800 5C7.500 3.800 7.500 11.500 1.200 9.400M4 10L7.600 10'], 6: [8, 'M0 10L.6 10M5.800 1.500C2 3 .6 7 1.800 8.800C3.400 11 7 9.800 6.400 7C5.600 4.800 2 5.500 1.500 7.800M4 10L8 10'], 7: [7.2, 'M0 10L.6 10M1 1.500L6.800 1.500L3 10L7.200 10'], 8: [7.8, 'M0 10L.6 10M4 5.300C-.4 3.800 2 1.500 4 1.500C6 1.500 8.300 3.800 4 5.300C-.8 7 1.600 10 4 10C6.400 10 8.600 7 4 5.300M4.500 10L7.800 10'], 9: [7.6, 'M0 10L.6 10M6.400 3.200C5 .4 .6 1.400 1.300 4.200C2 6.400 6 6 6.400 3.200C6.700 6 5 9 2.400 10L7.600 10'],
     '!': [3.6, 'M0 10L.4 10M2.600 1.500L1.900 7M1.600 9.400L1.600 10'], '?': [6, 'M0 10L.4 10M1 3.400C1.300 .6 6 .8 5.400 3.800C5 5.600 3 5.400 2.800 7.200M2.600 9.400L2.600 10'], '&': [8.4, 'M0 10L.4 10M7.400 10L2.200 3.600C.6 .6 5.800 .4 5 3.200C4.200 5.400 .8 6 .8 8C1.200 11 6 10.600 7 6.800M7.400 10L8.400 10'], "'": [2.4, 'M0 10L2.400 10M1.700 0L1.300 2.400'], '-': [5, 'M0 10L.3 10M.8 7.200L4.200 7.200'], '.': [2.6, 'M0 10L2.600 10'], ',': [2.6, 'M0 10L2.600 10M1.600 10L.9 12']
   };
-  var LOOK = { red: { t: ['#7c0b18', '#c81d30', '#ff8d8d'], bg: ['#eef3f8', '#c3d3e2'], ink: '#33202a' }, green: { t: ['#083f2c', '#17825a', '#8fe3bb'], bg: ['#fbf3e4', '#ecd9b8'], ink: '#2b2a1c' }, blue: { t: ['#10225f', '#2f55c4', '#a5c3ff'], bg: ['#fdeef0', '#f0cdd4'], ink: '#2c2233' }, gold: { t: ['#6d4508', '#d79a26', '#ffecb0'], bg: ['#1f2b52', '#10162f'], ink: '#ffffff' } };
-  /* The box and the room behind it were modelled and rendered for this page. Until the pictures arrive, plain shapes stand in. */
-  var PIC = {}, BOX = [-190.5, -352, 381, 381], ROOM = [761.700, 732.700, 409.600];
-  function pic(n) { if (PIC[n]) return PIC[n].ok ? PIC[n] : null; var i = PIC[n] = new Image(); i.decoding = 'async'; i.onload = function () { i.ok = 1; }; i.src = 'art/' + n + '.webp'; return null; }
-  var $ = function (i) { return document.getElementById(i); }, KX = -58, P, D, g, art = $('art'), stage = 'tied', S, rub = 0, since = 0, pull = 0, tip = null, grab = null, head = 0, lines = [], total = 0, tones = [], lid = 0, slip = 0, built = '', byKey = false, timers = [], Q = LOOK.red;
-  var probe = document.createElementNS('http://www.w3.org/2000/svg', 'path'), CACHE = {};
-  function later(ms, f) { timers.push(setTimeout(f, ms)); }
-  function plain(s) { return s.toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/\u2013|\u2014/g, '-').replace(/\u00df/g, 'ss').replace(/\u00e6/g, 'ae').replace(/\u0153/g, 'oe').replace(/\u00f8/g, 'o').normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
-  function odd(s) { return Array.from(plain(s)).find(function (c) { return c !== ' ' && !Object.prototype.hasOwnProperty.call(ABC, c); }); }
-  function glyph(c) {
-    if (CACHE[c]) return CACHE[c]; var parts = ABC[c][1].split('M').slice(1).map(function (d) { probe.setAttribute('d', 'M' + d); var n = Math.max(2, Math.ceil(probe.getTotalLength() / .3)), out = []; for (var i = 0; i <= n; i++) { var p = probe.getPointAtLength(probe.getTotalLength() * i / n); out.push([p.x, p.y]); } return out; });
-    return CACHE[c] = { w: ABC[c][0], main: parts[0], more: parts.slice(1) };
-  }
-  function width(words) { return words.reduce(function (a, w) { return a + Array.from(w).reduce(function (b, c) { return b + ABC[c][0]; }, 0); }, 0) + (words.length - 1) * 4.500; }
-  /* Lays the words out in the space there is and turns every line into one long path of points. */
-  function build() {
-    var W = D.W, H = D.H, wide = D.wide, area = wide ? [W * .04, H * .14, W * .46, H * (H < 460 ? .56 : .66)] : [14, P.isRecipient ? 104 : 58, W - 28, H * .4], key = [P.state.m, W, H, P.isRecipient].join('|'); if (key === built) return; built = key;
-    var words = plain(P.state.m || 'your words').split(' ').filter(Boolean), best = null;
-    for (var n = 1; n <= Math.min(4, words.length); n++) {
-      var goal = width(words) / n, L = [], l = []; words.forEach(function (w) { if (l.length && L.length < n - 1 && width(l.concat(w)) > goal * 1.15) { L.push(l); l = []; } l.push(w); }); L.push(l);
-      var k = Math.min(area[2] / (Math.max.apply(null, L.map(width)) + 19), area[3] / (L.length * 15.500 + 3), 17); if (!best || k > best.k) best = { L: L, k: k };
+    var COLORS = ['red', 'green', 'blue', 'gold'], $ = function (i) { return document.getElementById(i); }, J = window.Journey3D.mount(art), T = J.T, P, S, view = $('stage');
+    var stage = 'tied', at = 0, pull = 0, grab = null, held = false, sway = 0, swayTo = 0, speed = .6, rub = 0, clock = 0, last = 0, W = 0, H = 0, D = 0, built = '', lines = [], byKey = false, timers = [], heldFor = 0, slow = 0, frames = 0, words = null;
+    var probe = document.createElementNS('http://www.w3.org/2000/svg', 'path'), CACHE = {};
+    function later(ms, f) { timers.push(setTimeout(f, ms)); }
+    function plain(s) { return s.toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/\u2013|\u2014/g, '-').replace(/\u00df/g, 'ss').replace(/\u00e6/g, 'ae').replace(/\u0153/g, 'oe').replace(/\u00f8/g, 'o').normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+    function odd(s) { return Array.from(plain(s)).find(function (c) { return c !== ' ' && !Object.prototype.hasOwnProperty.call(ABC, c); }); }
+    function glyph(c) {
+      if (CACHE[c]) return CACHE[c];
+      var parts = ABC[c][1].split('M').slice(1).map(function (d) { probe.setAttribute('d', 'M' + d); var n = Math.max(2, Math.ceil(probe.getTotalLength() / .3)), o = []; for (var i = 0; i <= n; i++) { var p = probe.getPointAtLength(probe.getTotalLength() * i / n); o.push([p.x, p.y]); } return o; });
+      return CACHE[c] = { w: ABC[c][0], main: parts[0], more: parts.slice(1) };
     }
-    var k2 = best.k, y0 = area[1] + (area[3] - (best.L.length * 15.500) * k2) / 2; total = 0;
-    lines = best.L.map(function (ws, i) {
-      var x = 0, p = [], more = []; ws.forEach(function (w, j) { if (j) x += 4.500; Array.from(w).forEach(function (c) { var q = glyph(c); q.main.forEach(function (a) { p.push([a[0] + x, a[1]]); }); q.more.forEach(function (m) { more.push({ at: p.length, p: m.map(function (a) { return [a[0] + x, a[1]]; }) }); }); x += q.w; }); });
-      var lead = [], tail = [], t; for (t = 0; t < 1; t += .05) lead.push([-9 + 9 * t, 10 + Math.sin(t * 6.28) * 1.300]); for (t = .05; t <= 1; t += .05) tail.push([x + 7 * t, 10 - Math.sin(t * 5.500) * 1.900]); more.forEach(function (m) { m.at += lead.length; });
-      p = lead.concat(p, tail); for (var r = 0; r < 2; r++) p = p.map(function (a, n) { var b = p[n - 1] || a, c = p[n + 1] || a; return [(a[0] * 2 + b[0] + c[0]) / 4, (a[1] * 2 + b[1] + c[1]) / 4]; });
-      var ox = area[0] + (area[2] - x * k2) / 2, oy = y0 + i * 15.500 * k2, put = function (a) { return [ox + (a[0] - (a[1] - 10) * .22) * k2, oy + a[1] * k2]; };
-      var o = { p: p.map(put), more: more.map(function (m) { return { at: m.at, p: m.p.map(put) }; }), from: total, w: k2 * .66 }; total += p.length; return o;
+    function width(l) { return l.reduce(function (a, w) { return a + Array.from(w).reduce(function (b, c) { return b + ABC[c][0]; }, 0); }, 0) + (l.length - 1) * 4.5; }
+    /* Lays the words out in the space there is; every line becomes one long path of points. */
+    function build() {
+      var key = [P.state.m, W, H, P.isRecipient].join('|'); if (key === built) return; built = key;
+      var wide = W / H > 1.15, top = P.isRecipient ? (wide ? H * .09 : 104) : (wide ? 40 : 54), area = wide ? [W * .16, top, W * .68, H * .44] : [16, top, W - 32, H * .37], list = plain(P.state.m || 'your words').split(' ').filter(function (w) { return w; }), best = null;
+      for (var n = 1; n <= Math.min(4, list.length); n++) {
+        var goal = width(list) / n, L = [], l = []; list.forEach(function (w) { if (l.length && L.length < n - 1 && width(l.concat(w)) > goal * 1.15) { L.push(l); l = []; } l.push(w); }); L.push(l);
+        var k = Math.min(area[2] / (Math.max.apply(null, L.map(width)) + 21), area[3] / (L.length * 15.5 + 3), 19); if (!best || k > best.k) best = { L: L, k: k };
+      }
+      var z = best.k, y0 = area[1] + (area[3] - best.L.length * 15.5 * z) / 2, total = 0;
+      lines = best.L.map(function (ws, i) {
+        var x = 0, p = [], more = []; ws.forEach(function (w, j) { if (j) x += 4.5; Array.from(w).forEach(function (c) { var q = glyph(c); q.main.forEach(function (a) { p.push([a[0] + x, a[1]]); }); q.more.forEach(function (m) { more.push({ at: p.length, p: m.map(function (a) { return [a[0] + x, a[1]]; }) }); }); x += q.w; }); });
+        var lead = [], tail = [], t; for (t = 0; t < 1; t += .05) lead.push([-9 + 9 * t, 10 + Math.sin(t * 6.28) * 1.3]); for (t = .05; t <= 1; t += .05) tail.push([x + 7 * t, 10 - Math.sin(t * 5.5) * 1.9]); more.forEach(function (m) { m.at += lead.length; });
+        p = lead.concat(p, tail); for (var r = 0; r < 2; r++) p = p.map(function (a, n) { var b = p[n - 1] || a, c = p[n + 1] || a; return [(a[0] * 2 + b[0] + c[0]) / 4, (a[1] * 2 + b[1] + c[1]) / 4]; });
+        var ox = area[0] + (area[2] - x * z) / 2, oy = y0 + i * 15.5 * z, put = function (a) { return [ox + (a[0] - (a[1] - 10) * .22) * z, oy + a[1] * z]; }, o = { p: p.map(put), more: more.map(function (m) { return { at: m.at, p: m.p.map(put) }; }), from: total, w: z * .66 }; total += p.length; return o;
+      });
+      J.words(lines);
+    }
+
+    function help(s, shy) { var b = $('help'); b.hidden = !s; b.classList.toggle('is-shy', !!shy); if (s) b.textContent = s; }
+    function card(text, from) { $('card').hidden = !text; $('c-to').textContent = ''; $('c-text').textContent = text || ''; $('c-from').textContent = from || ''; }
+    function ink() { view.style.setProperty('--say', at < T.forest - .2 ? '#33202a' : '#fff'); }
+    function untie() { if (stage !== 'tied') return; stage = 'go'; at = Math.max(at, .01); grab = null; pull = 1; P.say(''); help(''); body.classList.add('is-late'); S.play('fly', .9); }
+    function offer() { if (stage === 'tied' && !grab) help('Pull the ribbon'); }
+    function finish() {
+      stage = 'done'; at = T.end; $('plain').textContent = P.state.m; S.duck(1.2); S.play('open', .75);
+      later(700, function () { card(P.state.n || (P.state.f && 'From ' + P.state.f), P.state.n && P.state.f); if (P.isRecipient) { P.end(true); if (byKey) $('btn-back').focus({ preventScroll: true }); } });
+    }
+    $('help').addEventListener('click', function (e) { byKey = e.detail === 0; S.hear(); if (stage === 'go') { at = Math.max(at, T.write - .5); help(''); } else untie(); });
+
+    P = window.SurprisePlay({
+      key: 'r', first: 'words', share: ['There is a box for you', 'I wrapped something for you. Pull the ribbon.'],
+      title: function () { return 'There is a box for you'; },
+      read: function (v, r) { return { m: v('f-m'), n: v('f-note'), to: v('f-to'), f: v('f-from'), c: r('silk') }; },
+      normalize: function (d) { return { m: P.text(d.m, 28), n: P.text(d.n, 120), to: P.text(d.to, 20), f: P.text(d.f, 24), c: COLORS.indexOf(d.c) >= 0 ? d.c : 'red' }; },
+      pack: function (s) { var o = { m: s.m }; ['n', 'to', 'f'].forEach(function (k) { if (s[k]) o[k] = s[k]; }); if (s.c !== 'red') o.c = s.c; return o; },
+      missing: function (s) { var x = s.m && odd(s.m); return !s.m ? ['words', 'Write the words for the ribbon'] : x ? ['words', 'The ribbon cannot write \u201c' + x + '\u201d yet'] : null; },
+      show: function (s, step) {
+        timers.forEach(clearTimeout); timers = []; body.classList.remove('is-late'); $('plain').textContent = ''; grab = null; held = false; pull = 0; heldFor = 0; speed = .6; sway = swayTo = 0;
+        if (odd(s.m)) s = P.state = Object.assign({}, s, { m: Array.from(plain(s.m)).filter(function (c) { return c === ' ' || ABC[c]; }).join('').trim() });
+        var look = s.c + '|' + s.to; if (look !== words) { words = look; J.set({ c: s.c, to: s.to }); }
+        if (step) { stage = step === 'box' ? 'shown' : 'done'; at = step === 'box' ? 0 : T.end; P.say(''); help(''); card(step === 'box' ? s.n || (s.f && 'From ' + s.f) : '', s.n && s.f); ink(); return; }
+        stage = 'tied'; at = 0; told = ''; card(''); P.say(s.to ? s.to + ', pull the ribbon.' : 'Pull the ribbon.'); help('Pull the ribbon', true); ink(); later(3000, offer);
+      }
     });
-  }
-  function mix(a, b, t) { var A = parseInt(a.slice(1), 16), B = parseInt(b.slice(1), 16), f = function (s) { return Math.round(((A >> s) & 255) + (((B >> s) & 255) - ((A >> s) & 255)) * t); }; return 'rgb(' + f(16) + ',' + f(8) + ',' + f(0) + ')'; }
-  function paint(c) { Q = LOOK[c]; tones = []; for (var i = 0; i < 24; i++) { var t = i / 23; tones.push(t < .6 ? mix(Q.t[0], Q.t[1], t / .6) : mix(Q.t[1], Q.t[2], (t - .6) / .4)); } }
-  /* Silk: a flat band held at one angle, like a broad pen. The shade follows the direction it runs in, so it looks folded. */
-  function silk(p, n, w, t) {
-    if (n < 2) return; var ax = Math.cos(-.75) * w, ay = Math.sin(-.75) * w, i; n = Math.min(n, p.length);
-    g.save(); g.globalAlpha = .13; g.strokeStyle = '#0a1024'; g.lineWidth = w * 1.500; g.lineJoin = g.lineCap = 'round'; g.beginPath(); g.moveTo(p[0][0] + w * .5, p[0][1] + w * .9); for (i = 1; i < n; i++) g.lineTo(p[i][0] + w * .5, p[i][1] + w * .9); g.stroke(); g.restore();
-    g.lineWidth = Math.max(.8, w * .34); g.lineJoin = 'round';
-    for (i = 1; i < n; i++) {
-      var a = p[i - 1], b = p[i], th = Math.atan2(b[1] - a[1], b[0] - a[0]), s = .5 + .5 * Math.cos(2 * (th + .75) + 1.900 + Math.sin(i * .045 + t * .9) * .75), c = tones[Math.max(0, Math.min(23, Math.round(s * 23)))];
-      g.fillStyle = g.strokeStyle = c; g.beginPath(); g.moveTo(a[0] - ax, a[1] - ay); g.lineTo(b[0] - ax, b[1] - ay); g.lineTo(b[0] + ax, b[1] + ay); g.lineTo(a[0] + ax, a[1] + ay); g.closePath(); g.fill(); g.stroke();
-    }
-  }
-  function curve(a, b, c, d, n) { var o = []; for (var i = 0; i <= n; i++) { var t = i / n, u = 1 - t; o.push([u * u * u * a[0] + 3 * u * u * t * b[0] + 3 * u * t * t * c[0] + t * t * t * d[0], u * u * u * a[1] + 3 * u * u * t * b[1] + 3 * u * t * t * c[1] + t * t * t * d[1]]); } return o; }
+    S = window.PlaySound(P, { music: [.15, 20.78, .34, 1], slide: [.15, .87, .5] }, ['slide', 'fly', 'open', 'music']);
 
-  function untie() {
-    if (stage !== 'tied') return; stage = 'fly'; since = 0; grab = null; P.say(''); PlayDraw.help(''); document.body.classList.add('is-late'); S.duck(1.200); if (!S.play('fly', .9)) { D.hiss(.7, .22, 3200); D.note(420, .5, .06, 'sine', 900); }
-    if (P.reduce) finish();
-  }
-  /* The button that pulls for them: after three seconds, or when a pull was too short. */
-  function offer() { if (stage === 'tied' && !grab) PlayDraw.help('Pull the ribbon'); }
-  function finish() {
-    stage = 'done'; head = total + 99; since = 0; $('plain').textContent = P.state.m; if (!S.play('open', .75)) [523, 659, 784, 1047].forEach(function (f, i) { later(i * 100, function () { D.note(f, .9, .08); }); });
-    later(P.reduce ? 0 : 700, function () { PlayDraw.card('', P.state.n || (P.state.f && 'From ' + P.state.f), P.state.n && P.state.f); if (P.isRecipient) { P.end(true); if (byKey) $('btn-back').focus({ preventScroll: true }); } });
-  }
-  $('help').addEventListener('click', function (e) { byKey = e.detail === 0; S.hear(); untie(); });
+    function spot(e) { var r = art.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+    art.addEventListener('pointerdown', function (e) { if (!P.isRecipient) return; S.hear(); byKey = false; var p = spot(e); try { art.setPointerCapture(e.pointerId); } catch (x) {} if (stage === 'tied') { grab = p; help(''); } else if (stage === 'go') { held = true; grab = p; } });
+    art.addEventListener('pointermove', function (e) {
+      if (!grab) return; var p = spot(e), d = Math.hypot(p[0] - grab[0], p[1] - grab[1]);
+      if (stage === 'tied') { var k = Math.min(1, d / Math.min(150, W * .36)); if (Math.abs(k - pull) > .01) rub = 1; pull = Math.max(pull * .98, k); if (pull >= 1) { untie(); held = true; grab = p; } }
+      else swayTo = Math.max(-1, Math.min(1, (p[0] - grab[0]) / (W * .35)));
+    });
+    ['pointerup', 'pointercancel'].forEach(function (n) { art.addEventListener(n, function () { if (grab && stage === 'tied') { if (pull > .15) P.say('Further. All the way.'); offer(); } grab = null; held = false; swayTo = 0; }); });
+    addEventListener('keydown', function (e) { if (stage === 'go' && (e.key === 'ArrowUp' || e.key === ' ') && !/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(e.target.tagName)) { held = true; e.preventDefault(); } }); addEventListener('keyup', function (e) { if (e.key === 'ArrowUp' || e.key === ' ') held = false; });
 
-  P = window.SurprisePlay({
-    key: 'r', first: 'words', share: ['There is a box for you', 'I wrapped something for you. Pull the ribbon.'],
-    title: function () { return 'There is a box for you'; },
-    read: function (v, r) { return { m: v('f-m'), n: v('f-note'), to: v('f-to'), f: v('f-from'), c: r('silk') }; },
-    normalize: function (d) { return { m: P.text(d.m, 28), n: P.text(d.n, 120), to: P.text(d.to, 20), f: P.text(d.f, 24), c: Object.prototype.hasOwnProperty.call(LOOK, d.c) ? d.c : 'red' }; },
-    pack: function (s) { var o = { m: s.m }; ['n', 'to', 'f'].forEach(function (k) { if (s[k]) o[k] = s[k]; }); if (s.c !== 'red') o.c = s.c; return o; },
-    missing: function (s) { var x = s.m && odd(s.m); return !s.m ? ['words', 'Write the words for the ribbon'] : x ? ['words', 'The ribbon cannot write \u201c' + x + '\u201d yet'] : null; },
-    show: function (s, step) {
-      timers.forEach(clearTimeout); timers = []; paint(s.c); $('stage').style.setProperty('--say', Q.ink); document.body.classList.remove('is-late'); $('plain').textContent = ''; since = 0; pull = 0; tip = grab = null;
-      if (step === 'words' || step === 'box') { if (odd(s.m)) s = P.state = Object.assign({}, s, { m: Array.from(plain(s.m)).filter(function (c) { return c === ' ' || ABC[c]; }).join('').trim() }); stage = 'done'; head = 1e6; lid = 1; slip = 1; P.say(''); PlayDraw.help(''); PlayDraw.card('', s.n || (s.f && 'From ' + s.f), s.n && s.f); return; }
-      stage = 'tied'; head = 0; lid = 0; slip = 0; PlayDraw.card('', ''); P.say(s.to ? s.to + ', pull the ribbon.' : 'Pull the ribbon.'); PlayDraw.help('Pull the ribbon', !P.reduce); later(3000, offer);
+    var told = '';
+    function tell() { // short lines on the way
+      if (stage !== 'go' || !P.isRecipient) return; var s = at < T.forest + .2 ? '' : at < T.clear - 1 ? (heldFor > .8 ? '' : 'Hold to go faster.') : at > T.clear + .4 && at < T.write ? 'Look up.' : ''; if (s !== told) { told = s; P.say(s); }
+      var skip = at > T.forest + .3 && at < T.clear; if (skip !== !$('help').hidden) help(skip ? 'Skip to the words' : '');
     }
-  });
-  D = window.PlayDraw(P, art); g = D.g; S = window.PlaySound(P, {"music": [0.15, 20.78, 0.34, 1], "slide": [0.15, 0.87, 0.5]}, ['slide', 'fly', 'open', 'music']);
-  var REST = [34, -176];
-  art.addEventListener('pointerdown', function (e) { var p = D.at(e); if (stage !== 'tied' || (Math.hypot(p[0] - KX, p[1] + 246) > 105 && Math.hypot(p[0] - REST[0], p[1] - REST[1]) > 60)) return; S.hear(); byKey = false; grab = p; tip = p; art.setPointerCapture(e.pointerId); });
-  art.addEventListener('pointermove', function (e) { if (!grab) return; tip = D.at(e); var d = Math.hypot(tip[0] - grab[0], tip[1] - grab[1]); if (Math.abs(d / 150 - pull) > .01) rub = 1; if (!S.has('slide') && d / 150 - pull > .12) D.hiss(.12, .06, 3600); pull = Math.max(pull * .98, Math.min(1, d / 150)); if (pull >= 1) untie(); });
-  ['pointerup', 'pointercancel'].forEach(function (n) { art.addEventListener(n, function () { if (grab && stage === 'tied' && pull > .15) P.say('Further. All the way.'); var was = grab; grab = null; if (was) offer(); }); });
-
-  /* The flat band that runs down the front, woven, with a thin shadow on the paper. */
-  function strap(y, h) {
-    if (slip >= 1) return; g.save(); g.globalAlpha = 1 - slip; g.translate(0, -slip * 60); g.fillStyle = 'rgba(60,30,20,.10)'; g.fillRect(KX - 19, y, 40, h); g.fillStyle = 'rgba(60,30,20,.16)'; g.fillRect(KX - 17.500, y, 36, h);
-    var r = g.createLinearGradient(KX - 17, 0, KX + 17, 0); [[0, 0, 0], [.08, .55, 0], [.3, 1, 0], [.5, 1, .55], [.62, 1, .2], [.86, .8, 0], [.94, .4, 0], [1, .1, 0]].forEach(function (q) { r.addColorStop(q[0], q[2] ? mix(Q.t[1], Q.t[2], q[2]) : mix(Q.t[0], Q.t[1], q[1])); }); g.fillStyle = r; g.fillRect(KX - 17, y, 34, h);
-    g.fillStyle = 'rgba(255,255,255,.05)'; for (var i = y; i < y + h; i += 2.400) g.fillRect(KX - 17, i, 34, .9); g.restore();
-  }
-  function box(t) {
-    var body = pic('body'), top = pic('lid'), open = pic('inside'); if (!body || !top || !open) return plainBox(t);
-    var o = lid * lid * (3 - 2 * lid), foil = g.createLinearGradient(-20, -120, 110, -50), s = P.reduce ? .4 : (t * .22) % 1.600 - .3; foil.addColorStop(0, '#8f5f12'); [[-.16, '#b98022'], [0, '#ffe9a8'], [.16, '#b98022']].forEach(function (q) { foil.addColorStop(Math.max(.01, Math.min(.99, s + q[0])), q[1]); }); foil.addColorStop(1, '#94651a');
-    g.drawImage(o > .01 ? open : body, BOX[0], BOX[1], BOX[2], BOX[3]);
-    D.label('For', 39, -118, 19, 100, foil); D.label(P.state.to || 'you', 39, -88, 38, 106, foil); strap(-173, 173);
-    if (o > .01) { g.save(); g.globalCompositeOperation = 'screen'; g.globalAlpha = o * (.6 + (P.reduce ? 0 : .06 * Math.sin(t * 2))); var l = g.createRadialGradient(0, -190, 8, 0, -190, 210); l.addColorStop(0, 'rgba(255,226,150,.9)'); l.addColorStop(.4, 'rgba(255,206,120,.32)'); l.addColorStop(1, 'rgba(255,200,110,0)'); g.fillStyle = l; g.fillRect(-220, -410, 440, 400); g.restore(); }
-    g.save(); g.translate(-126, -176); g.rotate(-o * .5); g.translate(126, 176 - o * 26); g.drawImage(top, BOX[0], BOX[1], BOX[2], BOX[3]); strap(-232, 58); g.restore();
-  }
-  function room() {
-    var im = pic('bg-' + P.state.c); if (!im) return false; D.scene(); g.drawImage(im, -ROOM[0], -ROOM[1], ROOM[0] * 2, ROOM[1] + ROOM[2]); D.page(); return true;
-  }
-  function plainBox(t) {
-    var foil = g.createLinearGradient(-20, -120, 130, -60), s = P.reduce ? .4 : (t * .22) % 1.6 - .3; foil.addColorStop(0, '#9a6a16'); [[-.16, '#c9962f'], [0, '#fff4c4'], [.16, '#c9962f']].forEach(function (q) { foil.addColorStop(Math.max(.01, Math.min(.99, s + q[0])), q[1]); }); foil.addColorStop(1, '#a87420');
-    g.fillStyle = 'rgba(15,20,40,.18)'; D.ell(0, -8, 150, 13); var o = lid * lid * (3 - 2 * lid);
-    if (o > .01) { g.fillStyle = '#b9ab96'; g.fillRect(-116, -196, 232, 40); g.globalAlpha = o * .75; var l = g.createLinearGradient(0, -330, 0, -190); l.addColorStop(0, 'rgba(255,240,190,0)'); l.addColorStop(1, 'rgba(255,240,190,.95)'); g.fillStyle = l; D.poly([[-116, -190], [116, -190], [170, -330], [-170, -330]]); g.globalAlpha = 1; }
-    var b = g.createLinearGradient(-120, 0, 120, 0); b.addColorStop(0, '#fffdf8'); b.addColorStop(.7, '#f3ebdd'); b.addColorStop(1, '#ddd0bb'); g.fillStyle = b; g.fillRect(-120, -188, 240, 178); g.fillStyle = 'rgba(80,60,30,.10)'; g.fillRect(-120, -188, 240, 12);
-    g.strokeStyle = foil; g.lineWidth = 2.500; g.strokeRect(-26, -148, 130, 104); g.lineWidth = 1; g.strokeRect(-21, -143, 120, 94); D.label(P.state.to ? 'For' : 'For', 39, -120, 20, 100, foil); D.label(P.state.to || 'you', 39, -86, 40, 108, foil); g.fillStyle = foil; [-14, 0, 14].forEach(function (x) { D.ell(39 + x, -60, 2.500, 2.500); });
-    var ribbon = function (y, h) { if (slip >= 1) return; g.save(); g.globalAlpha = 1 - slip; g.translate(0, -slip * 60); var r = g.createLinearGradient(KX - 17, 0, KX + 17, 0); r.addColorStop(0, Q.t[0]); r.addColorStop(.3, Q.t[1]); r.addColorStop(.55, Q.t[2]); r.addColorStop(.8, Q.t[1]); r.addColorStop(1, Q.t[0]); g.fillStyle = r; g.fillRect(KX - 17, y, 34, h); g.restore(); };
-    ribbon(-188, 178); g.save(); g.translate(-128, -186); g.rotate(-o * .5); g.translate(128, 186 - o * 26); g.fillStyle = b; D.rr(-128, -228, 256, 44, 4); g.fillStyle = 'rgba(80,60,30,.12)'; g.fillRect(-128, -190, 256, 6); ribbon(-228, 44); g.restore();
-  }
-  function bow(t) {
-    if (slip >= 1) return; var y = -230, k = 1 - pull * .82, tied = stage === 'tied', w = 13; g.save(); g.globalAlpha = 1 - slip; if (!tied) g.translate(0, -slip * 90);
-    var sway = P.reduce ? 0 : Math.sin(t * 1.800) * 3, end = tip && tied && (grab || pull > .02) ? tip : [REST[0] + sway, REST[1]];
-    silk(curve([KX, y], [KX - 30, y + 6], [KX - 60, y + 20], [KX - 82 * (1 - pull * .7), y + 62 * (1 - pull * .6)], 24), 25, w * .8, t);
-    [-1, 1].forEach(function (s) { silk(curve([KX, y], [KX + s * 40 * k, y - 78 * k], [KX + s * 118 * k, y - 70 * k], [KX + s * 92 * k, y - 18 * k], 30).concat(curve([KX + s * 92 * k, y - 18 * k], [KX + s * 66 * k, y + 12 * k], [KX + s * 26 * k, y + 6 * k], [KX, y], 20)), 99, w * (.7 + .3 * k), t + s); });
-    var far = Math.hypot(end[0] - KX, end[1] - y), sag = Math.max(0, 60 - far * .25); silk(curve([KX, y], [KX + (end[0] - KX) * .33, y + (end[1] - y) * .2 + sag * .6], [KX + (end[0] - KX) * .7, y + (end[1] - y) * .75 + sag], end, 40), 41, w * .8, t);
-    g.fillStyle = Q.t[1]; D.rr(KX - 15, y - 14, 30, 28, 9); g.fillStyle = Q.t[2]; g.globalAlpha *= .6; D.rr(KX - 8, y - 11, 9, 20, 5); g.restore();
-  }
-  function draw(dt, t) {
-    D.page(); var b = g.createLinearGradient(0, 0, 0, D.H); b.addColorStop(0, Q.bg[0]); b.addColorStop(1, Q.bg[1]); g.fillStyle = b; g.fillRect(0, 0, D.W, D.H); room(); g.fillStyle = 'rgba(255,240,205,.55)'; for (var i = 0; i < 26; i++) { D.ell((i * 137.500) % D.W, (i * 83.100 + (P.reduce ? 0 : t * (6 + i % 5))) % D.H, (1.200 + i % 3) * .8, (1.200 + i % 3) * .8); }
-    D.scene(); box(t); bow(t); D.page();
-    if (stage === 'fly') { // 丝带从盒子上飞出去，绕到左边
-      var s = [D.X + KX * D.S, D.Y - 230 * D.S], w = lines[0], e = w.p[0], c = curve(s, [s[0] + D.W * .35, s[1] - D.H * .3], [D.W * .1, e[1] + D.H * .3], e, 90), f = Math.min(1, since / .85), n0 = Math.floor(Math.max(0, f * 1.35 - .35) * 90), n1 = Math.floor(Math.min(1, f * 1.2) * 90); silk(c.slice(n0, n1 + 1), 99, w.w, t);
+    function frame(now) {
+      requestAnimationFrame(frame); var dt = Math.min(.05, (now - last) / 1000 || .016); last = now; if (!P.seen) return; clock += dt;
+      var w = view.clientWidth, h = view.clientHeight, d = Math.min(devicePixelRatio || 1, 1.75) * (slow ? .62 : 1); if (!w || !h) return; if (w !== W || h !== H || d !== D) { W = w; H = h; D = d; J.size(w, h, d); built = ''; } build();
+      if (stage === 'go') { // too slow for this phone: fewer pixels
+        frames++; if (!slow && frames > 20 && frames < 200 && dt > .042) { frames += 4; if (++heavy > 14) slow = 1; }
+        var run = at > T.forest && at < T.clear - .5; if (held && run) heldFor += dt; speed += ((run ? (held ? 1.35 : .62) : 1) - speed) * Math.min(1, dt * 3); at += dt * speed; if (at >= T.end - .7) finish();
+      }
+      if (stage === 'tied' && !grab) pull += (0 - pull) * Math.min(1, dt * 7); rub *= Math.exp(-dt * 9); S.level('slide', stage === 'tied' && grab && rub > .25 ? 1 : 0, .05);
+      sway += (swayTo - sway) * Math.min(1, dt * 4); ink(); tell(); J.draw(at, clock, pull, sway, stage === 'done' ? 1e6 : null);
     }
-    if (stage === 'write' || stage === 'done') lines.forEach(function (l) { var n = Math.floor(head - l.from); if (n < 2) return; silk(l.p, n, l.w, t); l.more.forEach(function (m) { if (n > m.at + 6) silk(m.p, 999, l.w * .85, t); }); });
-    D.drawBits(dt);
+    var heavy = 0;
+    art.addEventListener('webglcontextlost', function (e) { e.preventDefault(); dropped(P.isRecipient && stage === 'done'); });
+    body.classList.remove('is-late'); P.start(); if (window.RibbonAtEnd && P.isRecipient) { body.classList.add('is-late'); P.say(''); help(''); finish(); } requestAnimationFrame(frame);
+    if (document.fonts) document.fonts.load('800 60px "Bricolage Grotesque"').then(function () { J.set({ c: P.state.c, to: P.state.to }); });
+    window.__play = { get sounds() { return S.names; }, get stage() { return stage; }, get pull() { return pull; }, get at() { return at; }, jump: function (t) { at = t; }, get spot() { return J.tail(); }, get lines() { return lines.length; }, get ready() { return true; }, get slow() { return slow; }, J: J, get bounds() { var x = [], y = []; lines.forEach(function (l) { l.p.forEach(function (a) { x.push(a[0]); y.push(a[1]); }); }); return [Math.min.apply(null, x), Math.min.apply(null, y), Math.max.apply(null, x), Math.max.apply(null, y)].map(Math.round); } };
   }
-  P.start(); D.loop(function (dt, t) {
-    D.fit(330, 300, P.isRecipient ? 104 + D.H * .4 : 60 + D.H * .4); if (!D.wide) { D.S = Math.min(D.S, 1.25); } D.S = Math.max(D.S, D.X / ROOM[0], (D.W - D.X) / ROOM[0], D.Y / ROOM[1], (D.H - D.Y) / ROOM[2]); build(); since += dt; rub *= Math.exp(-dt * 9); S.level('slide', grab && rub > .25 ? 1 : 0, .05);
-    if (stage === 'tied' && !grab) { pull += (0 - pull) * Math.min(1, dt * 7); if (pull < .02) tip = null; else if (tip) tip = [tip[0] + (REST[0] - tip[0]) * Math.min(1, dt * 7), tip[1] + (REST[1] - tip[1]) * Math.min(1, dt * 7)]; }
-    if (stage !== 'tied') slip = Math.min(1, slip + dt * 2.600);
-    if (stage === 'fly' && since > .85) { stage = 'write'; since = 0; head = 0; }
-    if (stage === 'write') { head += dt * Math.max(230, total / 5); if (!S.has('music') && Math.random() < dt * 9) D.note(900 + Math.random() * 500, .12, .012, 'sine'); if (head > total + 12) finish(); }
-    if (stage === 'done') lid = Math.min(1, lid + dt * 1.800);
-    draw(dt, t);
-  });
-  window.__play = { get sounds() { return S.names; }, get stage() { return stage; }, get pull() { return pull; }, get spot() { return [D.X + REST[0] * D.S, D.Y + REST[1] * D.S, D.S]; }, get lines() { return lines.length; }, get ready() { return !!(pic('body') && pic('lid') && pic('inside') && pic('bg-' + P.state.c)); }, get bounds() { var x = [], y = []; lines.forEach(function (l) { l.p.forEach(function (a) { x.push(a[0]); y.push(a[1]); }); }); return [Math.min.apply(null, x), Math.min.apply(null, y), Math.max.apply(null, x), Math.max.apply(null, y)].map(Math.round); } };
 })();
