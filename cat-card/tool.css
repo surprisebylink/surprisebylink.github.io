@@ -1,11 +1,11 @@
 /* A cat on a letter */
 .p-cat { --deep: #17372f; --pop: #ffd23f; --pop-ink: #2a1600; --soft: #c5ddd4; }
 .p-cat .fill { --act: #1f6552; }
-.studio .view[data-theme="rose"] { --stage: #b8375e; } .studio .view[data-theme="night"] { --stage: #2b2f6b; }
+.studio .view[data-theme="green"] { --stage: #1c5a50; } .studio .view[data-theme="rose"] { --stage: #9c3f5a; } .studio .view[data-theme="night"] { --stage: #1a2250; }
 .view .art { touch-action: none; cursor: grab; } body:not(.is-recipient) .view .art { touch-action: pan-y; }
 .p-cat .lines { --line: #9fd6c2; --line-bg: #f39a3d; --line-on: #2a1600; }
-.sw-orange { background: linear-gradient(135deg, #f39a3d 60%, #fff1dc 60%); } .sw-black { background: linear-gradient(135deg, #34313c 60%, #f4f1f7 60%); } .sw-grey { background: linear-gradient(135deg, #9aa3ad 60%, #e3e8ec 60%); } .sw-cream { background: linear-gradient(135deg, #f3dfc1 60%, #a87b56 60%); }
-.sw-green { background: #2f6f5e; } .sw-rose { background: #b8375e; } .sw-night { background: #2b2f6b; }
+.sw-orange { background: linear-gradient(135deg, #ff881e 62%, #ffe6c1 62%); } .sw-black { background: linear-gradient(135deg, #544e62 62%, #f0eae2 62%); } .sw-grey { background: linear-gradient(135deg, #9eaabe 62%, #f7f5ee 62%); } .sw-cream { background: linear-gradient(135deg, #f6d8aa 62%, #be7c52 62%); }
+.sw-green { background: linear-gradient(135deg, #56b28e 50%, #267a68 50%); } .sw-rose { background: linear-gradient(135deg, #fa9e9e 50%, #ce5470 50%); } .sw-night { background: linear-gradient(135deg, #5c70c4 50%, #283678 50%); }
 /* A wide screen: the letter on the left, the words, the box and the buttons on the right. */
 @container (min-aspect-ratio: 23/20) {
   .view .say, .is-recipient .view .say { left: 44%; right: 17%; top: max(22px, 7cqh); font-size: clamp(1.2rem, min(3.2cqw, 6.6cqh), 3rem); }
