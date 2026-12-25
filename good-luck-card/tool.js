@@ -176,7 +176,7 @@ window.KoiFlat = function () {
     b.L.forEach(function (l, i) { var tw = k.measureText(l).width / s, y = top + hg[i] + .82 * f; wmax = Math.max(wmax, tw); LN.push({ t: l, x0: (W - tw) / 2, x1: (W + tw) / 2, y: y - f * .30, by: y, f: f, at: -1e4, li: i }); });
     if (FROM) { var nm = plain(FROM); k.font = sf * s + 'px ' + FACE; var sw = k.measureText(nm).width / s; if (sw > mw) { sf *= mw / sw; sw = mw; } var rx = Math.min(W / 2 + mw / 2, W / 2 + Math.max(wmax / 2, sw / 2)), sy = top + hg[n] + sf * .96; LN.push({ t: nm, x0: rx - sw, x1: rx, y: sy - sf * .3, by: sy, f: sf, at: -1e4, li: 5, sign: true }); wmax = Math.max(wmax, 2 * (rx - W / 2)); }
     BOX = [W / 2 - wmax / 2, top, W / 2 + wmax / 2, top + tall]; FS = f;
-    if (phase === 'done' || phase === 'end') LN.forEach(function (l) { l.at = 1e5; }); else if (phase === 'write') { LN.forEach(function (l, i) { l.t0 = 0; l.at = old[i] && old[i].at > 0 ? 1e5 : -1e4; }); fish.forEach(function (q) { q.job = null; }); }
+    if (phase === 'done' || phase === 'end') LN.forEach(function (l) { l.at = 1e5; }); else if (phase === 'write' && old.length === LN.length && LN.every(function (l, i) { return Math.abs(l.x0 - old[i].x0) + Math.abs(l.y - old[i].y) < 3; })) { /* only sharper or softer, the lines are where they were: the fish keep writing */ LN.forEach(function (l, i) { l.at = old[i].at; l.t0 = old[i].t0; l.dry = old[i].dry; fish.forEach(function (q) { if (q.job && q.job.l === old[i]) q.job.l = l; }); }); } else if (phase === 'write') { LN.forEach(function (l, i) { l.t0 = 0; l.at = RM || old[i] && old[i].at > 0 ? 1e5 : -1e4; }); fish.forEach(function (q) { q.job = null; }); /* turned or resized: fresh fish for the lines still to write */ if (!RM) assign(); }
     if (!G) return;
     /* Each line is laid down by itself, so a long tail still belongs to the line it hangs from. */
     var out = k.createImageData(w, h), p = out.data, r = 0, x, y, j; for (y = 0; y < h; y++) { while (r + 1 < LN.length && y > (LN[r].by + LN[r].f * .30) * s) r++; var id = Math.round((LN[r].li + .5) * 42.5); for (x = 0, j = y * w * 4; x < w; x++, j += 4) { p[j + 2] = id; p[j + 3] = 255; } }
@@ -258,7 +258,10 @@ window.KoiFlat = function () {
   /* Two koi take each line and weave along it; the rest keep circling. */
   function gather() {
     phase = 'write'; tP = 0; food.forEach(function (p) { p.t = Math.max(p.t, 12.6); }); lead = null; auto = 0; say(''); helper(false); shy(true); play('swirl', .5); mix();
-    var free = fish.slice(); LN.forEach(function (l, i) { l.at = RM ? 1e5 : -1e4; l.t0 = 0; if (RM) return; var c = free.sort(function (a, b) { return Math.hypot(a.x - l.x0, a.y - l.y) + a.i * 9 - Math.hypot(b.x - l.x0, b.y - l.y) - b.i * 9; }).slice(0, l.sign ? 1 : 2); c.forEach(function (f, j) { f.job = { l: l, i: i, j: j, s: 0, w: 0 }; f.flee = 0; }); free = free.filter(function (f) { return c.indexOf(f) < 0; }); });
+    LN.forEach(function (l) { l.at = RM ? 1e5 : -1e4; l.t0 = 0; }); if (!RM) assign();
+  }
+  function assign() {
+    var free = fish.slice(); LN.forEach(function (l, i) { if (l.at >= 1e5) return; var c = free.sort(function (a, b) { return Math.hypot(a.x - l.x0, a.y - l.y) + a.i * 9 - Math.hypot(b.x - l.x0, b.y - l.y) - b.i * 9; }).slice(0, l.sign ? 1 : 2); c.forEach(function (f, j) { f.job = { l: l, i: i, j: j, s: 0, w: 0 }; f.flee = 0; }); free = free.filter(function (f) { return c.indexOf(f) < 0; }); });
   }
 
   /* ---------- Sound: the pond first; every handful brings the tune a little closer ---------- */
@@ -351,12 +354,20 @@ window.KoiFlat = function () {
 
   /* ---------- Every frame ---------- */
   var last = performance.now(), t0 = last, slow = 0, seenN = 0, crawl = 0, skip = false, GN = { jade: 0, dusk: 1, night: 2 }, DEEP = { jade: [.50, .78, .77], dusk: [.86, .66, .66], night: [.09, .17, .34] };
+  /* The show runs on the real clock. When frames come slowly the time since the last one is worked through in small steps, so nothing
+     turns into slow motion. A page that was out of sight, or stood still for some seconds, goes on where it was. */
+  var STEP = 1 / 30, AWAY = 2500, fresh = true; document.addEventListener('visibilitychange', function () { fresh = true; });
   function tick(ts) {
     requestAnimationFrame(tick); if (!P.seen || !P.state) { last = ts; return; } if (!P.isRecipient && phase === 'done' && (skip = !skip)) return;
-    var ms = ts - last, dt = Math.min(.034, ms / 1000), t = (ts - t0) / 1000; last = ts; if (!ready) return; size(); if (!W) return;
+    if (fresh) last = ts - 16; var ms = ts - last, dt = Math.max(0, ms > AWAY ? 16 : ms) / 1000, t = (ts - t0) / 1000; last = ts; fresh = !ready; if (!ready) return; size(); if (!W) return;
     /* A slow phone gets fewer pixels, a step at a time. Six frames in a row under five a second, or under ten with the fewest pixels: the simple picture takes over. */
     crawl = ms < 200 ? 0 : crawl + 1; if (crawl > 5 && !F2) { simple(); return; }
     if (P.isRecipient && ms < 200) { slow += ms; if (++seenN === 50) { if (slow / 50 > 36 && Q > .55) { Q *= .80; size(); } else if (slow / 50 > 100 && !F2) { simple(); return; } slow = seenN = 0; } }
+    var n = Math.max(1, Math.ceil(dt / STEP - .1)), i; for (i = 0; i < n; i++) { step(dt / n, t); if (i < n - 1) fish.forEach(function (f) { if (f.on) spine(f, t); }); /* the body follows the path, not a short cut */ }
+    paint(t, dt);
+  }
+  /* one small step of the show */
+  function step(dt, t) {
     tP += dt; idle += dt; zoom += (1 - zoom) * Math.min(1, dt * .9); RV = Math.min(1, RV + dt / 2.5); if (id === null) lead = auto ? lead : null; rings.forEach(function (r) { r[2] += dt; });
     if (phase === 'intro') { if (tP > .7) say((TO ? TO + ', the' : 'The') + ' koi are hungry.'); if (tP > (RM ? 1.8 : 3.1)) { phase = 'feed'; tP = 0; idle = 0; say((TO ? TO + ', the' : 'The') + ' koi are hungry.\nTap the water.'); helper(true); if (RM) shy(false); } }
     /* a ring keeps opening where a tap would do some good; a line of paint shows the drag */
@@ -372,7 +383,6 @@ window.KoiFlat = function () {
     } else hold = 0;
     if (!RM) fish.forEach(function (f) { if (f.on) swim(f, dt, t); }); else fish.forEach(function (f) { f.al = cl(f.al + (f.on ? 1 : -1) * dt * 1.6); if (phase === 'write' && !f.home) { f.al -= dt * 4; if (f.al <= .02) { f.home = true; var q = f.i / fish.length * TAU, r0 = orbit(f, q), r1 = orbit(f, q + .05); f.z = f.z0; put(f, r0[0], r0[1], Math.atan2(r1[1] - r0[1], r1[0] - r0[0]), .4); } } });
     food.forEach(function (p) { p.t += dt; if (!RM) { p.x += Math.cos(p.v) * dt * 1.5; } }); if (RM) food = food.filter(function (p) { return p.t < 1.4; }); food = food.filter(function (p) { return p.t < 14; });
-    paint(t, dt);
   }
   var hold = 0;
   function paint(t, dt) {

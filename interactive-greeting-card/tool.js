@@ -376,9 +376,10 @@ window.DropFlat = function (SKY) {
     if (!(O[1][3] > .7) || RM) return; if (!gulls.length) for (var i = 0; i < 5; i++) gulls.push({ x: .78 + i * .035, y: .555 - (i % 2) * .018, v: rnd(.018, .030), p: rnd(0, 6), s: rnd(.7, 1.15), u: rnd(.10, .30) });
     var lit = O[4][2] > .5; gulls.forEach(function (b) { b.x -= b.v * dt * (1 + 2.5 * Math.exp(-O[1][3])); b.y += (.44 + Math.sin(t * .23 + b.p) * .035 - b.y) * dt * b.u; if (b.x < -.1) { b.x = 1.1; } var s = toScr(b.x, b.y), r = H * .0098 * b.s, f = Math.sin(t * 5.2 + b.p) * (.5 + .5 * Math.sin(t * .6 + b.p)); g.save(); g.translate(s[0], s[1]); g.rotate(-.06); g.lineCap = 'round'; g.strokeStyle = lit ? '#fff8ea' : '#4a4644'; g.lineWidth = Math.max(1.1, r * .22); g.beginPath(); g.moveTo(-r * 1.25, -r * (.25 + f * .5)); g.quadraticCurveTo(-r * .55, -r * (.55 + f * .4), 0, 0); g.quadraticCurveTo(r * .55, -r * (.55 + f * .4), r * 1.25, -r * (.25 + f * .5)); g.stroke(); g.restore(); });
   }
-  function drawBits(dt) {
-    bits = bits.filter(function (b) { return (b.l -= dt) > 0; }); bits.forEach(function (b) {
-      b.vx *= 1 - dt * 1.9; b.vy = b.vy * (1 - dt * 1.4) + b.gr * dt; b.x += b.vx * dt; b.y += b.vy * dt; var v = Math.hypot(b.vx, b.vy), an = v > 60 ? Math.atan2(b.vy, b.vx) : (b.a += b.w * dt), st = 1 + Math.min(1.5, v / 520), w = b.r * 2.7 * st, h = b.r * 1.7 / Math.sqrt(st);
+  function moveBits(dt) { bits = bits.filter(function (b) { return (b.l -= dt) > 0; }); bits.forEach(function (b) { b.vx *= 1 - dt * 1.9; b.vy = b.vy * (1 - dt * 1.4) + b.gr * dt; b.x += b.vx * dt; b.y += b.vy * dt; if (Math.hypot(b.vx, b.vy) <= 60) b.a += b.w * dt; }); }
+  function drawBits() {
+    bits.forEach(function (b) {
+      var v = Math.hypot(b.vx, b.vy), an = v > 60 ? Math.atan2(b.vy, b.vx) : b.a, st = 1 + Math.min(1.5, v / 520), w = b.r * 2.7 * st, h = b.r * 1.7 / Math.sqrt(st);
       g.save(); g.translate(b.x, b.y); g.rotate(an); g.globalAlpha = Math.min(1, b.l / b.m * 2.4); g.drawImage(b.c, -w / 2, -h / 2, w, h); g.restore();
     });
   }
@@ -386,12 +387,22 @@ window.DropFlat = function (SKY) {
 
   /* ---------- Every frame ---------- */
   var last = performance.now(), t0 = last, slow = 0, seenN = 0, crawl = 0, skip = false;
+  /* The show runs on the real clock. When frames come slowly the time since the last one is worked through in small steps, so nothing
+     turns into slow motion. A page that was out of sight, or stood still for some seconds, goes on where it was. */
+  var STEP = 1 / 30, AWAY = 2500, fresh = true; document.addEventListener('visibilitychange', function () { fresh = true; });
   function tick(ts) {
     requestAnimationFrame(tick); if (!P.seen || !P.state) { last = ts; return; } if (!P.isRecipient && phase === 'done' && (skip = !skip)) return;
-    var raw = ts - last, dt = Math.min(.034, raw / 1000), t = (ts - t0) / 1000; last = ts; size(); if (!ready) { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, fx.width, fx.height); return; }
+    if (fresh) last = ts - 16; var raw = ts - last, dt = Math.max(0, raw > AWAY ? 16 : raw) / 1000, t = (ts - t0) / 1000; last = ts; fresh = !ready; size(); if (!ready) { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, fx.width, fx.height); return; }
     /* A slow phone gets fewer pixels, a step at a time. Six frames in a row under five a second, or under ten with the fewest pixels: the simple picture takes over. */
     crawl = raw < 200 ? 0 : crawl + 1; if (crawl > 5 && !F) { simple(); return; }
     if (P.isRecipient && raw < 200 && !F) { slow += raw; if (++seenN === 50) { if (slow / 50 > 36 && Q > .6) { Q *= .82; size(); } else if (slow / 50 > 100) { simple(); return; } slow = seenN = 0; } }
+    var n = Math.max(1, Math.ceil(dt / STEP - .1)), i; for (i = 0; i < n; i++) step(dt / n, t);
+    g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, W, H); if (F) F.draw(g, O, WW, DR, wide);
+    if (wide) { var pw = H * (IA * .93 - .028), ph = H * (.93 - .028); g.save(); g.beginPath(); g.rect((W - pw) / 2, (H - ph) / 2, pw, ph); g.clip(); } drawGulls(t, dt); drawPetals(t, dt); if (wide) g.restore(); drawBits(); if (drop.on) { if (phase === 'play') arrow(t); drawDrop(t); }
+    if (G) G.draw({ VF: VF, A: A, wide: wide, cam: look(t), t: RM ? 4 : t, boil: RM ? 0 : 1, W: WW, DR: DR, O: O, SW: SW, glow: SKY === 'night' ? 1 : SKY === 'morning' ? .15 : .5 });
+  }
+  /* one small step of the show */
+  function step(dt, t) {
     tP += dt; idle += dt; shake = Math.max(0, shake - dt * 2.4); wind *= Math.exp(-dt * 1.3);
     if (phase === 'intro') { DR = RM ? 1 : Math.min(1, tP / 3.2); if (tP > .5) say((TO ? TO + ', this' : 'This') + ' place ran out of color.'); if (tP > (RM ? 2.2 : 3.7)) { phase = 'play'; say('You have one drop left.\nDrag it anywhere.'); born(W / 2, H * 1.1); if (RM) shy(false); } }
     if (phase === 'wake' && tP > (RM ? .3 : 1.55)) { phase = 'play'; camT = [.5, .5, 1]; say(LINE[woken - 1]); var k = O.findIndex(function (o) { return o[3] < 2.5 && o[2] > 0; }), s = toScr(O[Math.max(0, k)][0], O[Math.max(0, k)][1]); born(s[0], s[1]); if (RM) shy(false); }
@@ -406,9 +417,7 @@ window.DropFlat = function (SKY) {
       else { var hm = home(), tx = drop.held ? px : hm.x, ty = drop.held ? py - 30 : hm.y + (RM ? 0 : Math.sin(t * 1.8) * 5), kk = drop.held ? 420 : 90, c = drop.held ? 32 : 11; drop.vx += ((tx - drop.x) * kk - drop.vx * c) * dt; drop.vy += ((ty - drop.y) * kk - drop.vy * c) * dt; drop.x += drop.vx * dt; drop.y += drop.vy * dt; if (RM && !drop.held) { drop.x = tx; drop.y = ty; drop.vx = drop.vy = 0; } }
       drop.s += (1 - drop.s) * (RM ? 1 : Math.min(1, dt * 6));
     }
-    g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, W, H); if (F) F.draw(g, O, WW, DR, wide);
-    if (wide) { var pw = H * (IA * .93 - .028), ph = H * (.93 - .028); g.save(); g.beginPath(); g.rect((W - pw) / 2, (H - ph) / 2, pw, ph); g.clip(); } drawGulls(t, dt); drawPetals(t, dt); if (wide) g.restore(); drawBits(dt); if (drop.on) { if (phase === 'play') arrow(t); drawDrop(t); }
-    if (G) G.draw({ VF: VF, A: A, wide: wide, cam: look(t), t: RM ? 4 : t, boil: RM ? 0 : 1, W: WW, DR: DR, O: O, SW: SW, glow: SKY === 'night' ? 1 : SKY === 'morning' ? .15 : .5 });
+    moveBits(dt);
   }
   function look(t) { var s = shake * shake, z = RM ? 0 : (1 + Math.sin(t * .17)) * .006; return fit([cam[0] + s * Math.sin(t * 71) * .007 + (RM ? 0 : Math.sin(t * .23) * .004) + par[0] * .012, cam[1] + s * Math.cos(t * 83) * .007 + par[1] * .009, cam[2] * (wide || RM ? 1 : 1.012) + z + (wide && !RM ? .02 : 0)]); }
 
