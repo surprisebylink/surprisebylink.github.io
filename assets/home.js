@@ -30,14 +30,18 @@
   var BOX = [-56, -31, 56, 31];
   function tall() { return W <= 860 || W <= H; }
   function frame() {
+    if (tall() && root.classList.contains('is-still')) { /* the word goes between the name of the site and the headline */
+      var v = view.getBoundingClientRect().top, a = document.querySelector('header.top').offsetHeight + 6, b = $('hello').querySelector('h1').getBoundingClientRect().top - v - 14;
+      return { box: BOX, top: a / H, low: 1 - Math.max(b, a + 60) / H, left: 0 };
+    }
     var low = tall() ? clamp(($('hello').offsetHeight + 24) / H, .3, .68) : 0;
     return { box: BOX, low: low, left: tall() ? 0 : .45, low2: tall() ? .3 : .34, left2: 0 };
   }
   /* Same sums as the camera in trail3d.js, so the pen line and the 3D line lie on top of each other. */
   function lens() {
-    var f = frame(), a = W / H, w = (BOX[2] - BOX[0]) * 1.1 + 8, h = (BOX[3] - BOX[1]) * 1.1 + 8;
-    var d = Math.max(w / (2 * TAN * a * (1 - f.left)), h / (2 * TAN * (1 - f.low)));
-    return { k: 2 * d * TAN / H, x: -d * TAN * a * f.left, z: d * TAN * f.low, d: d };
+    var f = frame(), up = f.top || 0, a = W / H, w = (BOX[2] - BOX[0]) * 1.1 + 8, h = (BOX[3] - BOX[1]) * 1.1 + 8;
+    var d = Math.max(w / (2 * TAN * a * (1 - f.left)), h / (2 * TAN * (1 - f.low - up)));
+    return { k: 2 * d * TAN / H, x: -d * TAN * a * f.left, z: d * TAN * (f.low - up), d: d };
   }
   function measure() {
     var w = view.clientWidth, h = root.classList.contains('is-still') ? innerHeight : view.clientHeight, r = Math.min(devicePixelRatio || 1, 2);
@@ -84,7 +88,7 @@
     trail.setStrokes(strokes);
     var o = frame(); o.turns = TURNS; o.tell = words; trail.story(o);
     root.classList.add('is-live');
-    setTimeout(function () { live = true; if (!holding) ctx.clearRect(0, 0, W, H); }, 820);
+    setTimeout(function () { if (!trail) return; live = true; if (!holding) ctx.clearRect(0, 0, W, H); }, 820);
     read();
   }
 
@@ -248,9 +252,27 @@
   });
 
   /* ---------- Start ---------- */
-  function still() { root.classList.add('is-still'); root.classList.remove('is-live'); trail = null; live = false; measure(); weave(); read(); }
+  /* The page without the ride. Whoever is already further down stays at the same words. */
+  function still() {
+    var k = scrollY / Math.max(1, story.offsetHeight - innerHeight), mark = $('cards').getBoundingClientRect().top < innerHeight ? $('cards') : null, far = k;
+    if (!mark) lines.forEach(function (l) { var d = Math.max(l.from - k, k - l.to, 0); if (d < far) { far = d; mark = l.el; } });
+    var top = mark && mark.getBoundingClientRect().top;
+    if (trail) trail.destroy();
+    root.classList.add('is-still'); root.classList.remove('is-live', 'can-draw'); trail = null; live = false; stroke = null; written = 1; $('hello').classList.remove('off'); measure(); weave();
+    if (mark) scrollBy({ top: mark.getBoundingClientRect().top - top, behavior: 'instant' });
+    read();
+  }
+  /* A browser that draws 3D without a graphics card says so here. It gets the still page and skips the 3D file. */
+  function weak() {
+    var g = null;
+    try { g = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true }); } catch (e) {}
+    var i = g && g.getExtension('WEBGL_debug_renderer_info'), soft = i && /swiftshader|llvmpipe|softpipe|basic render/i.test(g.getParameter(i.UNMASKED_RENDERER_WEBGL));
+    var x = g && g.getExtension('WEBGL_lose_context');
+    if (x) x.loseContext();
+    return !g || !!soft;
+  }
   change(example());
-  if (reduce || !window.WebGLRenderingContext) { root.classList.add('is-still'); written = 1; }
+  if (reduce || !window.WebGLRenderingContext || weak()) { root.classList.add('is-still'); written = 1; }
   measure();
   begin();
   weave();
@@ -266,7 +288,7 @@
     s.src = here + 'trail/trail3d.min.js';
     s.onerror = still;
     s.onload = function () {
-      try { trail = window.Trail3D.create(view, { scene: 'snow', coat: '#e2203c', keep: ['snow', 'sea', 'sky'], pixels: 3400000 }); } catch (e) { still(); return; }
+      try { trail = window.Trail3D.create(view, { scene: 'snow', coat: '#e2203c', keep: ['snow', 'sea', 'sky'], pixels: 3400000, slow: still }); } catch (e) { still(); return; }
       window.__trail = trail;
       show();
     };

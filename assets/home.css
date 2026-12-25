@@ -108,6 +108,8 @@
 .is-still .say { position: static; opacity: 1; visibility: visible; translate: none; width: auto; margin: 0 0 56px; }
 .is-still .hello { min-height: calc(100svh - 150px); display: flex; flex-direction: column; justify-content: flex-end; }
 .is-still .hello h1 { max-width: 8ch; }
+.is-still .line.dark { --words: #fff; }
+@media (max-width: 860px), (orientation: portrait) { .is-still .hello { padding-top: 160px; } }
 .is-still .line h2 { font-size: clamp(2.200rem, 6vw, 4.500rem); }
 .is-still #ink { height: 100svh; }
 .is-still .scroll, .is-still .t-tip, .is-still .view::after { display: none; }
