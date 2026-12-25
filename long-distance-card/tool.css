@@ -1,0 +1,40 @@
+/* One window, then the whole world */
+@font-face { font-family: "Far Note"; src: url("far-note.woff2") format("woff2"); font-display: swap; }
+.p-far { --deep: #131a3d; --pop: #ffc46b; --pop-ink: #2a1400; --soft: #d6dcf4; }
+.p-far .fill { --act: #27357f; }
+.p-far .stage.view { --stage: #0a0f26; --say: #fff; background: #0a0f26; }
+.p-far .view .art { touch-action: none; opacity: 0; transition: opacity .5s; } .p-far .view.is-in .art { opacity: 1; }
+.p-far:not(.is-recipient):not([data-step="send"]) .view .art { touch-action: pan-y; }
+.p-far .view .over { display: none; } .p-far .view.is-flat .over { display: block; } .p-far .view.is-flat #art { opacity: 0; pointer-events: none; }
+.p-far .view.is-in::before { content: none; }
+.p-far .view::before { content: ""; position: absolute; left: 50%; top: 50%; width: 54px; height: 66px; translate: -50% -50%; border-radius: 4px; background: linear-gradient(#ffdc9a, #e9913d); box-shadow: 0 0 44px 8px rgb(255 170 80 / .45), inset 0 0 0 4px #e9dcc4; }
+
+/* The line on top sits on solid ink, like a film subtitle, so bright windows behind it never get into the letters. */
+.p-far .view .say { left: 0; right: 0; top: 7cqh; padding: 0 16px; font: 700 clamp(1.18rem, min(5.5cqw, 3.4cqh), 1.9rem)/1.62 var(--font-ui); letter-spacing: -.022em; text-shadow: none; opacity: 0; transition: opacity .26s; text-wrap: balance; }
+.p-far .view .say.is-on { opacity: 1; }
+.p-far .view .say span { padding: .22em .58em .26em; border-radius: .42em; background: #0b1028; color: #fff; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.p-far .view .say br + span { background: #ffc46b; color: #2a1400; }
+.p-far.is-recipient .view .say { top: max(70px, 9.5cqh); }
+.p-far .view .mute { top: 14px; right: 14px; background: #0b1028; }
+.p-far .view .help, .p-far .view .end { bottom: 26px; } .p-far .view .end { left: 14px; right: 14px; }
+.p-far .view .btn { background: #ffc46b; color: #2a1400; } .p-far .view .btn.quiet { background: #18204a; color: #fff; box-shadow: inset 0 0 0 1.5px rgb(214 220 244 / .45); }
+.p-far .view .btn:focus-visible, .p-far .view .mute:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 7px #2447d8; }
+.p-far .view[data-theme="rose"] .say br + span, .p-far .view[data-theme="rose"] .btn:not(.quiet) { background: #ffa9bf; color: #37081a; }
+.p-far .view[data-theme="aurora"] .say br + span, .p-far .view[data-theme="aurora"] .btn:not(.quiet) { background: #a9f0dc; color: #06281f; }
+
+/* A dot that runs down, over and over: this way */
+.p-far .view .cue { position: absolute; z-index: 3; left: 50%; bottom: 86px; width: 46px; height: 118px; translate: -50% 0; border-radius: 99px; background: rgb(11 16 40 / .82); box-shadow: inset 0 0 0 2px rgb(255 255 255 / .55); opacity: 0; transition: opacity .4s; pointer-events: none; }
+.p-far .view .cue.is-on { opacity: 1; }
+.p-far .view .cue i { position: absolute; left: 8px; top: 8px; width: 30px; height: 30px; border-radius: 50%; background: #ffc46b; animation: far-cue 1.9s cubic-bezier(.5, 0, .2, 1) infinite; }
+@keyframes far-cue { 0%, 12% { transform: none; opacity: 0; } 22% { transform: none; opacity: 1; } 74% { transform: translateY(72px); opacity: 1; } 92%, 100% { transform: translateY(72px); opacity: 0; } }
+.p-far .view .veil { position: absolute; inset: 0; z-index: 2; background: #0a0f26; opacity: 0; transition: opacity .22s; pointer-events: none; } .p-far .view .veil.is-on { opacity: 1; }
+
+.p-far .lines { --line: #cfd6f3; --line-bg: #27357f; --line-on: #fff; }
+.p-far .m-left { min-height: 1.5em; } .p-far .m-left.is-full { color: #9a2c12; font-weight: 700; }
+.sw-gold { background: radial-gradient(circle at 42% 40%, #fff3d6 0 14%, #ffbf62 40%, #14204c 74%); } .sw-rose { background: radial-gradient(circle at 42% 40%, #ffe9ee 0 14%, #ff7d9f 40%, #251a52 74%); } .sw-aurora { background: radial-gradient(circle at 42% 40%, #f2fffb 0 14%, #6fe3c4 40%, #0e2a4a 74%); }
+.sw-long, .sw-short, .sw-bear { background-size: cover; background-position: center; } .sw-long { background-image: url("art/face-long.webp"); } .sw-short { background-image: url("art/face-short.webp"); } .sw-bear { background-image: url("art/face-bear.webp"); }
+.p-far .named i[class^="sw-long"], .p-far .named i[class^="sw-short"], .p-far .named i[class^="sw-bear"] { width: 52px; height: 52px; }
+@container (max-height: 480px) { .p-far .view .help, .p-far .view .end { bottom: 14px; } .p-far .view .say, .p-far.is-recipient .view .say { top: 14px; left: 0; right: 120px; font-size: 1.12rem; } .p-far .view .cue { bottom: 66px; height: 92px; left: auto; right: 22px; translate: none; } .p-far .view .cue i { animation-name: far-cue-low; } }
+@keyframes far-cue-low { 0%, 12% { transform: none; opacity: 0; } 22% { opacity: 1; } 74% { transform: translateY(46px); opacity: 1; } 92%, 100% { transform: translateY(46px); opacity: 0; } }
+@container (max-width: 420px) { .p-far .view .end .btn { min-height: 48px; padding: 0 17px; font-size: 1rem; } }
+@media (prefers-reduced-motion: reduce) { .p-far .view .cue { display: none; } }
