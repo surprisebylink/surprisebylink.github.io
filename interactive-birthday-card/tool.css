@@ -1,0 +1,57 @@
+/* A birthday in acts: the cardboard theatre */
+@font-face { font-family: "Acts Sign"; src: url("acts-sign.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Acts Hand"; src: url("acts-hand.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Acts Letter"; src: url("acts-letter.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+.p-acts { --deep: #15132f; --pop: #ffc94d; --pop-ink: #1b1e4b; --soft: #d3cfe6; }
+.p-acts .fill { --act: #b3341d; }
+.p-acts .stage.view { --stage: #15132f; --say: #1b1e4b; background: #0c0a1e; }
+.p-acts .view .art { touch-action: none; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; } .p-acts:not(.is-recipient) .view .art { touch-action: pan-y; }
+/* the cue card that hangs from the gallery */
+.p-acts .view .say { left: 50%; right: auto; top: 16px; translate: -50% 0; width: max-content; max-width: min(calc(100% - 28px), 21em); padding: .62em 1.15em .7em; border-radius: 5px; background: #fbeed3; color: #1b1e4b; font: 400 clamp(1.16rem, min(5.2cqw, 3.2cqh), 1.62rem)/1.16 "Acts Sign", Georgia, serif; letter-spacing: 0; box-shadow: 0 1px 0 #fff8e6 inset, 0 -2px 0 #dcc594 inset, 0 10px 22px rgb(8 5 30 / .42); rotate: -1.1deg; }
+.p-acts .view .say:empty { display: none; }
+.p-acts .view .say.in { animation: cue .55s cubic-bezier(.2, 1.35, .35, 1) both; }
+@keyframes cue { from { transform: translateY(-130px) rotate(-5deg); } }
+.p-acts.is-recipient .view .say { top: max(58px, min(31cqw, 20.5cqh)); } .p-acts .view:is([data-act="ticket"], [data-act="rope"], [data-act=""]) .say { top: 67cqh; }
+.p-acts .view .mute { background: rgb(16 13 44 / .8); }
+.p-acts .view .btn { background: #ffc94d; color: #1b1e4b; font: 400 1.16rem "Acts Sign", Georgia, serif; box-shadow: 0 2px 0 #c98f1d, 0 10px 22px rgb(8 5 30 / .4); } .p-acts .view .btn:active { translate: 0 2px; } .p-acts .view .help:active { translate: -50% 2px; }
+.p-acts .view .btn.quiet { background: #fbeed3; color: #1b1e4b; box-shadow: 0 2px 0 #cbb27c, 0 10px 22px rgb(8 5 30 / .4); }
+.p-acts .view .btn:focus-visible, .p-acts .view .mute:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 7px #2447d8; }
+.p-acts .view .help { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; min-width: 132px; }
+.p-acts.is-recipient .own-link { display: none; }
+.p-acts .lines { --line: #ffd98a; --line-bg: #b3341d; --line-on: #fff; }
+
+/* making one */
+.acts-pick { display: grid; gap: 8px; margin: 14px 0 0; }
+.acts-pick label { position: relative; display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 8px 14px 8px 12px; border-radius: 12px; background: #f6f2f8; cursor: pointer; }
+.acts-pick input { width: 24px; height: 24px; margin: 0; flex: none; accent-color: #b3341d; }
+.acts-pick b { display: block; font-weight: 700; line-height: 1.2; } .acts-pick small { display: block; font-size: .95rem; line-height: 1.3; }
+.acts-pick label:has(:checked) { background: #fff0d0; } .acts-pick label:has(:focus-visible) { outline: 3px solid #2447d8; outline-offset: 2px; }
+#pic-box { margin-top: 14px; } #f-pics { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+#pics { display: flex; flex-wrap: wrap; gap: 10px; } #pics:not(:empty) { margin-bottom: 12px; }
+.pic { position: relative; width: 92px; height: 92px; } .pic img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; display: block; }
+.pic button { position: absolute; right: -8px; top: -8px; width: 44px; height: 44px; padding: 0; border: 6px solid transparent; border-radius: 50%; background: #1b1e4b padding-box; color: #fff; font: 700 1.2rem/1 var(--font-ui); cursor: pointer; } .pic button:focus-visible { outline: 3px solid #2447d8; }
+#btn-pics { min-height: 48px; padding: 0 20px; border: 0; border-radius: 999px; background: #1b1e4b; color: #fff; font: 700 1rem var(--font-ui); cursor: pointer; } #btn-pics:disabled { background: #6f6878; cursor: default; } #btn-pics:focus-visible { outline: 3px solid #2447d8; outline-offset: 3px; }
+#pic-note { margin: 10px 0 0; } #pic-note:empty { display: none; }
+#pic-ok { display: flex; align-items: flex-start; gap: 12px; margin: 14px 0 0; padding: 12px 14px; border-radius: 12px; background: #fff0d0; line-height: 1.35; cursor: pointer; } #pic-ok[hidden] { display: none; } #pic-ok input { width: 24px; height: 24px; margin: 0; flex: none; accent-color: #b3341d; } #pic-ok:has(:focus-visible) { outline: 3px solid #2447d8; outline-offset: 2px; }
+#kept { margin: 18px 0 0; padding: 14px 16px 16px; border-radius: 12px; background: #f6f2f8; } #kept p { margin: 0 0 10px; } #kept p:last-child { margin: 0; } #kept-say:empty, #old-say:empty { display: none; }
+#kept-old { margin: 12px 0 0; padding: 12px 16px; border-radius: 12px; background: #fff0cf; } #kept-old[hidden] { display: none; } #kept-old p { margin: 0; } #kept-old p + p { margin-top: 10px; }
+.p-acts .view .report a { color: inherit; font-weight: 700; }
+#kept-old .code, #kept-code { display: inline-block; font: 700 1.12rem/1.3 ui-monospace, Consolas, monospace; letter-spacing: .04em; white-space: nowrap; -webkit-user-select: all; user-select: all; }
+.p-acts .small { min-height: 44px; margin: 0 8px 8px 0; padding: 0 16px; border: 0; border-radius: 999px; background: #1b1e4b; color: #fff; font: 700 1rem var(--font-ui); cursor: pointer; } .p-acts .small.soft { background: #fff; color: #1b1e4b; box-shadow: inset 0 0 0 1.5px #6f6878; } .p-acts .small:focus-visible { outline: 3px solid #2447d8; outline-offset: 3px; } .p-acts .small:disabled { opacity: .6; }
+#old-pics { margin: 16px 0 0; } #old-pics summary { min-height: 44px; display: flex; align-items: center; text-decoration: underline; cursor: pointer; } #old-pics .field { margin: 0 0 12px; }
+/* on the theatre: report a card */
+.p-acts .view .report-link { flex-basis: 100%; min-height: 44px; margin: -6px 0 -12px; padding: 0; border: 0; background: none; color: #fbeed3; font: 600 .95rem/1 var(--font-ui); text-decoration: underline; text-underline-offset: 3px; text-shadow: 0 1px 3px #0c0a1e, 0 0 8px #0c0a1e; cursor: pointer; } .p-acts .view .report-link[hidden] { display: none; }
+.p-acts .view .report { position: absolute; z-index: 6; left: 50%; top: 50%; translate: -50% -50%; width: min(calc(100% - 32px), 22rem); padding: 20px 20px 16px; border-radius: 12px; background: #fbeed3; color: #1b1e4b; font: 500 1.05rem/1.4 var(--font-ui); box-shadow: 0 18px 50px rgb(8 5 30 / .6); text-align: center; } .p-acts .view .report[hidden] { display: none; } .p-acts .view .report p { margin: 0 0 16px; } .p-acts .view .report .btn { margin: 0 4px 6px; } .p-acts .view .report .btn.quiet { background: #fff; }
+.p-acts .view .report-link:focus-visible { outline: 3px solid #fff; outline-offset: -4px; box-shadow: none; }
+
+@container (max-width: 379px) { .p-acts .view .btn { padding: 0 13px; font-size: 1.02rem; } }
+/* a wide window: buttons stand beside the theatre */
+@container (min-aspect-ratio: 23/20) {
+  .p-acts.is-recipient .view .help { left: auto; right: 24px; bottom: 24px; translate: none; }
+  .p-acts.is-recipient .view .help:active { translate: 0 2px; } .p-acts .view .end { left: auto; right: 24px; bottom: 24px; flex-direction: column; align-items: stretch; }
+}
+/* a phone on its side: the cue card moves next to the theatre */
+@container (min-aspect-ratio: 23/20) and (max-height: 560px) {
+  .p-acts.is-recipient .view .say { left: 16px; top: 16px; translate: none; max-width: calc(50cqw - 33cqh - 30px); font-size: 1.12rem; }
+}
+@media (prefers-reduced-motion: reduce) { .p-acts .view .say.in { animation: none; } }
