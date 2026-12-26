@@ -13,7 +13,7 @@
     if (!stage) return;
     var c = getComputedStyle(stage), on = c.getPropertyValue('--on-stage').trim();
     if (maker) maker.style.setProperty('--behind', c.getPropertyValue('--stage').trim());
-    if (on) document.body.style.setProperty('--on', on);
+    if (on) { document.body.style.setProperty('--on', on); document.body.classList.toggle('light-top', !/^#fff(fff)?$/i.test(on)); }
   }
   behind();
   if (stage && window.MutationObserver) new MutationObserver(behind).observe(stage, { attributes: true, attributeFilter: ['class', 'data-theme', 'data-foil', 'data-scene'].concat(document.body.classList.contains('p-gender') ? 'style' : []) });

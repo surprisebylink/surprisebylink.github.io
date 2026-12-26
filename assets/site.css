@@ -33,8 +33,16 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* ---------- Header and type ---------- */
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; }
-.brand { font-weight: 800; font-size: 1.15rem; letter-spacing: -.02em; color: var(--ink); text-decoration: none; }
-.brand span { color: var(--accent); }
+/* The logo. The words stay in the page for screen readers. Dark ground by default; .light-top is set where the stage is a light color. */
+.brand { flex: none; display: block; width: 366px; height: 44px; overflow: hidden; text-indent: 100%; white-space: nowrap; background: url(logo-dark.svg) left center / contain no-repeat; }
+.light-top .brand { background-image: url(logo-mono.svg); }
+.studio header.top { padding-top: 12px; }
+@media (max-width: 900px) { header.top { padding-top: 12px; } }
+@media (max-width: 760px) { .brand { width: 283px; height: 34px; } }
+@media (max-width: 600px) { header.top, .studio header.top { padding-top: 8px; } .brand { width: 120px; height: 52px; background-image: url(logo-dark-stack.svg); } .light-top .brand { background-image: url(logo-mono-stack.svg); } }
+/* Red ground: white stripes, so the blower does not melt into it. */
+.w-about .brand, .p-valentine:not([data-theme]) .brand, .p-valentine[data-theme="rose"] .brand, .p-valentine[data-theme="peach"][data-scene="yes"] .brand { background-image: url(logo-red.svg); }
+@media (max-width: 600px) { .w-about .brand, .p-valentine:not([data-theme]) .brand, .p-valentine[data-theme="rose"] .brand, .p-valentine[data-theme="peach"][data-scene="yes"] .brand { background-image: url(logo-red-stack.svg); } }
 .site-nav { display: flex; gap: 18px; font-size: .95rem; }
 .site-nav a { color: var(--ink-soft); text-decoration: none; padding: 9px 0; }
 .lang { position: relative; border: 0; }
@@ -219,7 +227,7 @@ body.is-recipient .preview .stage { min-height: 100vh; min-height: 100dvh; borde
 .contact .actions .btn { flex: 0 1 auto; }
 
 /* Long menu entries still fit the smallest phones. */
-@media (max-width: 359px) { header .lang li a { font-size: .84rem; padding-left: 10px !important; padding-right: 10px !important; } .site-header:has(.lang) .brand { font-size: 1.02rem; white-space: nowrap; } .site-nav:has(.lang), .site-nav .lang { font-size: .88rem; } .site-nav:has(.lang) { gap: 12px; } }
+@media (max-width: 359px) { header .lang li a { font-size: .84rem; padding-left: 10px !important; padding-right: 10px !important; } .site-nav:has(.lang), .site-nav .lang { font-size: .88rem; } .site-nav:has(.lang) { gap: 12px; } }
 
 /* ---------- Language menu: this page in other languages, current one ticked ---------- */
 details.lang summary { display: inline-flex; align-items: center; gap: 7px; }
@@ -235,5 +243,5 @@ details.lang li a[aria-current] { font-weight: 800; }
 details.lang li a[aria-current]::after { content: ""; width: 6px; height: 11px; margin-top: -4px; border: solid currentColor; border-width: 0 2.5px 2.5px 0; rotate: 45deg; }
 @media (max-width: 480px) { details.lang summary { font-size: 0; gap: 6px; } details.lang summary::before { content: attr(data-short); font-size: 1rem; } details.lang ul { font-size: 1rem; } }
 @media (max-width: 760px) { :is(.bottom, .foot, .site-footer) a { display: inline-block; padding: 12px 0; } :is(.bottom, .foot, .site-footer) span { line-height: 1.25; } }
-@media (max-width: 389px) { .top:has(.lang) { gap: 8px; } .top:has(.lang) nav { gap: 9px; } .top:has(.lang) :is(nav > a, .brand) { font-size: .86rem; } .top:has(.lang) details.lang summary::before { font-size: .86rem; } }
+@media (max-width: 389px) { .top:has(.lang) { gap: 8px; } .top:has(.lang) nav { gap: 9px; } .top:has(.lang) nav > a { font-size: .86rem; } .top:has(.lang) details.lang summary::before { font-size: .86rem; } }
 @media (prefers-reduced-motion: reduce) { details.lang ul, details.lang summary::after { transition: none; } }

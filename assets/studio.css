@@ -11,8 +11,6 @@
 .top nav { display: flex; gap: 20px; font-weight: 600; }
 .top nav > a, .top .lang summary { padding: 10px 0; font-weight: 600; }
 .top a:hover { text-decoration: underline; text-underline-offset: 5px; }
-.top .brand { font-size: 1.2rem; }
-.top .brand span { color: inherit; }
 .top .lang li a { display: block; padding: 10px 16px; color: #1c1222; font-weight: 600; }
 
 /* ---------- The stage fills the window; words and controls sit on it ---------- */
@@ -131,7 +129,7 @@
   .more-row { grid-template-columns: 1fr 1fr; gap: 26px 12px; }
 }
 @media (max-width: 480px) { .top nav > a[href$="about/"] { display: none; } .top { padding: 12px 18px; } }
-@media (max-width: 359px) { .top nav { gap: 12px; font-size: .92rem; } .top .brand { font-size: 1.05rem; } .more-card b { font-size: 1.1rem; } .dock .chipset b { padding: 0 9px; font-size: .92rem; } }
+@media (max-width: 359px) { .top nav { gap: 12px; font-size: .92rem; } .more-card b { font-size: 1.1rem; } .dock .chipset b { padding: 0 9px; font-size: .92rem; } }
 @media (prefers-reduced-motion: reduce) { .studio *, .studio *::before { transition: none !important; animation: none !important; } }
 @media print {
   .top, .side, .write, .dock, .under, .bottom, .sent { display: none !important; }

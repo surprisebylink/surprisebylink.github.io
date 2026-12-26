@@ -9,7 +9,6 @@
 .top nav { display: flex; gap: 20px; font-weight: 600; }
 .top nav a { padding: 10px 0; }
 .top a:hover { text-decoration: underline; text-underline-offset: 5px; }
-.top .brand { font-size: 1.2rem; }
 
 .btn.go { min-height: 58px; padding: 0 30px; border: 0; background: var(--cream); color: var(--night); font-size: 1.12rem; font-weight: 700; }
 .btn.go:hover { background: #fff; }
@@ -97,10 +96,10 @@
   .shot { border-radius: 24px 24px 24px 6px; } .b .shot, .d .shot { border-radius: 24px 24px 6px 24px; }
   .t-core { stroke-width: 8; } .t-glow { stroke-width: 19; }
 }
-@media (max-width: 420px) { .top { padding-top: 12px; } .top nav { gap: 14px; font-size: .95rem; } .top .brand { font-size: 1.080rem; } }
+@media (max-width: 420px) { .top { padding-top: 12px; } .top nav { gap: 14px; font-size: .95rem; } }
 @media (max-height: 620px) and (min-width: 861px) { .hello h1 { font-size: 4rem; } #try { margin-top: 14px; } }
 
-@media (max-width: 360px) { .top nav { gap: 11px; font-size: .86rem; } .top .brand { font-size: .98rem; } }
+@media (max-width: 360px) { .top nav { gap: 11px; font-size: .86rem; } }
 
 /* No motion, or no 3D: the same story as a plain page. */
 .is-still .story { height: auto; }
