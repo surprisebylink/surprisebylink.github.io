@@ -19,3 +19,10 @@
 .sw-jade { background: radial-gradient(circle at 40% 40%, #f1f8ec, #a9d9d2 55%, #3f8ba0); } .sw-dusk { background: radial-gradient(circle at 40% 40%, #fff0da, #f6b492 55%, #94588a); } .sw-night { background: radial-gradient(circle at 64% 34%, #fff0c4 0 10%, transparent 12%), radial-gradient(circle at 40% 40%, #2c4d7d, #0b1436 80%); }
 @container (max-height: 480px) { .p-koi .view .help, .p-koi .view .end { bottom: 18px; } .p-koi.is-recipient .view .say { top: 24px; font-size: 1.5rem; } }
 @container (max-width: 420px) { .p-koi .view .end .btn { min-height: 48px; padding: 0 17px; font-size: 1rem; } }
+/* black and gold */
+.p-koi.is-recipient:has(.view[data-theme="gold"]) .own-link a { background: rgb(26 9 6 / .92); color: #ffe9c4; box-shadow: inset 0 0 0 1px rgb(255 196 110 / .45); }
+.p-koi .stage.view[data-theme="gold"] { --stage: #0a0506; --say: #ffe9c4; background: #070304; }
+.p-koi .view[data-theme="gold"] .say { text-shadow: 0 2px 3px #000, 0 0 22px #000, 0 0 40px #000; }
+.p-koi .view[data-theme="gold"] .mute { background: rgb(30 10 6 / .82); color: #ffe9c4; box-shadow: inset 0 0 0 1px rgb(255 196 110 / .45); }
+.p-koi .view[data-theme="gold"] .btn { background: linear-gradient(#ffe2a0, #e9a944); color: #2a0d04; box-shadow: 0 6px 22px rgb(0 0 0 / .6); } .p-koi .view[data-theme="gold"] .btn.quiet { background: rgb(26 9 6 / .92); color: #ffe9c4; box-shadow: inset 0 0 0 1.5px rgb(255 196 110 / .6), 0 6px 22px rgb(0 0 0 / .5); }
+.sw-gold { background: radial-gradient(circle at 66% 32%, #ffd98a 0 17%, #a8640f 19%, transparent 21%), radial-gradient(circle at 34% 66%, #d8260e 0 13%, transparent 15%), radial-gradient(circle at 40% 40%, #3a150a, #070304 75%); }

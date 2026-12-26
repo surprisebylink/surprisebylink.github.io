@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="../assets/studio.css?v=2">
 <link rel="stylesheet" href="../assets/fill.css">
 <link rel="stylesheet" href="../assets/play.css">
-<link rel="stylesheet" href="tool.css">
+<link rel="stylesheet" href="tool.css?v=2">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -174,11 +174,11 @@
         <ol class="fill-tabs" aria-label="Steps"><li><button type="button" data-name="Words"><i>1</i>Words</button></li><li><button type="button" data-name="Water"><i>2</i>Water</button></li><li><button type="button" data-name="Send"><i>3</i>Send</button></li></ol>
         <section class="fill-step" data-name="words">
           <h2 tabindex="-1">What do the koi write?</h2>
-          <label class="field main"><span>Your words</span><textarea class="grow" id="f-m" maxlength="40" rows="2">Good luck tomorrow</textarea></label><p class="hint m-left" id="m-left" role="status"></p><div class="swift"><button type="button" data-fill="f-m">You have got this</button><button type="button" data-fill="f-m">Happy birthday</button><button type="button" data-fill="f-m">Thinking of you</button></div><div class="two"><label class="field"><span>Their name <i>(optional)</i></span><input type="text" id="f-to" maxlength="18" placeholder="e.g. Sam" autocapitalize="words"></label><label class="field"><span>Your name <i>(optional)</i></span><input type="text" id="f-from" maxlength="18" placeholder="e.g. Alex" autocapitalize="words"></label></div><p class="hint">One koi signs your name under the words.</p>
+          <label class="field main"><span>Your words</span><textarea class="grow" id="f-m" maxlength="40" rows="2">Good luck tomorrow</textarea></label><p class="hint m-left" id="m-left" role="status"></p><div class="swift"><button type="button" data-fill="f-m">You have got this</button><button type="button" data-fill="f-m">Happy birthday</button><button type="button" data-fill="f-m">Thinking of you</button></div><div class="two"><label class="field"><span>Their name <i>(optional)</i></span><input type="text" id="f-to" maxlength="18" placeholder="e.g. Sam" autocapitalize="words"></label><label class="field"><span>Your name <i>(optional)</i></span><input type="text" id="f-from" maxlength="18" placeholder="e.g. Alex" autocapitalize="words"></label></div><p class="hint">Your name goes under the words.</p>
         </section>
         <section class="fill-step" data-name="water" hidden>
-          <h2 tabindex="-1">What time is it at the pond?</h2>
-          <div class="set"><span aria-hidden="true">The water</span><div class="named" role="radiogroup" aria-label="The water"><label><input type="radio" name="water" value="jade" checked><i class="sw-jade"></i>Morning</label><label><input type="radio" name="water" value="dusk"><i class="sw-dusk"></i>Sunset</label><label><input type="radio" name="water" value="night"><i class="sw-night"></i>Night</label></div></div><p class="hint">At night the words are left as bare white paper, and fireflies come out.</p>
+          <h2 tabindex="-1">Which pond do they get?</h2>
+          <div class="set"><span aria-hidden="true">The water</span><div class="named" role="radiogroup" aria-label="The water"><label><input type="radio" name="water" value="jade" checked><i class="sw-jade"></i>Morning</label><label><input type="radio" name="water" value="dusk"><i class="sw-dusk"></i>Sunset</label><label><input type="radio" name="water" value="night"><i class="sw-night"></i>Night</label><label><input type="radio" name="water" value="gold"><i class="sw-gold"></i>Gold</label></div></div><p class="hint">At night the words are left as bare white paper, and fireflies come out. In gold, the koi themselves become the letters.</p>
         </section>
         <section class="fill-step" data-name="send" hidden>
           <h2 tabindex="-1">Send the link</h2>
@@ -197,16 +197,16 @@
   <div class="under maker-only">
     <section>
       <h2>What are you wishing them?</h2>
-      <div class="lines"><button type="button" data-set='{"f-m":"Breathe. You know this","water":"jade"}'>Good luck on an exam</button><button type="button" data-set='{"f-m":"Go and be brilliant","water":"dusk"}'>A new job</button><button type="button" data-set='{"f-m":"Luck all year long","water":"night"}'>Lunar New Year</button><button type="button" data-set='{"f-m":"Happy birthday","water":"jade"}'>A birthday</button><button type="button" data-set='{"f-m":"Thinking of you tonight","water":"night"}'>Thinking of you</button><button type="button" data-set='{"f-m":"Swim with me forever","water":"dusk"}'>I love you</button></div>
+      <div class="lines"><button type="button" data-set='{"f-m":"Breathe. You know this","water":"jade"}'>Good luck on an exam</button><button type="button" data-set='{"f-m":"Go and be brilliant","water":"dusk"}'>A new job</button><button type="button" data-set='{"f-m":"Luck all year long","water":"gold"}'>Lunar New Year</button><button type="button" data-set='{"f-m":"Happy birthday","water":"jade"}'>A birthday</button><button type="button" data-set='{"f-m":"Thinking of you tonight","water":"night"}'>Thinking of you</button><button type="button" data-set='{"f-m":"Swim with me forever","water":"dusk"}'>I love you</button></div>
     </section>
 
     <section class="band rack" style="--rack:#a9d6cd;--rack-ink:#0d2c3a;--rack-soft:#1f4a58">
       <h2>Three handfuls, then the words</h2>
-      <ol class="steps wide"><li><b>Write a few words.</b> Up to 40 characters, so they stay large on any phone. Two to five words look best.</li><li><b>Pick the water.</b> Morning, sunset or night. The same pond in three washes of paint.</li><li><b>Send the link.</b> They tap to throw food, and more koi arrive each time. Then they draw a finger through the water, and the fish begin to write.</li></ol>
+      <ol class="steps wide"><li><b>Write a few words.</b> Up to 40 characters, so they stay large on any phone. Two to five words look best.</li><li><b>Pick the water.</b> Morning, sunset or night in watercolor. Or gold: black water, gold leaf and red lanterns.</li><li><b>Send the link.</b> They tap to throw food, and more koi arrive each time. Then they draw a finger through the water, and the fish begin to write.</li></ol>
     </section>
 
     <section class="split top-split">
-      <div><h2 class="is-long">Painted, and still wet</h2><ol class="steps "><li><b>The koi swim like koi.</b> A few beats of the tail, then a glide. They bend when they turn and rise when there is food.</li><li><b>The words are paint.</b> They bleed out behind the fish, then dry with a dark edge, the way watercolor does.</li><li><b>The water stays alive.</b> When it is finished they can pull a finger through the letters. The letters bend and come back.</li></ol></div>
+      <div><h2 class="is-long">Painted, and still wet</h2><ol class="steps "><li><b>The koi swim like koi.</b> A few beats of the tail, then a glide. They bend when they turn and rise when there is food.</li><li><b>The words are paint.</b> They bleed out behind the fish, then dry with a dark edge, the way watercolor does. In gold there is no paint: the koi curl up into the letters.</li><li><b>The water stays alive.</b> When it is finished they can pull a finger through the letters. The letters bend and come back.</li></ol></div>
       <div><h2 class="is-long">For someone about to try something</h2><ol class="steps "><li><b>The night before an exam.</b> There is nothing to answer. It takes less than a minute.</li><li><b>A first day.</b> New job, new school, new city.</li><li><b>A hard week.</b> Sometimes a quiet pond says it better.</li></ol></div>
     </section>
 
@@ -247,7 +247,7 @@
 <script src="../assets/motion.js"></script>
 <script src="../assets/play.js"></script>
 <script src="../assets/hear.js"></script>
-<script src="tool.js"></script>
+<script src="tool.js?v=2"></script>
 <script src="../assets/studio.js?v=2"></script>
 <script src="../assets/fill.js"></script>
 </body>
