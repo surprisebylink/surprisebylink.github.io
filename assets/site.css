@@ -34,15 +34,15 @@ a:hover { text-decoration-thickness: 2px; }
 /* ---------- Header and type ---------- */
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; }
 /* The logo. The words stay in the page for screen readers. Dark ground by default; .light-top is set where the stage is a light color. */
-.brand { flex: none; display: block; width: 366px; height: 44px; overflow: hidden; text-indent: 100%; white-space: nowrap; background: url(logo-dark.svg) left center / contain no-repeat; }
-.light-top .brand { background-image: url(logo-mono.svg); }
+.brand { flex: none; display: block; width: 199px; height: 44px; overflow: hidden; text-indent: 100%; white-space: nowrap; background: url(logo-dark.svg?v=3) left center / contain no-repeat; }
+.light-top .brand { background-image: url(logo-mono.svg?v=3); }
 .studio header.top { padding-top: 12px; }
 @media (max-width: 900px) { header.top { padding-top: 12px; } }
-@media (max-width: 760px) { .brand { width: 283px; height: 34px; } }
-@media (max-width: 600px) { header.top, .studio header.top { padding-top: 8px; } .brand { width: 120px; height: 52px; background-image: url(logo-dark-stack.svg); } .light-top .brand { background-image: url(logo-mono-stack.svg); } }
-/* Red ground: white stripes, so the blower does not melt into it. */
-.w-about .brand, .p-valentine:not([data-theme]) .brand, .p-valentine[data-theme="rose"] .brand, .p-valentine[data-theme="peach"][data-scene="yes"] .brand { background-image: url(logo-red.svg); }
-@media (max-width: 600px) { .w-about .brand, .p-valentine:not([data-theme]) .brand, .p-valentine[data-theme="rose"] .brand, .p-valentine[data-theme="peach"][data-scene="yes"] .brand { background-image: url(logo-red-stack.svg); } }
+@media (max-width: 760px) { .brand { width: 154px; height: 34px; } }
+@media (max-width: 600px) { header.top, .studio header.top { padding-top: 8px; } .brand { width: 153px; height: 52px; background-image: url(logo-dark-stack.svg?v=3); } .light-top .brand { background-image: url(logo-mono-stack.svg?v=3); } }
+/* Narrow phones: the French and Spanish menus need the room. */
+@media (max-width: 374px) { .brand { width: 141px; height: 48px; } }
+@media (max-width: 359px) { .brand { width: 120px; height: 41px; } }
 .site-nav { display: flex; gap: 18px; font-size: .95rem; }
 .site-nav a { color: var(--ink-soft); text-decoration: none; padding: 9px 0; }
 .lang { position: relative; border: 0; }

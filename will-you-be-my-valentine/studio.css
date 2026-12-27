@@ -160,8 +160,8 @@
 .long-title .v-q, .long-title .e-q textarea { font-size: clamp(2.6rem, 4.7vw, 4.7rem); }
 @media (max-width: 900px) { .long-title h1 { font-size: clamp(2.2rem, 9.4vw, 4.4rem); max-width: 14ch; } .long-title .acts b { font-size: 0; } .long-title .acts { grid-template-columns: repeat(3, auto); } .long-title .acts button { padding: 10px; } .long-title .acts b::after { font-size: 1rem; } .long-title .v-q, .long-title .e-q textarea { font-size: clamp(2.2rem, 11vw, 4.6rem); } .long-title .nos b { padding: 0 6px; font-size: .95rem; } }
 
-.studio[data-theme="peach"][data-scene]:not([data-scene="yes"]) .brand { background-image: url(../assets/logo-mono.svg); }
-@media (max-width: 600px) { .studio[data-theme="peach"][data-scene]:not([data-scene="yes"]) .brand { background-image: url(../assets/logo-mono-stack.svg); } }
+.studio[data-theme="peach"][data-scene]:not([data-scene="yes"]) .brand { background-image: url(../assets/logo-mono.svg?v=3); }
+@media (max-width: 600px) { .studio[data-theme="peach"][data-scene]:not([data-scene="yes"]) .brand { background-image: url(../assets/logo-mono-stack.svg?v=3); } }
 @media (max-width: 1000px) and (min-width: 901px) { .long-title .nos b { padding: 0 8px !important; font-size: .9rem; } .long-title .play { padding: 0 10px; } .long-title .go { padding: 0 14px; } }
 /* A long German word must not push the page wider than a small phone. */
 .long-title .more h2 { hyphens: auto; overflow-wrap: anywhere; }

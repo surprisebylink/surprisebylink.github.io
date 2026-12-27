@@ -34,14 +34,22 @@
       var v = view.getBoundingClientRect().top, a = document.querySelector('header.top').offsetHeight + 6, b = $('hello').querySelector('h1').getBoundingClientRect().top - v - 14;
       return { box: BOX, top: a / H, low: 1 - Math.max(b, a + 60) / H, left: 0 };
     }
-    var low = tall() ? clamp(($('hello').offsetHeight + 24) / H, .3, .68) : 0;
-    return { box: BOX, low: low, left: tall() ? 0 : .45, low2: tall() ? .3 : .34, left2: 0 };
+    var low = tall() ? clamp(($('hello').offsetHeight + 24) / H, .3, .84) : 0, box = BOX;
+    if (tall()) { /* more ground above the word until it clears the logo; on short phones that also makes the word smaller */
+      var b = document.querySelector('.brand'), need = b.offsetTop + b.offsetHeight + 10, room = H * (1 - low), more = 0, per;
+      do {
+        box = [BOX[0], BOX[1] - more, BOX[2], BOX[3]];
+        per = Math.min(W / ((BOX[2] - BOX[0]) * 1.1 + 8), room / ((BOX[3] - box[1]) * 1.1 + 8));
+        more += 2;
+      } while (more < 300 && room / 2 + (BOX[1] - (box[1] + BOX[3]) / 2) * per < need);
+    }
+    return { box: box, low: low, left: tall() ? 0 : .45, low2: tall() ? .3 : .34, left2: 0 };
   }
   /* Same sums as the camera in trail3d.js, so the pen line and the 3D line lie on top of each other. */
   function lens() {
-    var f = frame(), up = f.top || 0, a = W / H, w = (BOX[2] - BOX[0]) * 1.1 + 8, h = (BOX[3] - BOX[1]) * 1.1 + 8;
+    var f = frame(), up = f.top || 0, a = W / H, o = f.box, w = (o[2] - o[0]) * 1.1 + 8, h = (o[3] - o[1]) * 1.1 + 8;
     var d = Math.max(w / (2 * TAN * a * (1 - f.left)), h / (2 * TAN * (1 - f.low - up)));
-    return { k: 2 * d * TAN / H, x: -d * TAN * a * f.left, z: d * TAN * (f.low - up), d: d };
+    return { k: 2 * d * TAN / H, x: -d * TAN * a * f.left, z: (o[1] + o[3]) / 2 + d * TAN * (f.low - up), d: d };
   }
   function measure() {
     var w = view.clientWidth, h = root.classList.contains('is-still') ? innerHeight : view.clientHeight, r = Math.min(devicePixelRatio || 1, 2);
@@ -86,8 +94,9 @@
   function show() {
     if (!trail || written < 1 || live) return;
     trail.setStrokes(strokes);
-    var o = frame(); o.turns = TURNS; o.tell = words; trail.story(o);
     root.classList.add('is-live');
+    if (tall()) measure();
+    var o = frame(); o.turns = TURNS; o.tell = words; trail.story(o);
     setTimeout(function () { if (!trail) return; live = true; if (!holding) ctx.clearRect(0, 0, W, H); }, 820);
     read();
   }
