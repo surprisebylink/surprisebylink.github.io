@@ -1,0 +1,16 @@
+/* The cake look of the valentine page. Loaded only there, after look.css. */
+.p-sweet { --deep: #4a0d18; --pop: #ffd3c4; --pop-ink: #4a0d18; --soft: #f6d2cc; --on: #fff; }
+.p-sweet .stage[data-scene="dessert"] .pill, .p-sweet .stage[data-scene="dessert"] #hud button { background: rgb(74 13 24 / .74); }
+.p-sweet .stage[data-scene="dessert"] #hud button:hover { background: rgb(74 13 24 / .94); }
+.p-sweet .stage[data-scene="dessert"] .bar { background: rgb(74 13 24 / .4); }
+.p-sweet .stage[data-scene="dessert"] #intro::before { inset: 0 0 58%; background: linear-gradient(rgb(60 12 40 / .55), rgb(60 12 40 / 0)); }
+/* A phone on its side: words, buttons and note on the left, the skier or the cake on the right. */
+@media (orientation: landscape) and (max-height: 560px) {
+  .p-sweet.is-recipient .stage[data-scene="dessert"] #intro { align-items: flex-start; text-align: left; padding: 30px 52% 76px 28px; }
+  .p-sweet.is-recipient .stage[data-scene="dessert"] #intro::before { inset: 0 40% 0 0; background: linear-gradient(90deg, rgb(60 12 40 / .62), rgb(60 12 40 / 0)); }
+  .p-sweet.is-recipient .stage[data-scene="dessert"] #intro h2 { font-size: clamp(1.9rem, 5vw, 2.9rem); }
+  .p-sweet.is-recipient .stage[data-scene="dessert"] #end { left: 20px; bottom: auto; top: calc(50% - 26px); translate: 0 -50%; width: calc(48% - 20px); max-height: calc(100% - 84px); overflow: auto; padding: 14px 18px 10px; }
+  .p-sweet.is-recipient .stage[data-scene="dessert"] #end.is-off { translate: 0 calc(-50% + 40px); }
+  .p-sweet.is-recipient .stage[data-scene="dessert"] #end-note { font-size: 1.35rem; }
+  .p-sweet.is-recipient .stage[data-scene="dessert"] ~ .own-link, .p-sweet.is-recipient .stage[data-scene="dessert"] .own-link { left: 28px; right: auto; text-align: left; }
+}

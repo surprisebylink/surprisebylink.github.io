@@ -23,9 +23,11 @@
     { id: 'snow', name: 'Snowy dusk', what: 'hearts', sky: 'linear-gradient(#5a2a80, #a86bb5)', line: '#fff3c4' },
     { id: 'sea', name: 'Lantern sea', what: 'stars', sky: 'linear-gradient(#073a5a, #0c6a80)', line: '#e9fff2' },
     { id: 'sky', name: 'Above the clouds', what: 'stars', sky: 'linear-gradient(#b9d6f7, #fff0e4)', line: '#e01f45' },
-    { id: 'cake', name: 'Birthday cake', what: 'stars', sky: 'linear-gradient(#3a2f86, #c0356f)', line: '#fff8df', only: true }
+    { id: 'cake', name: 'Birthday cake', what: 'stars', sky: 'linear-gradient(#3a2f86, #c0356f)', line: '#fff8df', only: true },
+    /* Its own engine and models, loaded only when somebody picks it. flat: the cake from above, for the still version; meet: shown until the engine is there. */
+    { id: 'dessert', name: 'Raspberry cake', what: 'hearts', sky: '#8f2329', line: '#d3142b', only: true, engine: 'sweet3d.min.js', data: 'sweet.bin', sound: 'sweet-sound.m4a', flat: 'sweet-flat.webp', meet: 'sweet-meet.webp' }
   ];
-  if (X.scenes) SCENES.forEach(function (s, i) { s.name = X.scenes[i]; });
+  if (X.scenes) SCENES.forEach(function (s, i) { s.name = X.scenes[i] || s.name; });
   /* A page can choose its own scenes with data-scenes. Links open with any scene. */
   var OFFER = document.body.dataset.scenes ? document.body.dataset.scenes.split(' ').map(function (id) { return SCENES.find(function (s) { return s.id === id; }); }) : SCENES.filter(function (s) { return !s.only; });
   var COLORS = ['#e2203c', '#ff8a1f', '#1f9d6b', '#1f6fe0', '#7a45d6', '#22253f'];
@@ -33,6 +35,7 @@
 
   var body = document.body, stage = $('stage'), pad = $('pad'), ctx = pad.getContext('2d');
   var state = { s: body.dataset.scene || 'snow', c: +body.dataset.color || 0, t: '', m: '', f: '' };
+  var kind, job = 0; // which engine runs, and which load is the latest
   var strokes = [], example = true, current = null, trail = null, playing = false, recipient = false, seconds = 0, ready = false;
   var W = 1, H = 1, brought = null;
 
@@ -42,9 +45,9 @@
 
   /* ---------- Sound: a few soft notes made on the spot ---------- */
   var audio = null, muted = false, step = 0, SCALE = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24];
-  function wake() { if (T) { T.wake(); return; } if (audio || muted) return; try { audio = new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch (e) { audio = null; } }
+  function wake() { if (T) { T.wake(); return; } if (!audio && !muted) try { audio = new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch (e) { audio = null; } if (audio && trail && trail.wake) { trail.hush(muted); trail.wake(audio); } }
   function note(n, when, long, loud) {
-    if (!audio || muted) return;
+    if (!audio || muted || (trail && trail.heard && trail.heard())) return;
     var t = audio.currentTime + (when || 0), o = audio.createOscillator(), o2 = audio.createOscillator(), g = audio.createGain();
     o.type = 'sine'; o2.type = 'triangle';
     o.frequency.value = 392 * Math.pow(2, n / 12); o2.frequency.value = o.frequency.value * 2;
@@ -82,7 +85,8 @@
     ctx.lineCap = ctx.lineJoin = 'round';
     ctx.strokeStyle = scene().line;
     var k = unit(), ox = 0, oz = 0;
-    if (!trail) {
+    if (!trail && scene().flat) { if (!recipient || playing) cake(); }
+    else if (!trail) {
       if (recipient && !playing) return;
       if (playing && strokes.length) {
         var b = S.box(strokes), low = $('end').hidden ? 0 : $('end').offsetHeight + 60;
@@ -99,6 +103,29 @@
       line(current, k, ox, oz);
       ctx.shadowBlur = 0;
     }
+  }
+
+  /* The still version of the cake: a picture from above, the words laid into the sugar with a brush. */
+  var pictures = {};
+  function picture(name) {
+    var p = pictures[name];
+    if (!p) { p = pictures[name] = new Image(); p.onload = function () { if (!trail) paint(); }; p.src = here + name; }
+    return p.complete && p.naturalWidth ? p : null;
+  }
+  function cake() {
+    var s = scene(), img = picture(s.flat), k = unit(), ox = 0, oz = 0, low = 0, r = 46 + 7;
+    if (strokes.length) strokes.forEach(function (l) { l.forEach(function (p) { r = Math.max(r, Math.hypot(p[0], p[1]) + 7); }); });
+    if (playing && strokes.length) {
+      var b = S.box(strokes); low = $('end').hidden ? 0 : $('end').offsetHeight + 60;
+      ox = (b[0] + b[2]) / 2; oz = (b[1] + b[3]) / 2; r = Math.max(24, Math.hypot(b[2] - b[0], b[3] - b[1]) / 2 + 7);
+      k = Math.max(r * 2.04 / W, r * 2.1 / (H - low)); oz += low / 2 * k;
+    }
+    /* In the picture the cake has a radius of .2 of the width and sits in the middle. */
+    if (img) { var w = r / k / .2; ctx.drawImage(img, W / 2 - w / 2, H / 2 - low / 2 - w / 2, w, w); }
+    var wide = Math.min(2.3, r / 23) / k, lay = function (color, much, dx, dy) { ctx.strokeStyle = color; ctx.lineWidth = wide * much; strokes.forEach(function (l) { line(l, k, ox - dx * k, oz - dy * k); }); };
+    ctx.shadowColor = 'rgb(90 60 90 / .5)'; ctx.shadowBlur = wide * .5; ctx.shadowOffsetX = wide * .25; ctx.shadowOffsetY = wide * .3; lay('#efe2de', 1.75, 0, 0);
+    ctx.shadowColor = 'transparent'; lay('#fbf3ef', 1.45, -wide * .06, -wide * .08); lay('#7c0717', 1, 0, 0); lay('#cf1a2c', .8, wide * .05, wide * .06); lay('rgb(255 190 180 / .55)', .1, wide * .24, wide * .25);
+    ctx.strokeStyle = s.line;
   }
 
   /* The still version of the candles. */
@@ -185,7 +212,10 @@
       hud(false);
       /* The words wait at the bottom, so the camera knows how much room to leave. */
       $('end').hidden = false; $('end').classList.add('is-off');
-      trail.inset(Math.min(.5, ($('end').offsetHeight + 40) / stage.clientHeight));
+      if (kind !== 'sweet3d.min.js') trail.inset(Math.min(.5, ($('end').offsetHeight + 40) / stage.clientHeight));
+      /* On the cake: exactly the part the note covers, or the left half on a phone held sideways. */
+      else if (recipient && matchMedia('(orientation: landscape) and (max-height: 560px)').matches) trail.inset(0, .5);
+      else trail.inset(Math.min(.62, ($('end').offsetHeight + (recipient ? 64 : 18) + 12) / stage.clientHeight));
       if (T) T.light(); else [0, 4, 7, 12, 16, 19].forEach(function (n, i) { note(n, .5 + i * .28, 1.8, .06); });
     },
     wish: function () {
@@ -217,6 +247,7 @@
 
   function ride() {
     if (!strokes.length) return;
+    if (typing) { clearTimeout(typing); typing = 0; if (trail && kind) changed(); }
     calm();
     playing = true; step = 0;
     fill();
@@ -263,7 +294,7 @@
     muted = !muted;
     this.setAttribute('aria-pressed', muted);
     this.textContent = muted ? X.soundOff : X.soundOn;
-    if (T) T.mute(muted); else if (!muted) wake();
+    if (T) T.mute(muted); else { if (!muted) wake(); if (trail && trail.hush) trail.hush(muted); }
   });
 
   /* Touch: slide from where the finger lands. Mouse: position on the stage. Keys: left and right. */
@@ -309,7 +340,8 @@
     stage.dataset.scene = state.s;
     stage.style.background = scene().sky;
     $('pick-icon').textContent = T ? '\u266a' : scene().what === 'hearts' ? '\u2665' : '\u2605';
-    if (trail) trail.setScene(state.s);
+    if (job && kind !== scene().engine) load(); else if (trail && !kind) trail.setScene(state.s);
+    if (scene().meet && recipient && !trail) stage.style.background = scene().sky + ' url(' + here + scene().meet + ') center / cover';
     paint();
   }
 
@@ -323,12 +355,13 @@
     $('copy-status').textContent = '';
   }
 
+  var typing = 0;
   function typed(text) {
     var a = area();
     example = false;
     strokes = S.write(text, a[0] * .82, a[1] * .58);
     $('type-note').textContent = S.can(text) ? '' : X.letters;
-    changed();
+    if (trail && kind) { clearTimeout(typing); typing = setTimeout(changed, 140); sync(); } else changed();
   }
 
   function maker() {
@@ -400,20 +433,30 @@
     $('intro-line').textContent = X.openLine;
     paint();
   }
+  /* Two engines: the four older places share one, the cake has its own. Only the one that is needed is loaded. */
+  var scripts = {}, words = ['btn-start', 'btn-ride', 'intro-line'].map(function (id) { return [id, $(id).textContent]; });
+  function script(file) {
+    return scripts[file] = scripts[file] || new Promise(function (ok, no) { var s = document.createElement('script'); s.src = here + file; s.onload = ok; s.onerror = function () { scripts[file] = null; no(); }; document.head.appendChild(s); });
+  }
   function load() {
     if (M.reduce || !window.WebGLRenderingContext) { flat(); return; }
-    var s = document.createElement('script');
-    s.src = here + 'trail3d.min.js';
-    s.onerror = flat;
-    s.onload = function () {
-      try { trail = window.Trail3D.create(stage, { scene: state.s, coat: COLORS[state.c], tune: T && T.score, candles: !!T }); } catch (e) { flat(); return; }
+    var s = scene(), mine = ++job;
+    if (trail) { trail.destroy(); trail = window.__trail = null; stage.classList.remove('has-3d'); paint(); }
+    kind = s.engine;
+    var ready = s.engine ? Promise.all([script(s.engine), fetchOnce(s.data)]).then(function (r) { return r[1]; }) : script('trail3d.min.js');
+    ready.then(function (models) {
+      if (mine !== job) return;
+      trail = s.engine ? window.Sweet3D.create(stage, { coat: COLORS[state.c], models: models, voice: here + s.sound, slow: function () { trail.destroy(); flat(); if (playing) ride(); } })
+        : window.Trail3D.create(stage, { scene: state.s, coat: COLORS[state.c], tune: T && T.score, candles: !!T });
+      if (stage.classList.contains('is-flat')) { stage.classList.remove('is-flat'); words.forEach(function (w) { $(w[0]).textContent = w[1]; }); }
       stage.classList.add('has-3d');
       window.__trail = trail;
       $('btn-start').disabled = false;
       if (recipient) { trail.setStrokes(strokes); trail.wait(); } else { changed(true); trail.write(); }
       paint();
-    };
-    document.head.appendChild(s);
+    }).catch(function () { if (mine === job) flat(); });
   }
+  var parts = {};
+  function fetchOnce(file) { return parts[file] = parts[file] || script(scene().engine).then(function () { return window.Sweet3D.load(here + file); }); }
   if (document.readyState === 'complete') load(); else window.addEventListener('load', load);
 })();
