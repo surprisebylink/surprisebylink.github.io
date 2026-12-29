@@ -213,7 +213,9 @@ window.CutFlat = function (cv) {
   function ez(x) { x = cl(x); return x * x * (3 - 2 * x); }
   function str(x) { return typeof x === 'string' ? x : ''; }
   var phone = Math.min(screen.width, screen.height) < 600, BUDGET = phone ? [2.3e6, 1.3e6, .7e6] : [3.2e6, 1.6e6, .8e6]; if ((navigator.deviceMemory && navigator.deviceMemory < 4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4)) level = 1;
-  function size(force) { var c = flat ? fx : cv, w = stage.clientWidth, h = stage.clientHeight; if (!w || !h || !R) return; var d = Math.min(devicePixelRatio || 1, 3, Math.sqrt((flat ? 2.4e6 : BUDGET[level]) / (w * h))); if (!force && w === W && h === H && d === D) return; W = w; H = h; D = d; R.size(w, h, d); void c; }
+  /* Cutting has to keep up with the hand. Once there is only something to look at, it may be one step sharper. */
+  function sharp() { return phase === 'read' || phase === 'end' || phase === 'done' ? Math.max(0, level - 1) : level; }
+  function size(force) { var c = flat ? fx : cv, w = stage.clientWidth, h = stage.clientHeight; if (!w || !h || !R) return; var d = Math.min(devicePixelRatio || 1, 3, Math.sqrt((flat ? 2.4e6 : BUDGET[sharp()]) / (w * h))); if (!force && w === W && h === H && d === D) return; W = w; H = h; D = d; R.size(w, h, d); void c; }
 
   /* ---------- The sheet: one picture of what is paper and what is hole ---------- */
   var SZ = phone || level ? 1536 : 2048, mask = document.createElement('canvas'), letters = null, letterKey = '', done = 0, own = [];
