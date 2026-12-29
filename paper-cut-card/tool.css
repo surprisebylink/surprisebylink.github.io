@@ -1,0 +1,31 @@
+/* A folded sheet, a pair of scissors, a window */
+@font-face { font-family: "Cut Letters"; src: url("cut-letters.woff2") format("woff2"); font-display: swap; }
+.p-cut { --deep: #5a0d14; --pop: #ffe3b0; --pop-ink: #3d0a0e; --soft: #f3d9cd; }
+.p-cut .fill { --act: #b3121c; }
+.p-cut .stage.view { --stage: #efe5d2; --say: #3d0a0e; background: #efe5d2; }
+.p-cut .view .art { touch-action: none; opacity: 0; transition: opacity .5s; } .p-cut .view.is-in .art { opacity: 1; }
+.p-cut:not(.is-recipient):not([data-step="send"]) .view .art { touch-action: pan-y; }
+.p-cut .view .over { display: none; } .p-cut .view.is-flat .over { display: block; } .p-cut .view.is-flat #art { opacity: 0; pointer-events: none; }
+.p-cut .view::before { content: ""; position: absolute; left: 50%; top: 50%; width: 74px; height: 128px; translate: -50% -50%; background: #cf141f; clip-path: polygon(50% 100%, 0 6%, 100% 6%); filter: drop-shadow(0 6px 8px rgb(80 40 10 / .3)); }
+.p-cut .view.is-in::before { content: none; }
+
+/* What is said sits on strips of paper, so neither the lattice nor the cloth gets into the letters. */
+.p-cut .view .say { left: 0; right: 0; top: 24px; padding: 0 16px; font: 700 clamp(1.14rem, min(5.3cqw, 3.2cqh), 1.75rem)/1.66 var(--font-ui); letter-spacing: -.022em; opacity: 0; transition: opacity .24s; text-wrap: balance; }
+.p-cut .view .say.is-on { opacity: 1; }
+.p-cut .view .say span { padding: .2em .56em .25em; background: #fffaf0; color: #3d0a0e; box-shadow: 0 2px 5px rgb(80 40 10 / .20); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.p-cut .view .say br + span { background: #a90f19; color: #fff6e6; }
+.p-cut.is-recipient .view .say { top: max(66px, 8.5cqh); }
+.p-cut .view[data-paper="blue"] .say br + span { background: #1d3f9e; }
+.p-cut .view .mute { top: 14px; right: 14px; background: #3d0a0e; color: #fff6e6; }
+.p-cut .view .help, .p-cut .view .end { bottom: 24px; } .p-cut .view .end { left: 14px; right: 14px; }
+.p-cut .view .btn { background: #a90f19; color: #fff6e6; box-shadow: 0 5px 14px rgb(80 30 10 / .28); } .p-cut .view .btn.quiet { background: #fffaf0; color: #3d0a0e; }
+.p-cut .view #open-up { position: absolute; z-index: 5; left: 50%; bottom: 24px; translate: -50% 0; white-space: nowrap; }
+.p-cut .view .btn:focus-visible, .p-cut .view .mute:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 7px #2447d8; }
+.p-cut.is-recipient:has(#open-up:not([hidden])) .own-link { display: none; }
+
+.p-cut .lines { --line: #f3c9bd; --line-bg: #a90f19; --line-on: #fff6e6; }
+.p-cut .m-left { min-height: 1.5em; } .p-cut .m-left.is-full { color: #9a2c12; font-weight: 700; }
+.sw-red { background: #cf141f; } .sw-rose { background: #e0336b; } .sw-blue { background: #1d3f9e; } .sw-green { background: #0f7a55; }
+.p-cut .named i:is(.sw-goat, .sw-dove, .sw-snow, .sw-garden) { width: 60px; height: 60px; border-radius: 8px; background: #f5ecda center / cover; } .sw-goat { background-image: url("art/goat.webp") !important; } .sw-dove { background-image: url("art/dove.webp") !important; } .sw-snow { background-image: url("art/snow.webp") !important; } .sw-garden { background-image: url("art/garden.webp") !important; }
+@container (max-height: 480px) { .p-cut .view .help, .p-cut .view .end, .p-cut .view #open-up { bottom: 14px; } .p-cut.is-recipient .view .say { top: 62px; left: 0; right: auto; width: 32%; padding: 0 0 0 14px; font-size: 1.02rem; text-align: left; } .p-cut .view .end { left: auto; right: 14px; width: 210px; flex-direction: column; } .p-cut .view .help, .p-cut .view #open-up { left: auto; right: 14px; translate: none; } }
+@container (max-width: 420px) { .p-cut .view .end .btn { min-height: 48px; padding: 0 17px; font-size: 1rem; } }
