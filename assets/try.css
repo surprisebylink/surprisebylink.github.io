@@ -1,0 +1,53 @@
+/* "Try it first": the button on the big picture, the still while the page loads, and the try-out itself (full screen on phones). */
+.try-still { position: absolute; inset: 0; } .try-still img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.is-recipient .try-still { display: none; }
+.view .wait { transition: opacity .55s ease; } .view .wait.off { opacity: 0; pointer-events: none; }
+.has-try:not(.is-recipient, .is-trying) .view .wait p { display: none; }
+.view .try-still + p { position: relative; }
+
+.view .try-start { position: absolute; z-index: 5; left: 50%; bottom: 34px; translate: -50% 0; display: grid; justify-items: center; gap: 3px; min-height: 76px; padding: 12px 38px 13px; white-space: nowrap; }
+.studio .view .btn.try-start { font-size: 1.7rem; line-height: 1.05; }
+.view .try-start small { font: 600 .98rem/1.2 var(--font-ui); letter-spacing: 0; }
+.view .try-start::before { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 3px solid #fff8e8; opacity: 0; pointer-events: none; animation: try-ring 2.8s ease-out 1.2s infinite; }
+@keyframes try-ring { 0% { transform: scale(1); opacity: .85; } 55%, 100% { transform: scale(1.16, 1.42); opacity: 0; } }
+/* once they are writing, the picture shows their own words: the button steps aside into the corner */
+.has-try:not([data-step="people"]) .view .try-start { left: auto; right: 14px; bottom: auto; top: 14px; translate: none; min-height: 46px; padding: 0 20px; align-content: center; }
+.has-try.studio:not([data-step="people"]) .view .btn.try-start { font-size: 1.15rem; }
+.has-try:not([data-step="people"]) .view .try-start :is(small), .has-try:not([data-step="people"]) .view .try-start::before { display: none; }
+:is(.is-recipient, .is-trying, .no-try, [data-step="send"]) :is(.try-start, .try-top) { display: none !important; }
+
+.try-top { display: none; }
+.view .try-out { display: none; position: absolute; z-index: 5; top: 10px; left: 10px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: rgb(28 24 48 / .82); color: #fff; font: 600 .95rem var(--font-ui); cursor: pointer; }
+.is-trying .view .try-out { display: block; } .view .try-out:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+body.is-trying .view .mute { display: block; }
+.is-trying .view .art { touch-action: none !important; }
+
+.view .try-end { position: absolute; z-index: 6; left: 50%; bottom: 12px; translate: -50% 0; width: min(calc(100% - 20px), 25rem); padding: 14px 14px 15px; border-radius: 6px; background: #f8edd6; color: #3a2e36; box-shadow: 0 18px 50px rgb(12 8 26 / .6); text-align: center; animation: try-up .5s cubic-bezier(.2, 1.2, .35, 1) both; }
+.view .try-end[hidden] { display: none; }
+.view .try-end p { margin: 0 0 11px; font: 500 1.08rem/1.35 var(--font-ui); text-wrap: balance; }
+.view .try-end .btn { margin: 0 4px; }
+.is-tried .view :is(.help, .finger) { display: none; }
+@keyframes try-up { from { transform: translateY(40px); opacity: 0; } }
+
+@media (max-width: 900px) {
+  /* on a phone the picture is below the form, so the button also sits under the title */
+  .try-top { display: inline-flex; align-items: center; gap: 12px; min-height: 60px; margin: 16px 0 0; padding: 6px 24px 6px 7px; border: 0; border-radius: 999px; background: #a13d36; color: #fff6e4; font: 700 1.1rem/1.1 var(--font-ui); text-align: left; cursor: pointer; }
+  .try-top img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; } .try-top small { display: block; margin-top: 3px; font: 500 .92rem/1.2 var(--font-ui); } .try-top:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  html:has(.is-trying) { overflow: hidden; }
+  .is-trying .preview { position: relative; z-index: 60; }
+  .studio.wide.is-trying:not(.is-recipient) .preview .stage.view { position: fixed; inset: 0; z-index: 60; height: 100vh; height: 100dvh; min-height: 0; border-radius: 0; }
+  .is-trying .view .say { top: 64px !important; }
+}
+@media (prefers-reduced-motion: reduce) { .view .try-start::before, .view .try-end { animation: none; } .view .wait { transition: none; } }
+@media print { .try-top, .try-start { display: none !important; } }
+/* On a low laptop screen the picture is taller than the window: what has to be pressed stays above the edge of the window. */
+@media (min-width: 901px) {
+  .has-try:not(.is-recipient) .view :is(.try-start, .help, .try-end) { --under: max(0px, calc(100cqh - 100svh + 74px)); }
+  .has-try[data-step="people"]:not(.is-recipient) .view .try-start { bottom: calc(26px + var(--under)); }
+  .has-try:not(.is-recipient) .view .help { bottom: calc(14px + var(--under)); }
+  .has-try:not(.is-recipient) .view .try-end { bottom: calc(12px + var(--under)); }
+}
+/* wide enough: one row, so it takes less of the picture (story.js counts on this height) */
+@container (min-width: 640px) { .view .try-end:not([hidden]) { display: flex; align-items: center; justify-content: center; gap: 18px; width: max-content; max-width: calc(100% - 24px); padding: 12px 14px 14px 22px; } .view .try-end p { margin: 0; max-width: 19rem; text-align: left; } .view .try-end .btn { margin: 0; white-space: nowrap; } .view .try-end .btn + .btn { margin-left: -8px; } }
+/* a phone on its side: the panel keeps left, their words are on the right */
+@container (min-aspect-ratio: 5/4) and (max-height: 520px) { .view .try-end:not([hidden]) { display: block; left: 10px; bottom: 10px; translate: none; width: min(46cqw, 18.5rem); padding: 11px 8px 12px; } .view .try-end p { margin: 0 0 10px; text-align: center; font-size: 1rem; } .view .try-end .btn, .view .try-end .btn + .btn { margin: 0 1px; padding: 0 16px; } }

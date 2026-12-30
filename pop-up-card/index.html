@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="../assets/studio.css?v=3">
 <link rel="stylesheet" href="../assets/fill.css">
 <link rel="stylesheet" href="../assets/play.css">
+<link rel="stylesheet" href="../assets/try.css">
 <link rel="stylesheet" href="tool.css">
 <script type="application/ld+json">
 {
@@ -143,7 +144,7 @@
 </script>
 <script src="../assets/stats.js" defer></script>
 </head>
-<body class="studio has-fill wide p-story">
+<body class="studio has-fill wide p-story has-try">
 <a class="skip maker-only" href="#controls">Skip to the maker</a>
 
 <header class="top maker-only">
@@ -161,17 +162,19 @@
       <h1>Your story, as a pop-up book.</h1>
       <p class="notice" id="bad-link" hidden>That link looks incomplete, so it could not be opened. Ask the sender to copy it again, or make your own below.</p>
       <p class="lede">Pick a few places and write a line for each. They walk two paper people down the road, and every stop unfolds in front of them.</p>
+      <button type="button" class="try-top" id="try-top"><img src="flat/cafe-s.webp" width="48" height="48" alt=""><span>Try it first<small>About 15 seconds</small></span></button>
     </div>
 
     <section class="preview" aria-label="The pop-up book">
       <div class="sticky">
       <article class="stage view" id="stage" data-theme="story">
-        <canvas class="art" id="art" aria-hidden="true"></canvas><div class="wait" id="wait"><p>Unfolding the paper…</p></div><div class="flat" id="flat" hidden></div><i class="finger" id="finger" aria-hidden="true" hidden></i>
+        <canvas class="art" id="art" aria-hidden="true"></canvas><div class="wait" id="wait"><picture class="try-still"><source media="(max-width: 900px)" srcset="flat/still-tall.webp"><source media="(min-width: 1700px)" srcset="flat/still-big.webp"><img src="flat/still-wide.webp" width="1040" height="1000" alt="" fetchpriority="high"></picture><p>Unfolding the paper…</p></div><div class="flat" id="flat" hidden></div><i class="finger" id="finger" aria-hidden="true" hidden></i>
         <button type="button" class="mute" id="btn-mute" aria-pressed="false">Sound on</button>
         <p class="say" id="say" role="status"></p>
         <button type="button" class="btn help" id="help" hidden>Open the book</button>
         <div class="end" id="end" hidden><button type="button" class="btn" id="btn-back">Make one back</button><button type="button" class="btn quiet" id="btn-again">Walk it again</button><button type="button" class="report-link" id="btn-report" hidden>Report this card</button></div>
         <div class="report" id="report" role="dialog" aria-labelledby="report-say" hidden><p id="report-say" role="status"></p><button type="button" class="btn" id="btn-send-report">Report</button><button type="button" class="btn quiet" id="btn-no-report">Cancel</button></div>
+        <button type="button" class="btn try-start" id="try-start">Try it first<small>About 15 seconds</small></button><button type="button" class="try-out" id="try-out">Back to the form</button><div class="try-end" id="try-end" role="status" data-part="That was the first stop. Yours can have five, and a letter at the end." data-whole="That was the whole road. Yours says what you write." hidden><p id="try-say"></p><button type="button" class="btn" id="try-make">Make mine</button><button type="button" class="btn quiet" id="try-more">Keep walking</button></div>
         <div class="sr" id="plain" role="status"></div>
       </article>
       <p class="recipient-only own-link"><a href="./">Make your own</a></p>
@@ -287,7 +290,8 @@
 <script src="../assets/motion.js"></script>
 <script src="../assets/play.js"></script>
 <script src="../assets/hear.js"></script>
-<script src="tool.js"></script>
+<script src="../assets/try.js"></script>
+<script src="tool.js?v=2"></script>
 <script src="../assets/studio.js?v=3"></script>
 <script src="../assets/fill.js"></script>
 </body>

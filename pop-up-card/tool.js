@@ -169,7 +169,7 @@ window.ActsPhoto = (function () {
   var SAY = { cover: 'Open the book', walk: RM ? 'Go to the first stop' : 'Drag along the road. They will follow.', next: 'Keep walking', film: 'Pull the film down', why: { expired: 'The photos in this story have expired. The words are all here.', gone: 'The photos in this story are no longer available. The words are all here.', lost: 'The photos could not be loaded. The words are all here.' } }, DO = { cover: 'Open the book', walk: RM ? 'Next stop' : 'Walk for me', film: 'Pull it for me', read: 'See the whole road' };
 
   /* ---------- The road, or the picture book ---------- */
-  var G = null, making = null, flat = false, W = 0, H = 0, cv = $('art'), run = 0, live = false, shown = '', phase = '', walked = false, over = false, why = '', tier = 2;
+  var G = null, making = null, flat = false, W = 0, H = 0, cv = $('art'), run = 0, live = false, shown = '', phase = '', walked = false, over = false, why = '', tier = 2, trying = false, T = window.SurpriseTry;
   function guess() { var m = navigator.deviceMemory || 4, c = navigator.hardwareConcurrency || 4, touch = matchMedia('(pointer: coarse)').matches; return touch && (m <= 3 || c <= 4) ? 1 : 2; }
   function dpr() { return Math.min(window.devicePixelRatio || 1, tier > 1 ? 2 : tier ? 1.6 : 1.25); }
   function script(src) { return new Promise(function (ok, no) { var e = document.createElement('script'); e.src = src; e.onload = ok; e.onerror = no; document.head.appendChild(e); }); }
@@ -177,36 +177,37 @@ window.ActsPhoto = (function () {
   function boot() {
     if (making) return making; if (!canDo()) { goFlat(); return making = Promise.reject(new Error('no 3d')); } tier = guess();
     var fonts = document.fonts ? Promise.all(['Story Title', 'Story Text', 'Story Hand'].map(function (f) { return document.fonts.load('400 40px "' + f + '"').catch(function () {}); })) : Promise.resolve();
-    making = Promise.all([script('story3d.min.js?v=1'), fetch('art/art.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }), fonts]).then(function (a) { if (flat) throw new Error('late'); G = window.Story3D.create(cv, { art: a[1], base: 'art/', tier: tier, reduce: RM, on: heard, watch: slow }); size(true); return G; });
+    making = Promise.all([script('story3d.min.js?v=2'), fetch('art/art.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }), fonts]).then(function (a) { if (flat) throw new Error('late'); G = window.Story3D.create(cv, { art: a[1], base: 'art/', tier: tier, reduce: RM, on: heard, watch: slow }); size(true); return G; });
     making.catch(function () { goFlat(); }); return making;
   }
   function slow() { if (tier > 0) { tier--; G.tier(tier); size(true); } }
-  function size(force) { if (!G) return; var w = stage.clientWidth, h = stage.clientHeight; if (!w || !h || (!force && w === W && h === H)) return; W = w; H = h; G.foot = P && P.isRecipient ? 78 : 18; G.size(w, h, dpr()); }
+  function size(force) { if (!G) return; var w = stage.clientWidth, h = stage.clientHeight; if (!w || !h || (!force && w === W && h === H)) return; W = w; H = h; G.foot = trying ? (w >= 640 ? 100 : 158) + (window.innerWidth > 900 ? Math.max(0, h - window.innerHeight + 74) : 0) : P && P.isRecipient ? 78 : 18; G.lift = trying ? .26 : 0; /* trying it: room for the panel at the end */ G.size(w, h, dpr()); }
   window.addEventListener('resize', function () { size(); }); if (window.ResizeObserver) new ResizeObserver(function () { size(); }).observe(stage);
 
-  function wait(on) { $('wait').hidden = !on; }
+  var fade = 0; function wait(on) { var w = $('wait'); clearTimeout(fade); if (on || RM || !P || P.isRecipient || w.hidden) { w.classList.remove('off'); w.hidden = !on; return; } w.classList.add('off'); /* the still melts into the real thing */ fade = setTimeout(function () { w.hidden = true; }, 600); }
   /* builds the road for these words; mine tells whether something newer was asked for in the meantime */
   function lay(data, then) { var mine = ++run; if (flat) { book(data); return; } var t = setTimeout(function () { if (mine === run && !live) goFlat(); }, LATE); boot().then(function (g) { if (mine !== run) return; return g.set(data).then(function () { clearTimeout(t); if (mine !== run || flat) return; if (g.missing) { goFlat(); return; } live = true; wait(false); g.start(); then(g); }); }).catch(function () { clearTimeout(t); }); }
-  function words(s, imgs) { return { calm: !!(P && P.isRecipient), to: s.to, from: s.f, a: s.a, b: s.b, m: s.m || 'Your last words go here', stops: s.s.map(function (q) { return { n: q.n || 'Somewhere', t: q.t, sc: q.s, img: q.p ? imgs[q.p - 1] || null : null }; }) }; }
+  function words(s, imgs) { return { calm: !!(P && P.isRecipient || trying), to: s.to, from: s.f, a: s.a, b: s.b, m: s.m || 'Your last words go here', stops: s.s.map(function (q) { return { n: q.n || 'Somewhere', t: q.t, sc: q.s, img: q.p ? imgs[q.p - 1] || null : null }; }) }; }
 
   /* ---------- What the road tells us ---------- */
   function hint(t) { var e = $('say'); if (e.textContent === t) return; e.textContent = t; e.classList.remove('in'); if (t && !RM) { void e.offsetWidth; e.classList.add('in'); } }
   function button(t) { $('help').hidden = !t; if (t) $('help').textContent = t; }
   function read(t) { var p = document.createElement('p'); p.textContent = t; $('plain').appendChild(p); }
   var idle = 0; function finger(on) { $('finger').hidden = !on; }
+  function mine() { return P.isRecipient || trying || P.step() === 'send'; }
   function heard(e, d) {
-    if (SND && P && (P.isRecipient || P.step() === 'send')) SND.on(e, d); if (!P) return; var play = P.isRecipient || P.step() === 'send';
+    if (SND && P && mine()) SND.on(e, d); if (!P) return; var play = mine();
     if (e === 'say') { G.say(d.i); if (play) read('Stop ' + (d.i + 1) + ': ' + S.s[d.i].n + '. ' + S.s[d.i].t); } if (!play) return; stage.dataset.now = G.mode.is;
     if (e === 'open') { hint(''); button(''); } if (e === 'land' && d.k === 1) { hint(SAY.walk); button(DO.walk); walked = false; phase = 'walk'; finger(!RM); }
     if (e === 'step' && !walked && G.sNow() > 5) { walked = true; hint(''); finger(false); }
-    if (e === 'pop' && d.k) { hint(''); button(''); finger(false); } if (e === 'go') { button(DO.walk); idle = 0; phase = 'stop'; if (why && d.i === 0) { hint(SAY.why[why]); why = ''; } } if (e === 'leave') { G.hush(); hint(''); }
+    if (e === 'pop' && d.k) { hint(''); button(''); finger(false); } if (e === 'go') { button(DO.walk); idle = 0; phase = 'stop'; if (why && d.i === 0) { hint(SAY.why[why]); why = ''; } if (trying && d.i === 0) { /* one page is enough to see what it is */ button(''); clearTimeout(enough); enough = setTimeout(function () { if (trying && G.mode.is === 'stop') T.done(); }, RM ? 1600 : 3200); } } if (e === 'leave') { G.hush(); hint(''); if (trying) { clearTimeout(enough); T.hush(); } }
     if (e === 'camera') { button(''); hint(''); } if (e === 'film') { hint(SAY.film); button(DO.film); phase = 'film'; } if (e === 'frame' && d.i > 0) hint(''); if (e === 'rollend') { button(''); }
-    if (e === 'letter') { button(''); hint(''); phase = 'letter'; read((S.to ? 'Dear ' + S.to + ', ' : '') + S.m + (S.f ? ' Love, ' + S.f : '')); } if (e === 'read') { button(DO.read); phase = 'read'; } if (e === 'wide') { button(''); over = true; phase = 'wide'; setTimeout(function () { if (over && P.isRecipient) P.end(true); }, RM ? 0 : 1600); }
+    if (e === 'letter') { button(''); hint(''); phase = 'letter'; read((S.to ? 'Dear ' + S.to + ', ' : '') + S.m + (S.f ? ' Love, ' + S.f : '')); } if (e === 'read') { button(DO.read); phase = 'read'; } if (e === 'wide') { button(''); over = true; phase = 'wide'; setTimeout(function () { if (over && P.isRecipient) P.end(true); else if (over && trying) T.done(true); }, RM ? 0 : 1600); }
   }
   function press() { hear(); if (!G || !live) return; if (phase === 'read') G.wide(); else if (phase === 'letter') G.skipInk(); else { G.next(); if (G.mode.is === 'walk') { hint(''); finger(false); } } }
   $('help').addEventListener('click', press);
   function hear() { if (SND) SND.hear(); }
-  function playable() { return P && live && !flat && (P.isRecipient || P.step() === 'send'); }
+  function playable() { return P && live && !flat && mine(); }
 
   /* hands: one finger, a mouse, or the keyboard */
   function xy(e) { var r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; } var down = null;
@@ -214,19 +215,19 @@ window.ActsPhoto = (function () {
   cv.addEventListener('pointermove', function (e) { if (!live || (down !== null && e.pointerId !== down) || (down === null && e.pointerType !== 'mouse')) return; var p = xy(e); if (playable()) G.move(p[0], p[1]); });
   function up(e) { if (e.pointerId !== down) return; down = null; hear(); var p = xy(e); if (G) G.up(p[0], p[1]); } cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
   document.addEventListener('keydown', function (e) {
-    if (!playable() || !P.isRecipient || e.altKey || e.ctrlKey || e.metaKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return; var k = e.key, v = k === 'ArrowRight' || k === 'ArrowUp' ? 1 : k === 'ArrowLeft' || k === 'ArrowDown' ? -1 : 0; if (phase === 'film' && v) v = k === 'ArrowDown' || k === 'ArrowRight' ? 1 : -1;
+    if (!playable() || !(P.isRecipient || trying) || e.altKey || e.ctrlKey || e.metaKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return; var k = e.key, v = k === 'ArrowRight' || k === 'ArrowUp' ? 1 : k === 'ArrowLeft' || k === 'ArrowDown' ? -1 : 0; if (phase === 'film' && v) v = k === 'ArrowDown' || k === 'ArrowRight' ? 1 : -1;
     if (v) { e.preventDefault(); hear(); G.nudge(v); } else if ((k === ' ' || k === 'Enter') && e.target.tagName !== 'BUTTON' && e.target.tagName !== 'A') { e.preventDefault(); press(); }
   });
   /* small things that follow the clock: the finger that shows the way, the slide of the film, a reminder when nothing happens */
   setInterval(function () {
     if (!live || !G || !P || !P.seen || document.hidden) return; var is = G.mode.is, F = G.debug.film(); if (SND) SND.slide(is === 'film' && F ? Math.min(.55, Math.abs(F.v) * .06 + (F.held ? .12 * Math.min(1, F.wave) : 0)) : 0);
     if (!$('finger').hidden) { var p = G.screenOf(G.sNow() + .3), q = G.screenOf(G.sNow() + 2.6), f = $('finger').style; f.setProperty('--x', p[0] + 'px'); f.setProperty('--y', p[1] + 'px'); f.setProperty('--dx', q[0] - p[0] + 'px'); f.setProperty('--dy', q[1] - p[1] + 'px'); }
-    if (is === 'stop' && phase === 'stop' && down === null) { idle += .1; if (idle > 5 && !$('say').textContent) hint(SAY.next); }
+    if (is === 'stop' && phase === 'stop' && down === null) { idle += .1; if (idle > 5 && !$('say').textContent && !(trying && !$('try-end').hidden)) hint(SAY.next); }
     if (G.lost()) goFlat();
   }, 100);
 
   /* ---------- The picture book, for devices without 3D ---------- */
-  function goFlat() { if (flat) return; flat = true; live = false; run++; wait(false); stage.classList.add('is-flat'); $('flat').hidden = false; finger(false); hint(''); button(''); if (G) { G.live = false; } if (S) book(words(S, imgs)); }
+  function goFlat() { if (flat) return; flat = true; document.body.classList.add('no-try'); if (trying) T.stop(); live = false; run++; wait(false); stage.classList.add('is-flat'); $('flat').hidden = false; finger(false); hint(''); button(''); if (G) { G.live = false; } if (S) book(words(S, imgs)); }
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; }
   function book(d) {
     var b = $('flat'); if (b.contains($('end'))) stage.append($('end')); /* The buttons sit inside the book: take them out before it is emptied. */
@@ -296,6 +297,17 @@ window.ActsPhoto = (function () {
   /* ---------- The form, the link, opening a link ---------- */
   function restart() { over = false; walked = false; phase = ''; P.end(false); finger(false); $('plain').textContent = ''; if (SND) SND.stop(); if (!flat) { wait(!live); hint(''); button(''); } lay(words(S, imgs), function (g) { hint(SAY.cover); button(DO.cover); phase = 'cover'; stage.dataset.now = 'cover'; size(); }); }
   var bones = '', wordsNow = '', timer = 0;
+  /* ---------- Try it first: the road with the words that are in the form now, from the cover to the first page ---------- */
+  var enough = 0;
+  document.addEventListener('try:start', function () {
+    if (flat) { T.stop(); return; } hear(); clearTimeout(timer); trying = true; over = walked = false; phase = ''; finger(false); hint(''); button(''); $('plain').textContent = ''; wait(!live); size(true);
+    var d = words(S, imgs); d.to = d.to || 'Sam'; d.from = d.from || 'Alex'; lay(d, function (g) { size(true); phase = 'cover'; stage.dataset.now = 'cover'; setTimeout(function () { if (trying && phase === 'cover') g.next(); }, RM ? 0 : 900); });
+  });
+  document.addEventListener('try:more', function () { button(DO.walk); if (G) { idle = 0; hint(SAY.next); } $('help').focus({ preventScroll: true }); });
+  document.addEventListener('try:stop', function () {
+    trying = over = false; clearTimeout(enough); phase = ''; finger(false); hint(''); button(''); $('plain').textContent = ''; if (SND) SND.stop(); bones = wordsNow = ''; size(true);
+    if (flat || P.isRecipient) return; if (G) G.hush(); if (P.step() !== 'send') preview(S, P.step());
+  });
   function preview(s, st) {
     var d = words(s, imgs), i = st === 'places' ? tab : st === 'letter' ? s.s.length - 1 : -1, b = JSON.stringify([s.a, s.b, s.s.map(function (q) { return q.s; }), used().map(function (p) { return [p.stop, p.url]; }), st === 'people' ? [s.to, s.f] : 0]), w = JSON.stringify([st, i, s.s, s.m, s.to, s.f]); if (w === wordsNow && b === bones) return; var same = b === bones && live, turned = !same || JSON.parse(wordsNow || '[0,-9]')[1] !== i; bones = b; wordsNow = w; clearTimeout(timer);
     timer = setTimeout(function () { if (flat) { book(d); return; } function look(g) { g.peek(i, i >= 0 && turned && !RM, turned); if (st === 'letter') g.showLetter(); else if (i >= 0) g.say(i); else g.hush(); } if (same) { G.words(d); look(G); } else lay(d, look); }, live ? 180 : 0);
@@ -314,7 +326,7 @@ window.ActsPhoto = (function () {
       if (P && !P.isRecipient && used().length && !s.p && document.body.dataset.step) return ['places', !$('f-ok').checked ? 'Tick the box under your photo' : trouble ? 'Your photos are not stored yet' : 'Storing your photos…']; return null;
     },
     show: function (s, st) {
-      S = s; $('btn-report').hidden = !(P.isRecipient && s.p) || hidden; bones = P.isRecipient ? '' : bones;
+      if (trying) { S = s; T.stop(); } S = s; $('btn-report').hidden = !(P.isRecipient && s.p) || hidden; bones = P.isRecipient ? '' : bones;
       if (P.isRecipient) { clearTimeout(timer); why = ''; if (!s.p || hidden) { imgs = []; restart(); return; } if (packed && packed.k === s.p.k) { imgs = used().map(function (p) { return p.img; }); restart(); return; } imgs = []; if (!flat) wait(true); boot().catch(function () {}); var mine = s; window.ActsPhoto.open(s.p).then(function (l) { if (S !== mine) return; imgs = hidden ? [] : l.imgs; why = l.imgs.length ? '' : l.why; if (!imgs.length) $('btn-report').hidden = true; restart(); }); return; }
       imgs = used().map(function (p) { return p.img; }); if (st === 'send') { var k = JSON.stringify([s.s, s.a, s.b, s.to, s.f, s.m]); if (k === wordsNow) return; wordsNow = k; bones = ''; clearTimeout(timer); restart(); return; } if (SND) SND.stop(); if (G) { finger(false); hint(''); button(''); } preview(s, st);
     }
@@ -322,5 +334,5 @@ window.ActsPhoto = (function () {
   SND = window.StorySound(P, !!con.saveData); document.addEventListener('fill:step', function (e) { if (e.detail.name === 'send') pack(); if (e.detail.name === 'places') room(); kept(); }); $('f-ok').addEventListener('change', function () { if (P.step() === 'send') pack(); });
   $('btn-need').addEventListener('click', function () { var m = /stop (\d)/.exec(this.textContent); if (m) tabs(+m[1] - 1); });
   tabs(); thumbs(); P.start();
-  window.__story = { get g() { return G; }, get flat() { return flat; }, get live() { return live; }, get phase() { return phase; }, get over() { return over; }, get tier() { return tier; }, get imgs() { return imgs.length; }, get why() { return why; }, get packed() { return packed; }, get sound() { return SND; }, goFlat: goFlat, get count() { return count; } };
+  window.__story = { get trying() { return trying; }, get g() { return G; }, get flat() { return flat; }, get live() { return live; }, get phase() { return phase; }, get over() { return over; }, get tier() { return tier; }, get imgs() { return imgs.length; }, get why() { return why; }, get packed() { return packed; }, get sound() { return SND; }, goFlat: goFlat, get count() { return count; } };
 })();
