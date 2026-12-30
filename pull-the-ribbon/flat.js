@@ -1,5 +1,5 @@
 /* A gift box with a bow. Pull the ribbon: it comes loose, flies up and writes the words in one line of silk.
-   The joined-up alphabet was drawn for this page. The words come from the link after "#r=". Nothing is uploaded. */
+   The joined-up alphabet was drawn for this page. The words come from the link after "#r=" and are not uploaded. */
 (function () {
   'use strict';
   /* One-line joined letters. Baseline at 10, small letters from 5, tall ones from 0, tails down to 15.
@@ -88,24 +88,26 @@
   function offer() { if (stage === 'tied' && !grab) PlayDraw.help('Pull the ribbon'); }
   function finish() {
     stage = 'done'; head = total + 99; since = 0; $('plain').textContent = P.state.m; if (!S.play('open', .75)) [523, 659, 784, 1047].forEach(function (f, i) { later(i * 100, function () { D.note(f, .9, .08); }); });
-    later(P.reduce ? 0 : 700, function () { PlayDraw.card('', P.state.n || (P.state.f && 'From ' + P.state.f), P.state.n && P.state.f); if (P.isRecipient) { P.end(true); if (byKey) $('btn-back').focus({ preventScroll: true }); } });
+    later(P.reduce ? 0 : 700, function () { tuck(); if (P.isRecipient) { P.end(true); if (byKey) $('btn-back').focus({ preventScroll: true }); } });
   }
   $('help').addEventListener('click', function (e) { byKey = e.detail === 0; S.hear(); untie(); });
 
+  var Ph = window.RibbonPhotos({ pictures: function () { if (stage === 'done') tuck(); } });
+  function tuck() { PlayDraw.card('', P.state.n || (P.state.f && 'From ' + P.state.f), P.state.n && P.state.f); Ph.prints(true); P.say(P.isRecipient ? Ph.why || '' : ''); }
   P = window.SurprisePlay({
     key: 'r', first: 'words', share: ['There is a box for you', 'I wrapped something for you. Pull the ribbon.'],
     title: function () { return 'There is a box for you'; },
-    read: function (v, r) { return { m: v('f-m'), n: v('f-note'), to: v('f-to'), f: v('f-from'), c: r('silk') }; },
-    normalize: function (d) { return { m: P.text(d.m, 28), n: P.text(d.n, 120), to: P.text(d.to, 20), f: P.text(d.f, 24), c: Object.prototype.hasOwnProperty.call(LOOK, d.c) ? d.c : 'red' }; },
-    pack: function (s) { var o = { m: s.m }; ['n', 'to', 'f'].forEach(function (k) { if (s[k]) o[k] = s[k]; }); if (s.c !== 'red') o.c = s.c; return o; },
-    missing: function (s) { var x = s.m && odd(s.m); return !s.m ? ['words', 'Write the words for the ribbon'] : x ? ['words', 'The ribbon cannot write \u201c' + x + '\u201d yet'] : null; },
+    read: function (v, r) { return { m: v('f-m'), n: v('f-note'), to: v('f-to'), f: v('f-from'), c: r('silk'), p: Ph.read() }; },
+    normalize: function (d) { return { m: P.text(d.m, 28), n: P.text(d.n, 120), to: P.text(d.to, 20), f: P.text(d.f, 24), c: Object.prototype.hasOwnProperty.call(LOOK, d.c) ? d.c : 'red', p: Ph.clean(d.p) }; },
+    pack: function (s) { var o = { m: s.m }; ['n', 'to', 'f', 'p'].forEach(function (k) { if (s[k]) o[k] = s[k]; }); if (s.c !== 'red') o.c = s.c; return o; },
+    missing: function (s) { var x = s.m && odd(s.m); return !s.m ? ['words', 'Write the words for the ribbon'] : x ? ['words', 'The ribbon cannot write \u201c' + x + '\u201d yet'] : Ph.missing(s); },
     show: function (s, step) {
-      timers.forEach(clearTimeout); timers = []; paint(s.c); $('stage').style.setProperty('--say', Q.ink); document.body.classList.remove('is-late'); $('plain').textContent = ''; since = 0; pull = 0; tip = grab = null;
-      if (step === 'words' || step === 'box') { if (odd(s.m)) s = P.state = Object.assign({}, s, { m: Array.from(plain(s.m)).filter(function (c) { return c === ' ' || ABC[c]; }).join('').trim() }); stage = 'done'; head = 1e6; lid = 1; slip = 1; P.say(''); PlayDraw.help(''); PlayDraw.card('', s.n || (s.f && 'From ' + s.f), s.n && s.f); return; }
+      timers.forEach(clearTimeout); timers = []; paint(s.c); $('stage').style.setProperty('--say', Q.ink); document.body.classList.remove('is-late'); $('plain').textContent = ''; since = 0; pull = 0; tip = grab = null; stage = ''; Ph.show(s);
+      if (step === 'words' || step === 'box') { if (odd(s.m)) s = P.state = Object.assign({}, s, { m: Array.from(plain(s.m)).filter(function (c) { return c === ' ' || ABC[c]; }).join('').trim() }); stage = 'done'; head = 1e6; lid = 1; slip = 1; P.say(''); PlayDraw.help(''); tuck(); return; }
       stage = 'tied'; head = 0; lid = 0; slip = 0; PlayDraw.card('', ''); P.say(s.to ? s.to + ', pull the ribbon.' : 'Pull the ribbon.'); PlayDraw.help('Pull the ribbon', !P.reduce); later(3000, offer);
     }
   });
-  D = window.PlayDraw(P, art); g = D.g; S = window.PlaySound(P, {"music": [0.15, 20.78, 0.34, 1], "slide": [0.15, 0.87, 0.5]}, ['slide', 'fly', 'open', 'music']);
+  Ph.use(P); D = window.PlayDraw(P, art); g = D.g; S = window.PlaySound(P, {"music": [0.15, 20.78, 0.34, 1], "slide": [0.15, 0.87, 0.5]}, ['slide', 'fly', 'open', 'music']);
   var REST = [34, -176];
   art.addEventListener('pointerdown', function (e) { var p = D.at(e); if (stage !== 'tied' || (Math.hypot(p[0] - KX, p[1] + 246) > 105 && Math.hypot(p[0] - REST[0], p[1] - REST[1]) > 60)) return; S.hear(); byKey = false; grab = p; tip = p; art.setPointerCapture(e.pointerId); });
   art.addEventListener('pointermove', function (e) { if (!grab) return; tip = D.at(e); var d = Math.hypot(tip[0] - grab[0], tip[1] - grab[1]); if (Math.abs(d / 150 - pull) > .01) rub = 1; if (!S.has('slide') && d / 150 - pull > .12) D.hiss(.12, .06, 3600); pull = Math.max(pull * .98, Math.min(1, d / 150)); if (pull >= 1) untie(); });
@@ -164,5 +166,5 @@
     if (stage === 'done') lid = Math.min(1, lid + dt * 1.800);
     draw(dt, t);
   });
-  window.__play = { get sounds() { return S.names; }, get stage() { return stage; }, get pull() { return pull; }, get spot() { return [D.X + REST[0] * D.S, D.Y + REST[1] * D.S, D.S]; }, get lines() { return lines.length; }, get ready() { return !!(pic('body') && pic('lid') && pic('inside') && pic('bg-' + P.state.c)); }, get bounds() { var x = [], y = []; lines.forEach(function (l) { l.p.forEach(function (a) { x.push(a[0]); y.push(a[1]); }); }); return [Math.min.apply(null, x), Math.min.apply(null, y), Math.max.apply(null, x), Math.max.apply(null, y)].map(Math.round); } };
+  window.__play = { Ph: Ph, get sounds() { return S.names; }, get stage() { return stage; }, get pull() { return pull; }, get spot() { return [D.X + REST[0] * D.S, D.Y + REST[1] * D.S, D.S]; }, get lines() { return lines.length; }, get ready() { return !!(pic('body') && pic('lid') && pic('inside') && pic('bg-' + P.state.c)); }, get bounds() { var x = [], y = []; lines.forEach(function (l) { l.p.forEach(function (a) { x.push(a[0]); y.push(a[1]); }); }); return [Math.min.apply(null, x), Math.min.apply(null, y), Math.max.apply(null, x), Math.max.apply(null, y)].map(Math.round); } };
 })();

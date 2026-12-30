@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Digital Gift Box: Pull the Ribbon and Follow It</title>
-<meta name="description" content="A wrapped box in a link. They pull the bow, chase the ribbon through a snowy forest, and it writes your words across the sky. Free, no sign-up.">
-
+<title>Digital Gift Box With Photos: Pull the Ribbon</title>
+<meta name="description" content="A wrapped box in a link. They pull the bow, your photos jump out, and the ribbon writes your words across the sky. Free, no sign-up.">
+<meta name="photo-store" content="https://photos.surprisebylink.com">
 <link rel="canonical" href="https://surprisebylink.com/pull-the-ribbon/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="There is a box for you">
@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="../assets/fill.css">
 <link rel="stylesheet" href="../assets/play.css">
 <link rel="stylesheet" href="../assets/draw.css">
-<link rel="stylesheet" href="tool.css">
+<link rel="stylesheet" href="tool.css?v=2">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -38,7 +38,7 @@
    "applicationCategory": "UtilitiesApplication",
    "operatingSystem": "Any",
    "browserRequirements": "Requires JavaScript",
-   "description": "A wrapped box in a link. They pull the bow, chase the ribbon through a snowy forest, and it writes your words across the sky. Free, no sign-up.",
+   "description": "A wrapped box in a link. They pull the bow, your photos jump out, and the ribbon writes your words across the sky. Free, no sign-up.",
    "offers": {
     "@type": "Offer",
     "price": "0",
@@ -83,6 +83,30 @@
     },
     {
      "@type": "Question",
+     "name": "Can I put photos in the box?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, up to three. They jump out when the lid flies off, and come back at the end so they can be looked at again. The box works without photos too."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What happens to my photos?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Your browser makes them smaller, which also removes the place and time stored in the file, and locks them. The key is only in your link, after the # sign, which browsers do not send to websites. The locked photos are stored for 90 days and then deleted. We cannot look at them, and nobody can bring them back if the link is lost."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I delete the photos earlier?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Next to your link there is a delete code and a delete button. Keep the code if you may need it later. The rest of the box keeps working."
+     }
+    },
+    {
+     "@type": "Question",
      "name": "Can the ribbon write any language?",
      "acceptedAnswer": {
       "@type": "Answer",
@@ -102,7 +126,7 @@
      "name": "Does it work on an older phone?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "If the phone cannot draw the forest, or is set to show less motion, they get a quieter version: the box, the bow and the same words in silk."
+      "text": "If the phone cannot draw the forest, or is set to show less motion, they get a quieter version: the box, the bow, the photos and the same words in silk."
      }
     },
     {
@@ -118,7 +142,7 @@
      "name": "Who can read it?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Anyone who has the link. The words are kept inside the link itself, after the # sign, and are not uploaded to this site. They are encoded, not encrypted, so keep passwords and private things out of it."
+      "text": "Anyone who has the link. The words, the note and the names are kept inside the link itself, after the # sign. They are encoded, not encrypted, so keep passwords and private things out of them. Photos are the exception: they are locked, stored for 90 days and opened with the key in the link."
      }
     },
     {
@@ -126,7 +150,7 @@
      "name": "Does the link expire?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No. It works for as long as this site is online, and it can be opened as many times as they like."
+      "text": "The box works for as long as this site is online. Photos are kept for 90 days."
      }
     }
    ]
@@ -153,17 +177,18 @@
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a> / Pull the Ribbon</nav>
       <h1>A gift box with a whole forest inside</h1>
       <p class="notice" id="bad-link" hidden>That link looks incomplete, so it could not be opened. Ask the sender to copy it again, or make your own below.</p>
-      <p class="lede">They pull the bow. A forest grows out of the box, the ribbon runs off through the snow, and at the end it writes your words across the sky.</p>
+      <p class="lede">They pull the bow. Your photos jump out, a forest grows, the ribbon runs off through the snow, and at the end it writes your words across the sky.</p>
     </div>
 
     <section class="preview" aria-label="The gift box">
       <div class="sticky">
       <article class="stage view" id="stage" data-theme="red">
-        <canvas class="art" id="art" aria-hidden="true"></canvas><div class="card" id="card" role="status" hidden><p id="c-to"></p><p id="c-text"></p><p id="c-from"></p></div>
+        <canvas class="art" id="art" aria-hidden="true"></canvas><div class="card" id="card" role="status" hidden><p id="c-to"></p><p id="c-text"></p><p id="c-from"></p><div class="prints" id="prints" hidden></div></div><button type="button" class="big" id="big" aria-label="Close the photo" hidden></button>
         <button type="button" class="mute" id="btn-mute" aria-pressed="false">Sound on</button>
         <p class="say" id="say" role="status"></p>
         <button type="button" class="btn help" id="help" hidden>Pull the ribbon</button>
-        <div class="end" id="end" hidden><button type="button" class="btn" id="btn-back">Wrap one back</button><button type="button" class="btn quiet" id="btn-again">Again</button></div>
+        <div class="end" id="end" hidden><button type="button" class="btn" id="btn-back">Wrap one back</button><button type="button" class="btn quiet" id="btn-again">Again</button><button type="button" class="report-link" id="btn-report" hidden>Report this box</button></div>
+        <div class="report" id="report" role="dialog" aria-labelledby="report-say" hidden><p id="report-say" role="status"></p><button type="button" class="btn" id="btn-send-report">Report</button><button type="button" class="btn quiet" id="btn-no-report">Cancel</button></div>
         <div class="sr" id="plain" role="status"></div>
       </article>
       <p class="recipient-only own-link"><a href="./">Make your own</a></p>
@@ -179,7 +204,7 @@
         </section>
         <section class="fill-step" data-name="box" hidden>
           <h2 tabindex="-1">What is in the box?</h2>
-          <label class="field main"><span>A note inside <i>(optional)</i></span><textarea class="grow" id="f-note" maxlength="120" rows="2">The real one is on its way. This is the ribbon.</textarea></label><div class="swift"><button type="button" data-fill="f-note">Dinner on Friday. Wear something nice.</button><button type="button" data-fill="f-note">I could not fit a hug in here, so come and get it.</button></div><div class="two"><label class="field"><span>Name on the box <i>(optional)</i></span><input type="text" id="f-to" maxlength="20" placeholder="e.g. Sam" autocapitalize="words"></label><label class="field"><span>Your name <i>(optional)</i></span><input type="text" id="f-from" maxlength="24" placeholder="e.g. Alex" autocapitalize="words"></label></div>
+          <div id="pic-box"><h3>Photos <i>(optional)</i></h3><p class="hint">They jump out when the lid flies off. Locked in your browser first, gone after 90 days.</p><div id="pics"></div><input type="file" id="f-pics" accept="image/*" multiple tabindex="-1" aria-label="Choose photos"><button type="button" id="btn-pics">Add up to 3 photos</button><p class="hint" id="pic-note" role="status"></p><label id="pic-ok" hidden><input type="checkbox" id="f-ok"><span>I may share these photos, and the people in them would be fine with it. Nothing nude or illegal.</span></label></div><label class="field main"><span>A note inside <i>(optional)</i></span><textarea class="grow" id="f-note" maxlength="120" rows="2">The real one is on its way. This is the ribbon.</textarea></label><div class="swift"><button type="button" data-fill="f-note">Dinner on Friday. Wear something nice.</button><button type="button" data-fill="f-note">I could not fit a hug in here, so come and get it.</button></div><div class="two"><label class="field"><span>Name on the box <i>(optional)</i></span><input type="text" id="f-to" maxlength="20" placeholder="e.g. Sam" autocapitalize="words"></label><label class="field"><span>Your name <i>(optional)</i></span><input type="text" id="f-from" maxlength="24" placeholder="e.g. Alex" autocapitalize="words"></label></div><p class="hint">Photos are made smaller and locked in your browser. They are stored when you reach the last step. The key is only in your link. Photos disappear after 90 days. Your words stay.</p><details id="old-pics"><summary>Delete photos from a box you sent</summary><label class="field"><span>The link of that box</span><input type="text" id="f-old" autocomplete="off" spellcheck="false"></label><label class="field"><span>Delete code</span><input type="text" id="f-code" maxlength="24" autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="e.g. 7K2M-Q8RT-4XYZ"></label><button type="button" class="small" id="btn-old">Delete the photos</button><p id="old-say" role="status"></p></details>
         </section>
         <section class="fill-step" data-name="send" hidden>
           <h2 tabindex="-1">Send the link</h2>
@@ -188,7 +213,8 @@
           <p id="copy-status" role="status" aria-live="polite"></p>
           <div class="also"><a class="play" id="btn-open" target="_blank" rel="noopener">Open it as they will</a><button type="button" class="play" id="btn-share" hidden>Share…</button></div>
           <label class="field"><span>Your link</span><input type="text" id="link-out" readonly aria-describedby="link-note" placeholder="Write the words first"></label>
-          <p class="hint" id="link-note">Your words are kept inside the link, not on a server, so anyone who has the link can read them.</p>
+          <p class="hint" id="link-note">Anyone with the link can open the box. Keep passwords and private things out of it.</p>
+          <div id="kept" hidden><div id="kept-ok"><p id="kept-until"></p><p>Delete code: <span id="kept-code"></span></p><button type="button" class="small soft" id="btn-code">Copy the code</button><button type="button" class="small soft" id="btn-del">Delete the photos</button><div id="kept-sure" hidden><p>Delete them now? Boxes you already sent will open without photos.</p><button type="button" class="small" id="btn-yes">Yes, delete</button><button type="button" class="small soft" id="btn-no">Keep them</button></div><p class="hint">Keep the code if you may want them gone sooner. Photos disappear after 90 days. Your words stay.</p></div><div id="kept-bad" hidden><p id="kept-why"></p><button type="button" class="small" id="btn-try">Try again</button><button type="button" class="small soft" id="btn-plain">Send it without photos</button></div><p id="kept-say" role="status"></p></div><div id="kept-old" role="status" hidden></div>
         </section>
         <div class="fill-nav"><button type="button" class="fill-back" hidden>Back</button><button type="button" class="fill-next">Next: <span>Box</span></button></div>
       </div>
@@ -203,11 +229,11 @@
 
     <section class="band rack" style="--rack:#c81d30;--rack-ink:#ffffff;--rack-soft:#ffe1e1">
       <h2>One pull, and off it goes.</h2>
-      <ol class="steps wide"><li><b>Write a few words.</b> Up to 28 letters. The ribbon joins them up in handwriting.</li><li><b>Fill the box.</b> A short note, and their name in gold on the side.</li><li><b>Send the link.</b> They pull the bow, hold on, and chase the ribbon to the last word.</li></ol>
+      <ol class="steps wide"><li><b>Write a few words.</b> Up to 28 letters. The ribbon joins them up in handwriting.</li><li><b>Fill the box.</b> Up to three photos, a short note, and their name in gold on the side.</li><li><b>Send the link.</b> They pull the bow, hold on, and chase the ribbon to the last word.</li></ol>
     </section>
 
     <section class="split top-split">
-      <div><h2 class="is-long">What happens inside the box</h2><ol class="steps "><li><b>The lid flies off.</b> Ferns and berries burst out, and down they go, into the green.</li><li><b>They chase the ribbon.</b> Low over the snow, between the trees. Holding a finger down makes it faster, and one button skips to the words.</li><li><b>A cabin lights up.</b> The ribbon climbs over the roof and writes your words across the sky.</li></ol></div>
+      <div><h2 class="is-long">What happens inside the box</h2><ol class="steps "><li><b>The lid flies off.</b> Your photos jump out, one after another. Then down they go, into the green.</li><li><b>They chase the ribbon.</b> Low over the snow, between the trees. Holding a finger down makes it faster, and one button skips to the words.</li><li><b>A cabin lights up.</b> The ribbon climbs over the roof and writes your words across the sky. The photos come back underneath, to look at again.</li></ol></div>
       <div><h2 class="is-long">When to send one</h2><ol class="steps "><li><b>With a present that is late.</b> The box arrives today, the parcel when it likes.</li><li><b>With a question.</b> “Marry me” and “Be mine” both fit on a ribbon.</li><li><b>With nothing at all.</b> “Thank you” is a present too.</li></ol></div>
     </section>
 
@@ -216,12 +242,15 @@
       <div>
         <details><summary>Is it free?</summary><p>Yes. Make as many as you like. There is no account and nothing to install.</p></details>
         <details><summary>Does the other person need an app?</summary><p>No. The link opens as a normal web page on a phone or a computer.</p></details>
+        <details><summary>Can I put photos in the box?</summary><p>Yes, up to three. They jump out when the lid flies off, and come back at the end so they can be looked at again. The box works without photos too.</p></details>
+        <details><summary>What happens to my photos?</summary><p>Your browser makes them smaller, which also removes the place and time stored in the file, and locks them. The key is only in your link, after the # sign, which browsers do not send to websites. The locked photos are stored for 90 days and then deleted. We cannot look at them, and nobody can bring them back if the link is lost.</p></details>
+        <details><summary>Can I delete the photos earlier?</summary><p>Yes. Next to your link there is a delete code and a delete button. Keep the code if you may need it later. The rest of the box keeps working.</p></details>
         <details><summary>Can the ribbon write any language?</summary><p>It knows the English alphabet, numbers and a few marks. Accents are left out, so é becomes e. It cannot write emoji or other alphabets yet, and the page tells you when it finds one.</p></details>
         <details><summary>What if they cannot pull it?</summary><p>There is a button that pulls the ribbon for them, and the ride goes on by itself. It also works with a keyboard.</p></details>
-        <details><summary>Does it work on an older phone?</summary><p>If the phone cannot draw the forest, or is set to show less motion, they get a quieter version: the box, the bow and the same words in silk.</p></details>
+        <details><summary>Does it work on an older phone?</summary><p>If the phone cannot draw the forest, or is set to show less motion, they get a quieter version: the box, the bow, the photos and the same words in silk.</p></details>
         <details><summary>Is there sound?</summary><p>Yes, after the first touch: the ribbon sliding loose, a small waltz, and a chime at the end. One button turns it all off.</p></details>
-        <details><summary>Who can read it?</summary><p>Anyone who has the link. The words are kept inside the link itself, after the # sign, and are not uploaded to this site. They are encoded, not encrypted, so keep passwords and private things out of it.</p></details>
-        <details><summary>Does the link expire?</summary><p>No. It works for as long as this site is online, and it can be opened as many times as they like.</p></details>
+        <details><summary>Who can read it?</summary><p>Anyone who has the link. The words, the note and the names are kept inside the link itself, after the # sign. They are encoded, not encrypted, so keep passwords and private things out of them. Photos are the exception: they are locked, stored for 90 days and opened with the key in the link.</p></details>
+        <details><summary>Does the link expire?</summary><p>The box works for as long as this site is online. Photos are kept for 90 days.</p></details>
       </div>
     </section>
 
@@ -249,7 +278,7 @@
 <script src="../assets/play.js"></script>
 <script src="../assets/draw.js"></script>
 <script src="../assets/hear.js"></script>
-<script src="tool.js"></script>
+<script src="tool.js?v=2"></script>
 <script src="../assets/studio.js?v=3"></script>
 <script src="../assets/fill.js"></script>
 </body>
