@@ -1,0 +1,63 @@
+/* A sunny wall, a washing line, a bowl of dye */
+@font-face { font-family: "Tone Label"; src: url("tone-label.woff2") format("woff2"); font-display: swap; }
+.p-tone { --deep: #d9d3c6; --pop: #22314f; --pop-ink: #fff; --soft: #564a37; --on: #2b2418; background: var(--deep); color: #2b2418; }
+.p-tone .fill { --act: #22314f; }
+.p-tone .stage.view { --stage: #d9d3c6; --on-stage: #2b2418; --say: #2b2418; background: #cfc8ba; }
+.p-tone .notice { color: #42140a; }
+.p-tone .steps { --strong: #2b2418; } .p-tone .faq details { border-color: rgb(43 36 24 / .25); }
+.p-tone .view .art { touch-action: none; opacity: 0; transition: opacity .5s; user-select: none; -webkit-user-select: none; } .p-tone .view.is-in .art { opacity: 1; }
+.p-tone:not(.is-recipient) .view .art { touch-action: pan-y; } .p-tone:not(.is-recipient)[data-step="color"] .view .art { touch-action: none; }
+.p-tone .view #words { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; pointer-events: none; } .p-tone .view #words[hidden] { display: none; }
+.p-tone .view .over { display: none; } .p-tone .view.is-flat .over { display: block; } .p-tone .view.is-flat #art { opacity: 0; pointer-events: none; }
+
+/* What is said is on strips of cotton tape. */
+.p-tone .view .say { left: 0; right: 0; top: 20px; padding: 0 14px; font: 700 clamp(1.14rem, min(5.3cqw, 3.2cqh), 1.75rem)/1.66 var(--font-ui); letter-spacing: -.022em; opacity: 0; transition: opacity .24s; text-wrap: balance; }
+.p-tone .view .say.is-on { opacity: 1; }
+.p-tone .view .say span { padding: .2em .6em .25em; background: #fffdf7; color: #2b2418; box-shadow: 0 2px 6px rgb(60 45 20 / .22); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.p-tone.is-recipient .view .say { top: 62px; }
+.p-tone:not(.is-recipient):not([data-step="send"]) .view .say { display: none; }
+.p-tone .view .mute { top: 12px; right: 12px; background: #2b2418; color: #fffdf7; }
+
+.p-tone .view .btn { background: #22314f; color: #fff; box-shadow: 0 5px 14px rgb(40 30 10 / .28); } .p-tone .view .btn.quiet { background: #fffdf7; color: #2b2418; }
+.p-tone .view .btn:hover { filter: brightness(1.12); } .p-tone .view .btn.quiet:hover { filter: none; background: #f0e9da; }
+.p-tone .view .btn:focus-visible, .p-tone .view .mute:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 7px #2447d8; }
+.p-tone .view .acts { position: absolute; z-index: 5; left: 12px; right: 12px; bottom: 16px; display: flex; justify-content: center; gap: 8px; }
+.p-tone .view .acts[hidden] { display: none; } .p-tone .view .acts .btn { white-space: nowrap; }
+.p-tone .view .end { bottom: 16px; left: 12px; right: 12px; }
+.p-tone.is-recipient .own-link { display: none; } .p-tone.is-recipient.is-over .own-link { display: none !important; }
+
+/* The card of thread: a real slider with a peg on it */
+.p-tone .reel { position: absolute; z-index: 4; height: 48px; } .p-tone .reel[hidden] { display: none; }
+.p-tone .reel canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.p-tone .reel input { position: absolute; inset: -4px 7px; width: calc(100% - 14px); height: 56px; margin: 0; opacity: 0; cursor: grab; touch-action: none; }
+.p-tone .reel:has(:focus-visible) { outline: 3px solid #2447d8; outline-offset: 5px; border-radius: 6px; }
+.p-tone .unseen { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.p-tone .view[data-phase]:not([data-phase="tune"], [data-phase="make"]) .unseen { display: none; }
+.p-tone .view.is-keys::after { content: ""; position: absolute; inset: 6px; border: 3px solid #2447d8; border-radius: 8px; pointer-events: none; z-index: 6; }
+
+/* ---------- The form ---------- */
+.p-tone .now { display: flex; align-items: center; gap: 12px; margin: 14px 0 10px; font-size: 1.12rem; } .p-tone .now i { flex: none; width: 62px; height: 46px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .14); }
+.p-tone .dots { display: flex; flex-wrap: wrap; gap: 6px; } .p-tone .dots > * { width: 43px; height: 43px; padding: 0; border: 0; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .16); cursor: pointer; transition: transform .2s; }
+.p-tone .dots > :hover { transform: scale(1.08); } .p-tone .dots > :focus-visible, .p-tone .dots > :has(:focus-visible) { outline: 3px solid var(--act); outline-offset: 2px; }
+.p-tone .dots .any { position: relative; background: conic-gradient(#d8574f, #d9a53a, #78a457, #3f9b98, #4f77c4, #9a62b4, #d8574f); } .p-tone .dots .any input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.p-tone .dyer { display: grid; grid-template-columns: 82px 1fr; align-items: center; margin-top: 8px; font-weight: 600; font-size: 1.02rem; }
+.p-tone .dyer input { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; background: none; cursor: grab; touch-action: pan-y; }
+.p-tone .dyer input::-webkit-slider-runnable-track { height: 20px; border-radius: 10px; background: var(--track); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .14); } .p-tone .dyer input::-moz-range-track { height: 20px; border-radius: 10px; background: var(--track); }
+.p-tone .dyer input::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; margin-top: -5px; border: 4px solid #fff; border-radius: 50%; background: var(--act); box-shadow: 0 2px 7px rgb(0 0 0 / .4); } .p-tone .dyer input::-moz-range-thumb { width: 24px; height: 24px; border: 4px solid #fff; border-radius: 50%; background: var(--act); box-shadow: 0 2px 7px rgb(0 0 0 / .4); }
+.p-tone .dyer input:focus-visible { outline: 3px solid var(--act); outline-offset: 0; border-radius: 12px; }
+.p-tone .dyer i { grid-column: 2; display: flex; justify-content: space-between; margin-top: -8px; font: 400 .88rem var(--font-ui); color: #5a4f62; } .p-tone .dyer b { font-weight: 400; } .p-tone .dyer b:empty { display: none; }
+.p-tone .snap { position: relative; display: inline-block; margin-left: auto; } .p-tone .snap input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 0; } .p-tone .snap span { display: flex; align-items: center; min-height: 46px; padding: 0 16px; border-radius: 999px; background: #f0ebf3; font-weight: 700; font-size: 1rem; line-height: 1.15; } .p-tone .snap:hover span { background: #e2d9e7; } .p-tone .snap:has(:focus-visible) span { outline: 3px solid var(--act); outline-offset: 2px; }
+.p-tone .photo { position: relative; margin: 10px 0 0; } .p-tone .photo[hidden] { display: none; } .p-tone .photo canvas { display: block; max-width: 100%; max-height: 320px; border-radius: 8px; cursor: crosshair; touch-action: none; } .p-tone .photo { width: fit-content; }
+.p-tone .photo i { position: absolute; width: 34px; height: 34px; margin: -17px; border: 4px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1.5px rgb(0 0 0 / .6), 0 3px 10px rgb(0 0 0 / .4); pointer-events: none; }
+
+@media (min-width: 901px) { .p-tone:not(.is-recipient) .preview .sticky { position: sticky; top: 0; height: calc(100vh - 74px); } .p-tone.studio.wide:not(.is-recipient) .preview .stage.view { min-height: 480px; } .p-tone .dots { flex-wrap: nowrap; } }
+
+.p-tone .lines { --line: #22314f; --line-bg: #22314f; --line-on: #fffdf7; }
+.p-tone .btn-quiet { color: inherit; }
+@container (max-width: 420px) { .p-tone .view .end .btn, .p-tone .view .acts .btn { min-height: 48px; padding: 0 16px; font-size: 1rem; } }
+@container (max-width: 340px) { .p-tone .view .acts .btn { padding: 0 11px; font-size: .95rem; } }
+@container (max-height: 480px) and (min-width: 560px) {
+  .p-tone.is-recipient .view .say { top: 62px; left: 0; right: auto; width: 31%; padding: 0 0 0 14px; font-size: 1.02rem; text-align: left; }
+  .p-tone .view .acts { left: 14px; right: auto; bottom: 14px; width: 27%; flex-direction: column; }
+  .p-tone .view .end { left: auto; right: 14px; bottom: 14px; width: 200px; flex-direction: column; }
+}
