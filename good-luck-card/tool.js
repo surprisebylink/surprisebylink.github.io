@@ -135,7 +135,11 @@ window.KoiFlat = function () {
   'use strict';
   var $ = function (i) { return document.getElementById(i); }, MAX = { m: 40, n: 18 }, WATER = ['jade', 'dusk', 'night', 'gold'], TAU = Math.PI * 2;
   var cv = $('art'), fx = $('fx'), g = fx.getContext('2d'), stage = $('stage'), P, G = null, F2 = null, RM = window.Motion.reduce;
-  var MSG = '', TO = '', FROM = '', C = 'jade', W = 0, H = 0, D = 1, Q = 1, BL = 100, U = 1, land = false;
+  var MSG = '', TO = '', FROM = '', C = 'jade', W = 0, H = 0, D = 1, Q = 1, BL = 100, U = 1, land = false, T = window.SurpriseTry, trying = false;
+  /* The pond is played, not only shown: they opened the link, the maker tries it first, or the maker is at the last step. */
+  function live() { return P.isRecipient || trying || P.step() === 'send'; }
+  /* On the maker's side a button or the panel at the end lies on the water: the words keep above it. */
+  function foot() { if (!P || P.isRecipient || !T) return 0; var under = innerWidth > 900 ? Math.max(0, H - innerHeight + 74) : 0; return under + (trying ? W >= 640 || land ? 104 : 178 : 120); }
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function cl(x, a, b) { return Math.max(a === undefined ? 0 : a, Math.min(b === undefined ? 1 : b, x)); }
   function ez(x) { x = cl(x); return x * x * (3 - 2 * x); }
@@ -174,7 +178,7 @@ window.KoiFlat = function () {
   function words() {
     wordsDue = false;
     if (!W) return; if (isGold() && G) { if (G.gold) goldWords(); return; } var s = Math.min(Math.max(D, 1), 2048 / Math.max(W, H)), w = Math.round(W * s), h = Math.round(H * s), c = document.createElement('canvas'), k = c.getContext('2d', { willReadFrequently: true }); c.width = w; c.height = h;
-    var rec = P && P.isRecipient, y0 = rec ? Math.max(64, H * .12) : H * .10, y1 = H - Math.max(W < 560 ? 146 : H < 480 ? 78 : 92, H * .15), mw = W * (land ? .74 : .84), b = fitWords(k, mw, y1 - y0, FROM ? .70 : 0), f = b.f, n = b.L.length, sf = Math.max(Math.min(24, f), Math.min(f * .52, 62)), hg = [0], old = LN, wmax = 0;
+    var rec = P && (P.isRecipient || trying), y0 = rec ? Math.max(64, H * .12) : H * .10, y1 = H - Math.max(W < 560 ? 146 : H < 480 ? 78 : 92, H * .15, H < 480 ? 0 : foot()), mw = W * (land ? .74 : .84), b = fitWords(k, mw, y1 - y0, FROM ? .70 : 0), f = b.f, n = b.L.length, sf = Math.max(Math.min(24, f), Math.min(f * .52, 62)), hg = [0], old = LN, wmax = 0;
     b.L.forEach(function (l, i) { hg.push(hg[i] + gap(l) * f); }); var tall = hg[n] + .06 * f + (FROM ? sf * 1.16 : 0), top = (y0 + y1) / 2 - tall / 2; k.font = f * s + 'px ' + FACE; LN = [];
     b.L.forEach(function (l, i) { var tw = k.measureText(l).width / s, y = top + hg[i] + .82 * f; wmax = Math.max(wmax, tw); LN.push({ t: l, x0: (W - tw) / 2, x1: (W + tw) / 2, y: y - f * .30, by: y, f: f, at: -1e4, li: i }); });
     if (FROM) { var nm = plain(FROM); k.font = sf * s + 'px ' + FACE; var sw = k.measureText(nm).width / s; if (sw > mw) { sf *= mw / sw; sw = mw; } var rx = Math.min(W / 2 + mw / 2, W / 2 + Math.max(wmax / 2, sw / 2)), sy = top + hg[n] + sf * .96; LN.push({ t: nm, x0: rx - sw, x1: rx, y: sy - sf * .3, by: sy, f: sf, at: -1e4, li: 5, sign: true }); wmax = Math.max(wmax, 2 * (rx - W / 2)); }
@@ -224,7 +228,10 @@ window.KoiFlat = function () {
     if (w === 'gold') { Promise.all([script('koi-gold.js')].concat(['swim', 'swim-n', 'word', 'word-n', 'ball', 'moon', 'lantern', 'cloud0', 'cloud1', 'cloud2'].map(function (n) { return img('g-' + n); }), [font])).then(function (a) { if (F2) return; var o = window.KoiGold(G.kit); if (!o) throw 0; o.art({ swim: a[1], swimN: a[2], word: a[3], wordN: a[4], ball: a[5], moon: a[6], lantern: a[7], cloud0: a[8], cloud1: a[9], cloud2: a[10], petal: petal(), glow: warm(), bead: bead() }); G.gold = o; HAVE.gold = true; here(); }).catch(function (e) { if (window.console && e) console.warn('koi gold', e); WANT[w] = false; if (kind() === w) simple(); }); return; }
     Promise.all(['koi', 'pond', 'lily-1', 'lily-2', 'lily-3'].map(img).concat([font])).then(function (a) { if (F2) return; G.art({ koi: a[0], pond: a[1], pads: a.slice(2, 5), crumb: crumb(), petal: petal(), glow: glow() }); HAVE.paint = true; here(); }).catch(function () { WANT[w] = false; if (kind() === w) simple(); });
   }
-  function arrived() { if (wordsDue || G && isGold()) words(); ready = true; stage.classList.add('is-in'); if (P) { begin(); early(); } }
+  function arrived() { if (wordsDue || G && isGold()) words(); ready = true; stage.classList.add('is-in'); melt(); if (P) { begin(); early(); } }
+
+  /* The still picture lies over the pond until the real one is there, then it melts into it. */
+  function melt() { var w = $('wait'); if (!w || w.hidden) return; if (RM) { w.hidden = true; return; } w.classList.add('off'); setTimeout(function () { w.hidden = true; }, 600); }
 
   /* ---------- State ---------- */
   var SEG = 22, fish = [], food = [], rings = [], petals = [], flies = [], push = [], ink = [], phase = 'load', tP = 0, V = 0, stir = 0, RV = 1, LV = 0, idle = 0, zoom = 1, part = 0, lead = null, auto = 0, shown = '', sayT = 0, byKey = false, ri = 0, taps = 0;
@@ -248,15 +255,15 @@ window.KoiFlat = function () {
     beads = []; sparks = []; sweep = 9; nextSweep = 6; WT = done ? 1e5 : -1; GS.forEach(function (q) { q.ox = q.oy = q.vx = q.vy = q.wig = 0; q.sang = false; }); food = []; push = []; ink = []; rings = []; for (i = 0; i < 8; i++) rings.push([0, 0, 9, 0]); petals = []; for (i = 0; i < 6; i++) petals.push({ x: W * [.16, .80, .70, .24, .88, .12][i] + rnd(-20, 20), y: H * [.40, .22, .84, .88, .55, .20][i] + rnd(-20, 20), vx: 0, vy: 0, a: rnd(0, 6), k: BL * rnd(.20, .30), p: rnd(0, 6) }); flies = []; for (i = 0; i < 9; i++) flies.push({ x: rnd(.05, .95), y: rnd(.05, .95), p: rnd(0, 6), s: rnd(.6, 1.2) });
     phase = done ? 'done' : 'intro'; tP = 0; V = done ? 3 : 0; stir = 0; RV = done || RM ? 1 : 0; LV = done ? 1 : 0; idle = 0; zoom = done || RM ? 1 : 1.10; part = done ? 1 : 0; lead = null; auto = 0; byKey = false; taps = 0; LN.forEach(function (l) { l.at = done ? 1e5 : -1e4; }); if (G) G.dry(); shown = '-'; helper(false); shy(true); $('plain').textContent = ''; say(''); if (done) tell(); mix();
   }
-  function begin() { if (!P.state) return; reset(!P.isRecipient && P.step() !== 'send'); }
+  function begin() { if (!P.state) return; reset(!live()); }
   function tell() { $('plain').textContent = (TO ? 'For ' + TO + '. ' : '') + 'The koi wrote: ' + MSG + (FROM ? '. From ' + FROM : ''); }
   function helper(on) { var b = $('help'); b.hidden = !on; b.textContent = V >= 3 ? 'Stir it for me' : 'Feed them for me'; }
   function shy(on) { $('help').classList.toggle('is-shy', on); document.body.classList.toggle('is-late', !on); }
 
   function feed(x, y) {
     idle = 0; play('plop', .5, rnd(.92, 1.1)); ring(x, y, 1); if (isGold()) { burst(x, y, 24, 210); blot(x, y, BL * .42, .5, [1, .7, .3]); } shove(x, y, BL * .8, 0, 0, 0, .10); for (var i = 0; i < 9; i++) { var a = rnd(0, TAU), d = rnd(.08, .60) * BL; food.push({ x: x + Math.cos(a) * d, y: y + Math.sin(a) * d, r: rnd(2.6, 4.2) * Math.sqrt(U), t: 0, d: RM ? 0 : rnd(0, .32), v: a }); } if (food.length > 36) food.splice(0, food.length - 36);
-    if (phase !== 'feed') return; V++; shy(true); fish.forEach(function (f, i) { if (f.wave === V) { f.on = true; if (RM) { var a = i * 2.4 + V, r = BL * (.75 + (i % 3) * .35); put(f, cl(x + Math.cos(a) * r, BL * .3, W - BL * .3), cl(y + Math.sin(a) * r, BL * .3, H - BL * .3), a + Math.PI, rnd(-.7, .7)); } } }); mix();
-    if (V === 1) say('More are coming.'); else if (V === 2) say('One more handful.'); else if (V === 3) { if (RM) { setTimeout(function () { if (phase === 'feed') gather(); }, 900); helper(false); return; } phase = 'stir'; tP = 0; say(coarse() ? 'Now draw your finger\nthrough the water.' : 'Now drag\nthrough the water.'); } helper(true); if (RM) shy(false);
+    if (phase !== 'feed') return; V = trying ? 3 : V + 1; /* trying it out: one handful brings them all */ shy(true); fish.forEach(function (f, i) { if (trying ? f.wave && !f.on : f.wave === V) { f.on = true; if (RM) { var a = i * 2.4 + V, r = BL * (.75 + (i % 3) * .35); put(f, cl(x + Math.cos(a) * r, BL * .3, W - BL * .3), cl(y + Math.sin(a) * r, BL * .3, H - BL * .3), a + Math.PI, rnd(-.7, .7)); } } }); mix();
+    if (V === 1) say('More are coming.'); else if (V === 2) say('One more handful.'); else if (V === 3) { if (RM) { setTimeout(function () { if (phase === 'feed') gather(); }, 900); helper(false); return; } phase = 'stir'; tP = 0; say(coarse() ? 'Now draw your finger\nthrough the water.' : 'Now drag\nthrough the water.'); } helper(true); if (RM || trying) shy(false);
   }
   function coarse() { return matchMedia('(pointer: coarse)').matches; }
 
@@ -264,7 +271,7 @@ window.KoiFlat = function () {
   var id = null, px = 0, py = 0, moved = 0, lt = 0, trail = 0;
   function local(e) { var b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; }
   function wade(x, y, dx, dy) { if (isGold()) { blot(x, y, BL * .17, .34, [1, .7, .3]); if (Math.random() < .10) burst(x, y, 1, 80); } var d = Math.hypot(dx, dy), k = Math.min(1, 26 / Math.max(d, .01)); shove(x, y, BL * .46, cl(dx * .030 / U, -.7, .7) * k * 2, cl(dy * .030 / U, -.7, .7) * k * 2, (Math.random() < .5 ? -1 : 1) * .05); trail += d; if (trail > 40) { trail = 0; ring(x, y, .42); } petals.forEach(function (p) { var q = Math.hypot(p.x - x, p.y - y), m = Math.exp(-q / BL) * 2.6; p.vx += dx * m; p.vy += dy * m; }); }
-  cv.addEventListener('pointerdown', function (e) { hear(); byKey = false; if (!ready || id !== null || phase === 'intro' || phase === 'load' || !P.isRecipient && P.step() !== 'send') return; id = e.pointerId; try { cv.setPointerCapture(id); } catch (x) {} var p = local(e); px = p[0]; py = p[1]; moved = 0; idle = 0; lt = performance.now(); auto = 0; });
+  cv.addEventListener('pointerdown', function (e) { hear(); byKey = false; if (!ready || id !== null || phase === 'intro' || phase === 'load' || !live()) return; id = e.pointerId; try { cv.setPointerCapture(id); } catch (x) {} var p = local(e); px = p[0]; py = p[1]; moved = 0; idle = 0; lt = performance.now(); auto = 0; });
   cv.addEventListener('pointermove', function (e) {
     if (e.pointerId !== id) return; var p = local(e), dx = p[0] - px, dy = p[1] - py, d = Math.hypot(dx, dy); if (d < 1) return; moved += d; px = p[0]; py = p[1]; idle = 0; if (moved < 10) return; if (RM) return; wade(px, py, dx, dy);
     if (phase === 'stir' || phase === 'feed' && V) { lead = [px, py]; } if (phase === 'stir') { stir += 2 * d / (W + H); shy(true); play1('swirl'); }
@@ -290,12 +297,12 @@ window.KoiFlat = function () {
   function early() { var con = navigator.connection || {}, OC = window.OfflineAudioContext || window.webkitOfflineAudioContext, off = OC && new OC(1, 1, 44100); if (off && P.isRecipient && !con.saveData) FILES.forEach(function (n) { if (!LOOPS[n]) decode(n, off).catch(function () {}); }); }
   function decode(n, ac) { return BUF[n] ? Promise.resolve(BUF[n]) : raw(n).then(function (b) { return new Promise(function (ok, no) { ac.decodeAudioData(b.slice(0), ok, no); }); }).then(function (b) { return BUF[n] = BUF[n] || b; }); }
   function hear() {
-    if (!P.isRecipient) return; var ac = P.audio(); if (!ac || AC) return; AC = ac; Object.keys(LOOPS).forEach(function (n) { var b = BUS[n] = ac.createGain(); b.gain.value = 0; b.connect(ac.destination); }); mix();
+    if (!P.isRecipient && !trying) return; var ac = P.audio(); if (!ac || AC) return; AC = ac; Object.keys(LOOPS).forEach(function (n) { var b = BUS[n] = ac.createGain(); b.gain.value = 0; b.connect(ac.destination); }); mix();
     FILES.forEach(function (n) { decode(n, ac).then(function (b) { if (!LOOPS[n]) return; var s = ac.createBufferSource(); s.buffer = b; s.loop = true; s.loopStart = .15; s.loopEnd = b.duration - .15; s.connect(BUS[n]); s.start(0, .15); }).catch(function () {}); });
   }
-  function play(n, v, rate, wait) { var ac = BUF[n] && P.isRecipient && P.audio(); if (!ac) return; lastPlay[n] = performance.now(); var s = ac.createBufferSource(), k = ac.createGain(); s.buffer = BUF[n]; s.playbackRate.value = rate || 1; k.gain.value = v; s.connect(k); k.connect(ac.destination); s.start(ac.currentTime + (wait || 0)); }
+  function play(n, v, rate, wait) { var ac = BUF[n] && (P.isRecipient || trying) && P.audio(); if (!ac) return; lastPlay[n] = performance.now(); var s = ac.createBufferSource(), k = ac.createGain(); s.buffer = BUF[n]; s.playbackRate.value = rate || 1; k.gain.value = v; s.connect(k); k.connect(ac.destination); s.start(ac.currentTime + (wait || 0)); }
   function play1(n) { if (performance.now() - (lastPlay[n] || -1e9) > 1700) play(n, n === 'nibble' ? .34 : .36, rnd(.9, 1.1)); }
-  function mix() { if (!AC) return; var t = AC.currentTime, w = phase === 'end' ? 4 : Math.min(3, V); BUS.music.gain.setTargetAtTime([.05, .13, .22, .30, .40][w], t, .8); BUS.pond.gain.setTargetAtTime([.34, .30, .26, .22, .16][w], t, .8); }
+  function mix() { if (!AC) return; if (!P.isRecipient && !trying) { [BUS.music, BUS.pond].forEach(function (b) { b.gain.setTargetAtTime(0, AC.currentTime, .12); }); return; } var t = AC.currentTime, w = phase === 'end' ? 4 : Math.min(3, V); BUS.music.gain.setTargetAtTime([.05, .13, .22, .30, .40][w], t, .8); BUS.pond.gain.setTargetAtTime([.34, .30, .26, .22, .16][w], t, .8); }
   document.addEventListener('visibilitychange', function () { if (!AC || P.quiet) return; if (document.hidden) AC.suspend(); else AC.resume(); });
 
   /* ---------- Swimming: a few beats of the tail, then a glide ---------- */
@@ -372,7 +379,7 @@ window.KoiFlat = function () {
     return best ? { f: best.f, L: best.L, gap: GAP, w: function (r) { return r.reduce(function (a, t) { return a + t.reduce(function (z, x) { return z + x.w + GAP; }, -GAP) + .72; }, -.72); } } : { f: 60, L: [], w: function () { return 0; } };
   }
   function goldWords() {
-    var K = window.KoiLetters, rec = P && P.isRecipient, y0 = rec ? Math.max(70, H * .12) : H * .10, y1 = H - Math.max(W < 560 ? 150 : H < 480 ? 78 : 100, H * .14), mw = W * (land ? .72 : .85), b = goldLines(mw, y1 - y0, FROM ? .95 : 0), f = b.f, old = phase === 'write' || phase === 'done' || phase === 'end', s = Math.min(Math.max(D, 1), 2), cs = document.createElement('canvas'), k = cs.getContext('2d'), cx = 6, row = 0, rowH = 0, cutH = Math.ceil(f * 2.2 * s), need = false;
+    var K = window.KoiLetters, rec = P && (P.isRecipient || trying), y0 = rec ? Math.max(70, H * .12) : H * .10, y1 = H - Math.max(W < 560 ? 150 : H < 480 ? 78 : 100, H * .14, H < 480 ? 0 : foot()), mw = W * (land ? .72 : .85), b = goldLines(mw, y1 - y0, FROM ? .95 : 0), f = b.f, old = phase === 'write' || phase === 'done' || phase === 'end', s = Math.min(Math.max(D, 1), 2), cs = document.createElement('canvas'), k = cs.getContext('2d'), cx = 6, row = 0, rowH = 0, cutH = Math.ceil(f * 2.2 * s), need = false;
     var sf = FROM ? cl(f * .62, 24, 46) : 0, all = b.L.map(function (r) { return r.some(function (t) { return t.some(function (x) { return x.g && x.g.up; }); }) ? 1.66 : 1.36; }), tall = all.reduce(function (a, x) { return a + x; }, 0) * f - .30 * f + (FROM ? sf * 1.7 : 0), top = (y0 + y1) / 2 - tall / 2, y = top, wmax = 0; GS = []; GD = []; GC = []; LN = [];
     cs.width = Math.min(2048, Math.ceil(W * s)); cs.height = Math.min(2048, cutH * 5 + 200); k.textBaseline = 'alphabetic'; k.lineJoin = 'round';
     function cut(ch, x, base, size, font, w, sign) {
@@ -470,7 +477,7 @@ window.KoiFlat = function () {
     if (fresh) last = ts - 16; var ms = ts - last, dt = Math.max(0, ms > AWAY ? 16 : ms) / 1000, t = (ts - t0) / 1000; last = ts; fresh = !ready; if (!ready) return; size(); if (!W) return;
     /* A slow phone gets fewer pixels, a step at a time. Six frames in a row under five a second, or under ten with the fewest pixels: the simple picture takes over. */
     crawl = ms < 200 ? 0 : crawl + 1; if (crawl > 5 && !F2) { simple(); return; }
-    if (P.isRecipient && ms < 200) { slow += ms; if (++seenN === 50) { if (slow / 50 > 36 && Q > .55) { Q *= .80; size(); } else if (slow / 50 > 100 && !F2) { simple(); return; } slow = seenN = 0; } }
+    if ((P.isRecipient || trying) && ms < 200) { slow += ms; if (++seenN === 50) { if (slow / 50 > 36 && Q > .55) { Q *= .80; size(); } else if (slow / 50 > 100 && !F2) { simple(); return; } slow = seenN = 0; } }
     var n = Math.max(1, Math.ceil(dt / STEP - .1)), i; for (i = 0; i < n; i++) { step(dt / n, t); if (i < n - 1) fish.forEach(function (f) { if (f.on) spine(f, t); }); /* the body follows the path, not a short cut */ }
     paint(t, dt);
   }
@@ -478,19 +485,21 @@ window.KoiFlat = function () {
   function step(dt, t) {
     if (isGold() && G) goldStep(dt, t);
     tP += dt; idle += dt; zoom += (1 - zoom) * Math.min(1, dt * .9); RV = Math.min(1, RV + dt / 2.5); if (id === null) lead = auto ? lead : null; rings.forEach(function (r) { r[2] += dt; });
-    if (phase === 'intro') { if (tP > .7) say((TO ? TO + ', the' : 'The') + ' koi are hungry.'); if (tP > (RM ? 1.8 : 3.1)) { phase = 'feed'; tP = 0; idle = 0; say((TO ? TO + ', the' : 'The') + ' koi are hungry.\nTap the water.'); helper(true); if (RM) shy(false); } }
+    if (phase === 'intro') { if (tP > (trying ? .2 : .7)) say((TO ? TO + ', the' : 'The') + ' koi are hungry.'); if (tP > (trying ? 1.1 : RM ? 1.8 : 3.1)) { phase = 'feed'; tP = 0; idle = 0; say((TO ? TO + ', the' : 'The') + ' koi are hungry.\nTap the water.'); helper(true); if (RM || trying) shy(false); } }
     /* a ring keeps opening where a tap would do some good; a line of paint shows the drag */
     if (phase === 'feed' && !V && id === null && !RM && (taps += dt) > 2.1) { taps = 0; ring(W * .5, H * .52, .8); }
     if (phase === 'stir' && id === null && !auto && !RM && tP > 1.0) { var u = tP * .55 % 1.9; if (u < 1) { var hx = W * (.5 - .27 * Math.cos(u * Math.PI)), hy = H * (.55 - .10 * Math.sin(u * TAU)); if (Math.random() < dt * 50) blot(hx, hy, BL * .085, .62, isGold() ? [1, .7, .3] : C === 'night' ? [.62, .80, 1] : [.10, .36, .52]); } }
     if ((phase === 'feed' || phase === 'stir') && idle > 8 && id === null && !auto && $('help').classList.contains('is-shy')) shy(false);
     if (auto) { auto += dt; var o = Math.min(1, auto / 2.4), ang = o * TAU * 1.25 - 2.4, ax = W / 2 + Math.cos(ang) * Math.min(W * .30, H * .3), ay = H * .52 + Math.sin(ang) * H * .15; if (lead) { wade(ax, ay, ax - lead[0], ay - lead[1]); stir += Math.hypot(ax - lead[0], ay - lead[1]) * 2 / (W + H); } else play('swirl', .4); lead = [ax, ay]; if (o >= 1) stir = 9; }
-    if (phase === 'stir' && stir > (land ? .85 : 1.1) && tP > 1.8) gather();
+    if (phase === 'stir' && stir > (trying ? .7 : land ? .85 : 1.1) && tP > 1.8) gather();
     if (phase === 'write') {
       part = Math.min(1, part + dt / (RM ? .1 : 1.4)); LV = RM ? Math.min(1, LV + dt * 1.6) : 1;
       if (isGold() && G) LN.forEach(function (l) { l.at = RM || WT > l.ta + .1 ? 1e5 : -1e4; }); else
       LN.forEach(function (l, i) { var up = LN[i - 1]; l.t0 += !up || up.at > (up.x0 + up.x1) / 2 ? dt : 0; if (l.t0 > 5 && l.at < 1e4) l.at = Math.max(l.at, l.x0) + W * .7 * dt; if (l.at > l.x1 + l.f * 3 && l.at < 1e4) l.at = 1e5; if (l.at >= 1e5) l.dry = (l.dry || 0) + dt; });
-      if (LN.every(function (l) { return l.at > l.x1; }) && (hold += dt) > (RM ? .7 : 1.1)) { phase = 'end'; tP = 0; tell(); play('bloom', .55); mix(); if (isGold()) { sweep = -.35; burst(W / 2, H * .46, 40, 300); } if (P.isRecipient) { P.end(true); if (byKey) $('btn-back').focus({ preventScroll: true }); } }
+      if (LN.every(function (l) { return l.at > l.x1; }) && (hold += dt) > (RM ? .7 : 1.1)) { phase = 'end'; tP = 0; tell(); play('bloom', .55); mix(); if (isGold()) { sweep = -.35; burst(W / 2, H * .46, 40, 300); } if (P.isRecipient) { P.end(true); if (byKey) $('btn-back').focus({ preventScroll: true }); } if (trying) { clearTimeout(enough); enough = setTimeout(function () { if (trying) T.done(); }, RM ? 700 : 1500); } }
     } else hold = 0;
+    /* They wanted more: the words can be stirred. When the hand has been still for a while, or never came, that was all of it. */
+    if (trying && more && phase === 'end') { more += dt; if (idle < .1) { if (shown) say(''); touched = true; } if (id === null && (touched ? idle > 2.6 && more > 5 : more > 12)) { more = 0; say(''); T.done(true); } }
     if (!RM) fish.forEach(function (f) { if (f.on) swim(f, dt, t); }); else fish.forEach(function (f) { f.al = cl(f.al + (f.on ? 1 : -1) * dt * 1.6); if (phase === 'write' && !f.home) { f.al -= dt * 4; if (f.al <= .02) { f.home = true; var q = f.i / fish.length * TAU, r0 = orbit(f, q), r1 = orbit(f, q + .05); f.z = f.z0; put(f, r0[0], r0[1], Math.atan2(r1[1] - r0[1], r1[0] - r0[0]), .4); } } });
     food.forEach(function (p) { p.t += dt; if (!RM) { p.x += Math.cos(p.v) * dt * 1.5; } }); if (RM) food = food.filter(function (p) { return p.t < 1.4; }); food = food.filter(function (p) { return p.t < 14; });
   }
@@ -518,6 +527,13 @@ window.KoiFlat = function () {
     }, 'image/jpeg', .92);
   });
 
+  /* ---------- Try it first: one handful, one stir, and the koi write what is in the form now ---------- */
+  var enough = 0, more = 0, touched = false;
+  function again(m) { clearTimeout(enough); more = 0; touched = false; id = null; document.body.classList.remove('is-more'); MSG = m; if (!ready) return; size(true); reset(!live()); }
+  document.addEventListener('try:start', function () { trying = true; hear(); again(P.state.m || 'Good luck tomorrow'); });
+  document.addEventListener('try:more', function () { more = .001; touched = false; idle = 1; document.body.classList.add('is-more'); say(coarse() ? 'Draw your finger through the words.' : 'Drag through the words.'); });
+  document.addEventListener('try:stop', function () { trying = false; mix(); if (!P.isRecipient) again(P.state.m || 'Your words here'); });
+
   /* ---------- The form: how much room is left, and what a long line will do ---------- */
   var box = $('f-m'), left = $('m-left');
   function room() {
@@ -534,11 +550,12 @@ window.KoiFlat = function () {
     missing: function (s) { return s.m ? null : ['words', 'Write the words first']; },
     /* While the words are being written the finished pond is on show; the last step plays it from the start. */
     show: function (s, step) {
+      if (trying) T.stop();
       var m = s.m || 'Your words here', same = !wordsDue && MSG === m && FROM === s.f && (C === 'night') === (s.c === 'night') && isGold() === (s.c === 'gold'), was = C; MSG = m; TO = s.to; FROM = s.f; C = s.c; if (isGold() !== (was === 'gold')) { W = 0; if (F2 || HAVE[kind()]) ready = true; } room(); load(); clearTimeout(wordsLater);
       if (ready && !W) { size(true); reset(!P.isRecipient && step !== 'send'); return; }
       if (!ready) return; var done = !P.isRecipient && step !== 'send'; if (!same) { if (P.isRecipient || !done) words(); else { wordsDue = true; wordsLater = setTimeout(words, 90); } } if (!done || phase !== 'done') reset(done); else tell();
     }
   });
   P.start(); if (ready) begin(); requestAnimationFrame(tick);
-  window.__koi = { get push() { return GS.length && Math.max.apply(null, GS.map(function (q) { return Math.hypot(q.ox, q.oy); })).toFixed(1); }, get beads() { return beads.length; }, get phase() { return phase; }, get fed() { return V; }, get stir() { return stir; }, get ready() { return ready; }, get flat() { return !!F2; }, get wet() { return !!(G && G.wet); }, get water() { return C; }, get lines() { return LN.map(function (l) { return { t: l.t, f: l.f, x0: l.x0, x1: l.x1, y: l.by, sign: !!l.sign, at: l.at }; }); }, get box() { return BOX; }, get px() { return [cv.width, cv.height, Q]; }, get fish() { return fish.map(function (f) { return { x: f.x, y: f.y, d: f.d, v: f.v, om: f.om, L: f.L, on: f.on, al: f.al }; }); }, get sounds() { return Object.keys(BUF).sort().join(); }, get audio() { return AC && AC.state; } };
+  window.__koi = { get push() { return GS.length && Math.max.apply(null, GS.map(function (q) { return Math.hypot(q.ox, q.oy); })).toFixed(1); }, get beads() { return beads.length; }, get trying() { return trying; }, get phase() { return phase; }, get fed() { return V; }, get stir() { return stir; }, get ready() { return ready; }, get flat() { return !!F2; }, get wet() { return !!(G && G.wet); }, get water() { return C; }, get lines() { return LN.map(function (l) { return { t: l.t, f: l.f, x0: l.x0, x1: l.x1, y: l.by, sign: !!l.sign, at: l.at }; }); }, get box() { return BOX; }, get px() { return [cv.width, cv.height, Q]; }, get fish() { return fish.map(function (f) { return { x: f.x, y: f.y, d: f.d, v: f.v, om: f.om, L: f.L, on: f.on, al: f.al }; }); }, get sounds() { return Object.keys(BUF).sort().join(); }, get audio() { return AC && AC.state; } };
 })();

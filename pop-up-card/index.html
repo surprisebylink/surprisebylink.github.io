@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="../assets/studio.css?v=3">
 <link rel="stylesheet" href="../assets/fill.css">
 <link rel="stylesheet" href="../assets/play.css">
-<link rel="stylesheet" href="../assets/try.css">
+<link rel="stylesheet" href="../assets/try.css?v=2">
 <link rel="stylesheet" href="tool.css">
 <script type="application/ld+json">
 {
@@ -162,13 +162,13 @@
       <h1>Your story, as a pop-up book.</h1>
       <p class="notice" id="bad-link" hidden>That link looks incomplete, so it could not be opened. Ask the sender to copy it again, or make your own below.</p>
       <p class="lede">Pick a few places and write a line for each. They walk two paper people down the road, and every stop unfolds in front of them.</p>
-      <button type="button" class="try-top" id="try-top"><img src="flat/cafe-s.webp" width="48" height="48" alt=""><span>Try it first<small>About 15 seconds</small></span></button>
+      <button type="button" class="try-top" id="try-top"><img src="flat/cafe-s.webp" loading="lazy" width="48" height="48" alt=""><span>Try it first<small>About 15 seconds</small></span></button>
     </div>
 
     <section class="preview" aria-label="The pop-up book">
       <div class="sticky">
       <article class="stage view" id="stage" data-theme="story">
-        <canvas class="art" id="art" aria-hidden="true"></canvas><div class="wait" id="wait"><picture class="try-still"><source media="(max-width: 900px)" srcset="flat/still-tall.webp"><source media="(min-width: 1700px)" srcset="flat/still-big.webp"><img src="flat/still-wide.webp" width="1040" height="1000" alt="" fetchpriority="high"></picture><p>Unfolding the paper…</p></div><div class="flat" id="flat" hidden></div><i class="finger" id="finger" aria-hidden="true" hidden></i>
+        <canvas class="art" id="art" aria-hidden="true"></canvas><div class="wait" id="wait"><p>Unfolding the paper…</p></div><script>if (!/^#o=/.test(location.hash)) document.getElementById("wait").insertAdjacentHTML("afterbegin", `<picture class="try-still"><source media="(max-width: 900px)" srcset="flat/still-tall.webp"><source media="(min-width: 1700px)" srcset="flat/still-big.webp"><img src="flat/still-wide.webp" width="1040" height="1000" alt="" fetchpriority="high"></picture>`)</script><div class="flat" id="flat" hidden></div><i class="finger" id="finger" aria-hidden="true" hidden></i>
         <button type="button" class="mute" id="btn-mute" aria-pressed="false">Sound on</button>
         <p class="say" id="say" role="status"></p>
         <button type="button" class="btn help" id="help" hidden>Open the book</button>

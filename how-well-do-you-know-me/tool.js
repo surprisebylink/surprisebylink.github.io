@@ -15,11 +15,13 @@
   var $ = function (id) { return document.getElementById(id); };
   var stage = $('stage'), keys = $('keys'), say = $('say'), end = $('end'), scene = $('scene');
   var run = M.sequence(), bits = M.bits(stage), title0 = document.title;
-  var state, isRecipient = false, now = 0, firsts = 0, missed = false, busy = false, wrongs = 0, turn = 0, sheets = [], hint = '';
+  var state, isRecipient = false, now = 0, firsts = 0, missed = false, busy = false, wrongs = 0, turn = 0, sheets = [], hint = '', T = window.SurpriseTry, trying = false, went = false;
 
   /* The rendered scene. When its pictures cannot load, the plain drawing in the page takes over. */
   var here = document.currentScript.src.replace(/[^/]*$/, '') + 'art/';
-  var S = window.LockScene(stage, scene, { base: here, reduce: M.reduce, eager: /^#k=/.test(location.hash), metal: METAL, ready: function () { stage.classList.add('is-ready'); stage.classList.remove('is-waiting'); if (hint) { say.textContent = hint; hint = ''; } }, more: turnSheets });
+  var S = window.LockScene(stage, scene, { base: here, reduce: M.reduce, eager: /^#k=/.test(location.hash), metal: METAL, ready: function () { stage.classList.add('is-ready'); stage.classList.remove('is-waiting'); melt(); if (hint) { say.textContent = hint; hint = ''; } }, more: turnSheets });
+  /* The still chest lies on top until the real one is there, then it melts into it. */
+  function melt() { var w = $('still'); if (!w || w.hidden) return; if (M.reduce || !stage.classList.contains('has-art')) { w.hidden = true; return; } w.classList.add('off'); setTimeout(function () { w.hidden = true; }, 700); }
   function el(n, i) { return $((S.art ? '' : 's-') + n + '-' + i); }
   function turnSheets() { [0, 1, 2].forEach(function (i) { if (!sheets[i]) { sheets[i] = new Image(); sheets[i].onload = function () { sheets[i].ok = true; }; sheets[i].src = here + 'k' + i + '-turn.webp'; } }); }
   /* A point of the scene, in its own units, as page coordinates. */
@@ -193,6 +195,7 @@
     then(long || (was < 2 ? 960 : 820), function () {
       if (was < 2) {
         run.stop(); now++; locks(); S.set(now); hang(); busy = false;
+        if (trying && !went) { T.done(); return; } /* one lock is enough to see what it is */
         if (!M.reduce) { keys.querySelectorAll('.key').forEach(function (k, i) { run.move(k, [{ transform: 'translateY(-26px) rotate(9deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 460, delay: i * 80, easing: M.SPRING, fill: 'backwards' }); }); run.rest([$('ask')], 0); }
         if (byKey) focusKey();
       } else open();
@@ -222,6 +225,7 @@
       if (art_) [$('e-score'), document.querySelector('.e-btns')].forEach(function (e, i) { run.move(e, [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 460, delay: wait + (long ? 1050 : 500) + i * 110, easing: M.GLIDE, fill: 'backwards' }); });
     }
     $('e-card').focus({ preventScroll: true });
+    if (trying) { var now_ = turn; setTimeout(function () { if (trying && now_ === turn) T.done(true); }, M.reduce ? 900 : 4400); }
   }
 
   /* A key can be dragged to the lock or simply tapped. */
@@ -266,11 +270,21 @@
     route(); document.querySelector('.fill-tabs button').click(); window.scrollTo(0, 0);
   });
 
+  /* ---------- Try it first: the first lock, with the question that is in the form now ---------- */
+  document.addEventListener('try:start', function () { trying = true; went = false; firsts = wrongs = 0; listen(); S.more(); show(0); tell('One key is right. The other two snap.'); });
+  document.addEventListener('try:more', function () {
+    went = true; say.textContent = 'Two locks to go.';
+    if (!M.reduce) keys.querySelectorAll('.key').forEach(function (k, i) { run.move(k, [{ transform: 'translateY(-26px) rotate(9deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 460, delay: i * 80, easing: M.SPRING, fill: 'backwards' }); });
+    focusKey();
+  });
+  document.addEventListener('try:stop', function () { trying = went = false; if (!isRecipient) preview(); });
+
   /* ---------- Maker ---------- */
   function radio(n) { var e = document.querySelector('input[name="' + n + '"]:checked'); return e ? e.value : ''; }
   function link() { return L.url(KEY, pack(state)); }
   function step() { return document.body.dataset.step || 'lock1'; }
   function preview() {
+    if (trying) { T.stop(); return; }
     var s = step(), n = { lock1: 0, lock2: 1, lock3: 2 }[s];
     if (s === 'inside') { show(3, true); $('e-score').hidden = true; } else { firsts = 0; show(n || 0); tell('Try it. Drag a key to the lock, or tap one.'); }
   }
@@ -284,13 +298,15 @@
     preview();
   }
   function maker() {
-    var f = $('controls'); f.addEventListener('input', update); f.addEventListener('change', update);
+    /* Until something is written the button to try it hangs where the keys will be. */
+    function typed() { document.body.classList.add('is-typed'); }
+    var f = $('controls'); f.addEventListener('input', typed); f.addEventListener('change', typed); f.addEventListener('input', update); f.addEventListener('change', update);
     document.addEventListener('fill:step', function () { if (!isRecipient) preview(); });
     /* A ready-made question brings its two wrong keys along. */
     f.addEventListener('click', function (e) {
       var b = e.target.closest('[data-ask]'); if (!b) return;
       var d = JSON.parse(b.dataset.ask), i = d[0]; $('f-q' + i).value = b.textContent; $('f-b' + i).value = d[1]; $('f-c' + i).value = d[2]; $('f-a' + i).value = '';
-      update(); $('f-a' + i).focus();
+      typed(); update(); $('f-a' + i).focus();
     });
     $('link-out').addEventListener('focus', function () { this.select(); });
     $('btn-copy').addEventListener('click', function () { L.copy(link()).then(function (ok) { $('copy-status').textContent = ok ? 'Link copied. Paste it into a message.' : 'Could not copy. Select the link below and copy it by hand.'; if (!ok) $('link-out').select(); }); });
@@ -305,5 +321,5 @@
   }
   maker(); route();
   window.addEventListener('hashchange', route); window.addEventListener('popstate', route);
-  window.__locks = { get heard() { return heard ? Object.keys(heard).length : 0; }, get now() { return now; }, get firsts() { return firsts; }, get busy() { return busy; }, scene: S };
+  window.__locks = { get trying() { return trying; }, get heard() { return heard ? Object.keys(heard).length : 0; }, get now() { return now; }, get firsts() { return firsts; }, get busy() { return busy; }, scene: S };
 })();

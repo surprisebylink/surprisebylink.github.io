@@ -25,7 +25,8 @@
 <link rel="stylesheet" href="../assets/studio.css?v=3">
 <link rel="stylesheet" href="../assets/fill.css">
 <link rel="stylesheet" href="../assets/play.css">
-<link rel="stylesheet" href="tool.css">
+<link rel="stylesheet" href="../assets/try.css?v=2">
+<link rel="stylesheet" href="tool.css?v=2">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -135,7 +136,7 @@
 </script>
 <script src="../assets/stats.js" defer></script>
 </head>
-<body class="studio has-fill wide p-shadow">
+<body class="studio has-fill wide p-shadow has-try">
 <a class="skip maker-only" href="#controls">Skip to the maker</a>
 
 <header class="top maker-only">
@@ -153,16 +154,18 @@
       <h1>Hide a message in a shadow</h1>
       <p class="notice" id="bad-link" hidden>That link looks incomplete, so it could not be opened. Ask the sender to copy it again, or make your own below.</p>
       <p class="lede">They get a mess of paper scraps and a lamp. In one place, and only there, the shadow turns into your words.</p>
+      <button type="button" class="try-top" id="try-top"><img src="art/face.webp" loading="lazy" width="48" height="48" alt=""><span>Try it first<small>About 10 seconds</small></span></button>
     </div>
 
     <section class="preview" aria-label="The lamp and the paper scraps">
       <div class="sticky">
       <article class="stage view" id="stage" data-theme="rose">
-        <div class="art" id="art" role="group" tabindex="0" aria-label="A lamp in front of paper scraps. Move it with the arrow keys, or use the Show me button."></div><p id="flat" aria-hidden="true" hidden></p><div class="after" aria-hidden="true"><p id="line"></p><p id="from"></p></div>
+        <div class="art" id="art" role="group" tabindex="0" aria-label="A lamp in front of paper scraps. Move it with the arrow keys, or use the Show me button."></div><div class="wait" id="wait"><p>Lighting the lamp…</p></div><script>if (!/^#h=/.test(location.hash)) document.getElementById("wait").insertAdjacentHTML("afterbegin", `<picture class="try-still"><source media="(max-width: 900px)" srcset="art/still-tall.webp"><source media="(min-width: 1700px)" srcset="art/still-big.webp"><img src="art/still-wide.webp" width="1040" height="1008" alt="" fetchpriority="high"></picture>`)</script><p id="flat" aria-hidden="true" hidden></p><div class="after" aria-hidden="true"><p id="line"></p><p id="from"></p></div>
         <button type="button" class="mute" id="btn-mute" aria-pressed="false">Sound on</button>
         <p class="say" id="say" role="status"></p>
         <button type="button" class="btn help" id="help" hidden>Show me</button>
         <div class="end" id="end" hidden><button type="button" class="btn" id="btn-back">Hide one back</button><button type="button" class="btn quiet" id="btn-again">Again</button></div>
+        <button type="button" class="btn try-start" id="try-start">Try it first<small>About 10 seconds</small></button><button type="button" class="try-out" id="try-out">Back to the form</button><div class="try-end" id="try-end" role="status" data-part="You found it. Yours can hide any few words." data-whole="That is the whole trick. New words make a new mess." hidden><p id="try-say"></p><button type="button" class="btn" id="try-make">Make mine</button><button type="button" class="btn quiet" id="try-more">Hide it again</button></div>
         <div class="sr" id="plain" role="status"></div>
       </article>
       <p class="recipient-only own-link"><a href="./">Make your own</a></p>
@@ -247,7 +250,8 @@
 <script src="../assets/motion.js"></script>
 <script src="../assets/play.js"></script>
 <script src="../assets/hear.js"></script>
-<script src="tool.js"></script>
+<script src="../assets/try.js"></script>
+<script src="tool.js?v=2"></script>
 <script src="../assets/studio.js?v=3"></script>
 <script src="../assets/fill.js"></script>
 </body>

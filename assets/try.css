@@ -11,9 +11,9 @@
 .view .try-start::before { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 3px solid #fff8e8; opacity: 0; pointer-events: none; animation: try-ring 2.8s ease-out 1.2s infinite; }
 @keyframes try-ring { 0% { transform: scale(1); opacity: .85; } 55%, 100% { transform: scale(1.16, 1.42); opacity: 0; } }
 /* once they are writing, the picture shows their own words: the button steps aside into the corner */
-.has-try:not([data-step="people"]) .view .try-start { left: auto; right: 14px; bottom: auto; top: 14px; translate: none; min-height: 46px; padding: 0 20px; align-content: center; }
-.has-try.studio:not([data-step="people"]) .view .btn.try-start { font-size: 1.15rem; }
-.has-try:not([data-step="people"]) .view .try-start :is(small), .has-try:not([data-step="people"]) .view .try-start::before { display: none; }
+.has-try:has(.fill-step:first-of-type[hidden]) .view .try-start { left: auto; right: 14px; bottom: auto; top: 14px; translate: none; min-height: 46px; padding: 0 20px; align-content: center; }
+.has-try.studio:has(.fill-step:first-of-type[hidden]) .view .btn.try-start { font-size: 1.15rem; }
+.has-try:has(.fill-step:first-of-type[hidden]) .view .try-start :is(small), .has-try:has(.fill-step:first-of-type[hidden]) .view .try-start::before { display: none; }
 :is(.is-recipient, .is-trying, .no-try, [data-step="send"]) :is(.try-start, .try-top) { display: none !important; }
 
 .try-top { display: none; }
@@ -43,7 +43,7 @@ body.is-trying .view .mute { display: block; }
 /* On a low laptop screen the picture is taller than the window: what has to be pressed stays above the edge of the window. */
 @media (min-width: 901px) {
   .has-try:not(.is-recipient) .view :is(.try-start, .help, .try-end) { --under: max(0px, calc(100cqh - 100svh + 74px)); }
-  .has-try[data-step="people"]:not(.is-recipient) .view .try-start { bottom: calc(26px + var(--under)); }
+  .has-try:not(.is-recipient, :has(.fill-step:first-of-type[hidden])) .view .try-start { bottom: calc(26px + var(--under)); }
   .has-try:not(.is-recipient) .view .help { bottom: calc(14px + var(--under)); }
   .has-try:not(.is-recipient) .view .try-end { bottom: calc(12px + var(--under)); }
 }

@@ -18,3 +18,20 @@
 .sw-rose { background: linear-gradient(135deg, #8b93c4 50%, #ff9f78 50%); } .sw-sea { background: linear-gradient(135deg, #7fa3c9 50%, #7fe3d0 50%); } .sw-gold { background: linear-gradient(135deg, #9a8cc8 50%, #ffd25e 50%); }
 @container (min-aspect-ratio: 23/20) { .view .after { top: 64%; } .view #line { font-size: clamp(1.15rem, min(3cqw, 6.4cqh), 2.2rem); } .view #from { margin-top: 2px; } .view #flat { font-size: clamp(2.2rem, 9cqw, 7rem); } }
 @media (prefers-reduced-motion: reduce) { .view .after, #art canvas { transition: none !important; } }
+/* try it first */
+.p-shadow .wait { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; background: #20244a; } .p-shadow .wait[hidden], .p-shadow.is-recipient .wait { display: none; }
+.p-shadow .wait p { margin: 0; padding: .6em 1.3em .66em; border-radius: 999px; background: rgb(20 18 48 / .8); color: #ffe2b0; font: 700 1.2rem/1.1 var(--font-ui); }
+.p-shadow .try-still img { object-position: 50% 50%; }
+.p-shadow .try-top { background: var(--pop); color: var(--pop-ink); }
+.p-shadow .view .btn.try-start { background: #ffd23f; color: #2a1600; } .p-shadow .view .try-start::before { border-color: #ffe9a6; }
+.p-shadow.is-trying .view .say { top: 64px; }
+.p-shadow .view .try-end { background: #fff6e2; color: #2a1230; } .p-shadow .view .try-end .btn { background: #4b3bc4; color: #fff; } .p-shadow .view .try-end .btn.quiet { background: #e9e0f4; color: #2a1230; }
+/* The line under the shadow keeps above the button and above the panel at the end. */
+.p-shadow.has-try:not(.is-recipient) .view .after { --under: 0px; --room: 214px; top: min(66%, calc(100% - var(--under) - var(--room))); }
+/* While trying: in the middle between the shadow and the panel at the end, however long it is. */
+.p-shadow.has-try.is-trying:not(.is-recipient) .view .after { --panel: 170px; top: 57%; bottom: calc(var(--under) + var(--panel)); display: grid; align-content: center; } @container (max-width: 480px) and (max-height: 700px) { .p-shadow.has-try.is-trying:not(.is-recipient) .view .after { --panel: 160px; align-content: end; } } @container (max-height: 600px) { .p-shadow.has-try.is-trying:not(.is-recipient) .view .after #line { font-size: 1.05rem; line-height: 1.08; } .p-shadow.has-try.is-trying:not(.is-recipient) .view .after #from { margin-top: 3px; font-size: 1rem; } }
+@container (min-width: 640px) { .p-shadow.has-try.is-trying:not(.is-recipient) .view .after { --panel: 96px; } }
+@media (min-width: 901px) { .p-shadow.has-try:not(.is-recipient) .view .after { --under: max(0px, calc(100cqh - 100svh + 74px)); } }
+/* a phone on its side: the panel at the end is one low row, so the words above it stay in sight */
+@container (min-aspect-ratio: 5/4) and (max-height: 520px) { .p-shadow .view .try-end:not([hidden]) { display: flex; left: 50%; bottom: 8px; translate: -50% 0; width: max-content; max-width: calc(100% - 20px); padding: 7px 8px 8px 18px; gap: 12px; } .p-shadow .view .try-end p { margin: 0; max-width: 17rem; font-size: .98rem; text-align: left; } .p-shadow .view .try-end .btn, .p-shadow .view .try-end .btn + .btn { min-height: 44px; margin: 0; padding: 0 16px; font-size: 1rem; } .p-shadow .view .try-end .btn + .btn { margin-left: -4px; } .p-shadow .view .btn.try-start { min-height: 60px; padding: 8px 30px 9px; font-size: 1.4rem; } .p-shadow.has-try .view .try-start { bottom: 12px; } }
+@container (min-aspect-ratio: 5/4) and (max-height: 520px) { .p-shadow.is-trying .view .say { top: 18px !important; left: 170px; right: 120px; } .p-shadow.has-try.is-trying:not(.is-recipient) .view .after { --panel: 68px; } }

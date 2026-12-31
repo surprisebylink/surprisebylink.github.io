@@ -134,11 +134,11 @@ body:not(.is-recipient) .e-btns, body:not(.is-recipient) #score-status, body:not
 @media (max-width: 600px) { .has-art .e-btns { gap: 7px; } .has-art .e-btns button { min-height: 46px; padding: 0 13px; font-size: .95rem; white-space: nowrap; } }
 @media (max-width: 380px) { .keys { --k: 37px; } .tag { font-size: .95rem; min-height: 66px; padding: 18px 5px 8px; } .tag.is-long { font-size: .84rem; } .keys { gap: 6px; } }
 /* On a phone the chest comes first: edge to edge, with little curtain above. */
-@media (max-width: 600px) { .p-locks.is-recipient .preview .stage.has-art { padding-top: 60px; } .is-recipient .has-art .game { grid-template-columns: minmax(0, 1fr); } .is-recipient .has-art:not(.is-open) .game > .scene { --t: 2.04; --b: 2.14; width: min(100vw, 460px, 46vh * 1.172); width: min(100vw, 460px, 46svh * 1.172); aspect-ratio: 1.172; } }
-@media (max-width: 600px) and (max-height: 700px) { .p-locks.is-recipient .preview .stage { padding: 60px 12px 58px; } .p-locks.is-recipient .preview .stage.is-open { padding-bottom: 68px; } .scene, .game > .scene { --t: 2.04; --b: 2.1; width: min(100%, 34svh * 1.184); aspect-ratio: 1.184; margin-top: 0; } .keys { --k: 32px; } .no-art .k-art { height: 66px; width: 33px; } .no-art .k-art.half { left: calc(50% - 16.5px); } .has-art .tag { min-height: 60px; padding: 22px 5px 6px; } .for { margin-bottom: 2px; font-size: 1rem; } .nth { margin-bottom: 1px; font-size: .92rem; } .ask { font-size: 1.6rem; } .ask.is-long { font-size: 1.35rem; } .say { margin: 0 0 2px; font-size: .98rem; } .is-open .game > .scene { width: min(100%, 32svh * .951); } .e-card { padding: 18px; } }
+@media (max-width: 600px) { .p-locks:is(.is-recipient, .is-trying) .preview .stage.has-art { padding-top: 60px; } :is(.is-recipient, .is-trying) .has-art .game { grid-template-columns: minmax(0, 1fr); } :is(.is-recipient, .is-trying) .has-art:not(.is-open) .game > .scene { --t: 2.04; --b: 2.14; width: min(100vw, 460px, 46vh * 1.172); width: min(100vw, 460px, 46svh * 1.172); aspect-ratio: 1.172; } }
+@media (max-width: 600px) and (max-height: 700px) { .p-locks:is(.is-recipient, .is-trying) .preview .stage { padding: 60px 12px 58px; } .p-locks:is(.is-recipient, .is-trying) .preview .stage.is-open { padding-bottom: 68px; } .scene, .game > .scene { --t: 2.04; --b: 2.1; width: min(100%, 34svh * 1.184); aspect-ratio: 1.184; margin-top: 0; } .keys { --k: 32px; } .no-art .k-art { height: 66px; width: 33px; } .no-art .k-art.half { left: calc(50% - 16.5px); } .has-art .tag { min-height: 60px; padding: 22px 5px 6px; } .for { margin-bottom: 2px; font-size: 1rem; } .nth { margin-bottom: 1px; font-size: .92rem; } .ask { font-size: 1.6rem; } .ask.is-long { font-size: 1.35rem; } .say { margin: 0 0 2px; font-size: .98rem; } .is-open .game > .scene { width: min(100%, 32svh * .951); } .e-card { padding: 18px; } }
 @media (max-width: 600px) and (max-height: 600px) { .scene, .game > .scene { width: min(100%, 30svh * 1.184); } .is-open .game > .scene { width: min(100%, 32svh * .951); } .keys { --k: 29px; } .has-art .tag { min-height: 56px; padding: 21px 4px 5px; } }
-@media (max-width: 600px) and (max-height: 700px) { .is-recipient .has-art:not(.is-open) .game > .scene { width: min(100vw, 37svh * 1.172); } }
-@media (max-width: 600px) and (max-height: 600px) { .is-recipient .has-art:not(.is-open) .game > .scene { width: min(100vw, 31svh * 1.172); } }
+@media (max-width: 600px) and (max-height: 700px) { :is(.is-recipient, .is-trying) .has-art:not(.is-open) .game > .scene { width: min(100vw, 37svh * 1.172); } }
+@media (max-width: 600px) and (max-height: 600px) { :is(.is-recipient, .is-trying) .has-art:not(.is-open) .game > .scene { width: min(100vw, 31svh * 1.172); } }
 /* A phone on its side: the box on the left, the question and the keys on the right. */
 @media (min-width: 560px) and (max-height: 520px) {
   .is-recipient .game { max-width: 860px; grid-template-columns: 1fr 1.2fr; column-gap: 26px; align-items: center; }
@@ -149,3 +149,46 @@ body:not(.is-recipient) .e-btns, body:not(.is-recipient) #score-status, body:not
   .is-recipient .ask { font-size: 1.5rem; } .keys { --k: 32px; } .is-recipient .no-art .k-art { height: 60px; width: 30px; } .is-recipient .no-art .k-art.half { left: calc(50% - 15px); } .is-recipient .tag { min-height: 56px; }
 }
 @media (prefers-reduced-motion: reduce) { .lock, .k-art, .tag, #s-lid { transition: none; } .has-art .lock .sway, .has-art .hang, .glow i, .has-art .back { animation: none !important; } }
+/* try it first */
+.scene > .still { visibility: visible !important; z-index: 1; left: -133.67%; width: 367.35%; top: calc((var(--t) - 8) / (var(--t) + var(--b)) * 100%); height: calc(1600% / (var(--t) + var(--b))); -webkit-mask: linear-gradient(90deg, #0000, #000 8% 92%, #0000), linear-gradient(#0000, #000 12%); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, #0000, #000 8% 92%, #0000) intersect, linear-gradient(#0000, #000 12%); transition: opacity .6s; } .scene > .still.off { opacity: 0; }
+.scene > .still[hidden], .is-recipient .still, .no-art .still, .is-open .still { display: none; }
+.has-try:not(.is-recipient) .stage.locks:not(.no-art) { background: linear-gradient(var(--wall) 45%, var(--wood) 65%); }
+.tryer { position: absolute; z-index: 5; inset: 0 var(--pad) 0 calc(45% + 20px); container-type: size; pointer-events: none; } .tryer > * { pointer-events: auto; } .is-recipient .tryer { display: none; }
+.tryer .btn { min-height: 50px; padding: 0 24px; border: 0; border-radius: 999px; background: #ffd23f; color: #2a1600; font: 700 1.05rem var(--font-ui); cursor: pointer; box-shadow: 0 2px 0 #a87a10, 0 10px 24px rgb(20 6 0 / .5); } .tryer .btn.quiet { background: #fff8e6; color: #2a1600; box-shadow: inset 0 0 0 2px #b08a4a; }
+.tryer .btn:focus-visible { outline: 3px solid #2447d8; outline-offset: 3px; box-shadow: 0 0 0 3px #fff; }
+.studio .tryer .btn.try-start { min-height: 76px; padding: 12px 38px 13px; font-weight: 800; letter-spacing: -.03em; } .p-locks .tryer .try-start::before { border-color: #ffe9a6; }
+.p-locks .try-top { background: var(--pop); color: var(--pop-ink); }
+.p-locks .tryer .try-out { background: rgb(20 8 4 / .78); } .p-locks.is-trying .mute { display: block; background: rgb(20 8 4 / .78); }
+.tryer .try-end { background: radial-gradient(120% 90% at 30% 10%, #fff9e8, #0000 60%), linear-gradient(170deg, #fbefd2, #ecd6a8); color: #2a1600; }
+.p-locks.has-try:not(.is-recipient, .is-trying, .is-typed, :has(.fill-step:first-of-type[hidden])) :is(.keys, .say) { visibility: hidden; }
+.is-tried .keys { visibility: hidden; }
+/* something is written, or another question is open: the keys are back and the button sits in the corner */
+.p-locks.is-typed .tryer .try-start { left: auto; right: 14px; bottom: auto !important; top: 14px; translate: none; min-height: 46px; padding: 0 20px; align-content: center; } .studio:is(.is-typed, :has(.fill-step:first-of-type[hidden])) .tryer .btn.try-start { min-height: 46px; padding: 0 20px; font-size: 1.15rem; } .is-typed .tryer .try-start :is(small), .p-locks.is-typed .tryer .try-start::before { display: none; }
+@media (min-width: 901px) {
+  .has-try.p-locks:not(.is-recipient) .preview .stage.beside { padding-top: 134px; padding-bottom: 24px; } .has-try.p-locks:not(.is-recipient) .game { margin-top: 0; min-height: calc(100svh - 158px); align-content: center; }
+  .p-locks.is-trying .is-open .game { min-height: calc(100svh - 236px); } .p-locks.is-trying .is-open:not(.no-art) .game > .scene { width: min(100%, 460px, 39svh * .951, max(150px, (100svh - 500px) * .951)); }
+  .p-locks.has-try .tryer :is(.try-start, .try-end) { --under: max(0px, calc(100cqh - 100svh)) !important; } .p-locks.has-try:not(.is-typed, .is-recipient, :has(.fill-step:first-of-type[hidden])) .tryer .try-start { bottom: calc(max(26px, 8svh) + var(--under)); }
+  /* on a low window the chest gives way, so that the keys stay above the edge */
+  .p-locks.has-try:not(.is-recipient) .stage:not(.is-open) .game > .scene { width: min(100%, 460px, 41svh * 1.1449, max(170px, (100svh - 484px) * 1.1449)); }
+  .p-locks .tryer .try-out { top: 82px; left: 0; } .p-locks.is-trying .mute { top: 82px; right: var(--pad); } .p-locks.has-try:is(.is-typed, :has(.fill-step:first-of-type[hidden])) .tryer .try-start { top: 82px; right: 0; }
+}
+@media (max-width: 900px) {
+  .tryer { inset: 0; } .p-locks.has-try:not(.is-recipient) .preview .stage.beside { padding-top: 66px; }
+  .p-locks.is-trying:not(.is-recipient) .preview .stage.beside { position: fixed; inset: 0; z-index: 60; height: 100vh; height: 100dvh; min-height: 0; padding: 66px 14px 24px; border-radius: 0; }
+  .p-locks.is-trying .tryer .try-out { top: 14px; left: 14px; }
+}
+/* the open box stands a little higher, so the panel at the end does not cover the score */
+@media (max-width: 600px) { .p-locks.is-trying:not(.is-recipient) .preview .stage.beside.is-open { padding-bottom: 176px; } }
+@media (max-width: 600px) and (max-height: 700px) { .p-locks.is-trying:not(.is-recipient) .preview .stage.beside { padding: 62px 12px 12px; } .p-locks.is-trying:not(.is-recipient) .preview .stage.beside.is-open { padding-bottom: 170px; } }
+/* on its side */
+@media (min-width: 560px) and (max-width: 900px) and (max-height: 520px) {
+  .is-trying .game { max-width: 860px; grid-template-columns: 1fr 1.2fr; column-gap: 26px; align-items: center; }
+  .is-trying .game > .scene { grid-column: 1; grid-row: 1 / 9; align-self: center; --t: 1.9; --b: 2.3; width: min(100%, 80svh * 1.16); aspect-ratio: 1.166; margin: 0; } .is-trying .is-open .game > .scene { --t: 3.05; --b: 2.15; width: min(100%, 76svh * .942); aspect-ratio: .942; }
+  .is-trying .game > :not(.scene), .is-trying .play-top > *, .is-trying .end > * { grid-column: 2; } .is-trying .has-art.is-open .game { align-content: center; }
+  .p-locks.is-trying:not(.is-recipient) .preview .stage.beside { padding: 20px 20px 14px; } .p-locks.is-trying .game { margin: auto; }
+  .p-locks.is-trying .mute { left: auto; right: 14px; top: auto; bottom: 14px; } .p-locks.is-trying .tryer .try-out { top: auto; bottom: 14px; } .p-locks.is-tried .mute { visibility: hidden; } .is-trying .has-art .e-card { padding: 16px 20px; } .is-trying .has-art .e-msg { margin: 4px 0; font-size: 1.6rem; } .is-trying .has-art .e-msg.is-long { font-size: 1.15rem; } .has-art .e-btns { gap: 7px; } .has-art .e-btns button { min-height: 46px; padding: 0 14px; font-size: .95rem; }
+  .is-trying .ask { font-size: 1.5rem; } .keys { --k: 32px; } .is-trying .no-art .k-art { height: 60px; width: 30px; } .is-trying .no-art .k-art.half { left: calc(50% - 15px); } .is-trying .tag { min-height: 56px; }
+}
+@container (min-aspect-ratio: 5/4) and (max-height: 520px) { .tryer .try-end:not([hidden]) { left: auto; right: 10px; bottom: 10px; width: min(54cqw, 26rem); } .tryer .try-end p { max-width: none; } }
+@container (max-width: 379px) { .tryer .btn, .tryer .try-end .btn { padding: 0 15px; font-size: 1rem; } .tryer .try-end .btn { margin: 0 2px; } }
+@media (max-width: 600px) and (max-height: 640px) { .p-locks.is-tried :is(.say, .e-score) { visibility: hidden; } .p-locks.is-trying:not(.is-recipient) .preview .stage.beside.is-open { padding-bottom: 150px; } }
