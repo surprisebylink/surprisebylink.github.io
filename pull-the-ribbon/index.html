@@ -25,8 +25,9 @@
 <link rel="stylesheet" href="../assets/studio.css?v=3">
 <link rel="stylesheet" href="../assets/fill.css">
 <link rel="stylesheet" href="../assets/play.css">
+<link rel="stylesheet" href="../assets/try.css?v=2">
 <link rel="stylesheet" href="../assets/draw.css">
-<link rel="stylesheet" href="tool.css?v=2">
+<link rel="stylesheet" href="tool.css?v=3">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -160,7 +161,7 @@
 </script>
 <script src="../assets/stats.js" defer></script>
 </head>
-<body class="studio has-fill wide p-ribbon">
+<body class="studio has-fill wide p-ribbon has-try">
 <a class="skip maker-only" href="#controls">Skip to the maker</a>
 
 <header class="top maker-only">
@@ -178,17 +179,19 @@
       <h1>A gift box with a whole forest inside</h1>
       <p class="notice" id="bad-link" hidden>That link looks incomplete, so it could not be opened. Ask the sender to copy it again, or make your own below.</p>
       <p class="lede">They pull the bow. Your photos jump out, a forest grows, the ribbon runs off through the snow, and at the end it writes your words across the sky.</p>
+      <button type="button" class="try-top" id="try-top"><img src="art/face.webp" loading="lazy" width="48" height="48" alt=""><span>Try it first<small>About 15 seconds</small></span></button>
     </div>
 
     <section class="preview" aria-label="The gift box">
       <div class="sticky">
       <article class="stage view" id="stage" data-theme="red">
-        <canvas class="art" id="art" aria-hidden="true"></canvas><div class="card" id="card" role="status" hidden><p id="c-to"></p><p id="c-text"></p><p id="c-from"></p><div class="prints" id="prints" hidden></div></div><button type="button" class="big" id="big" aria-label="Close the photo" hidden></button>
+        <canvas class="art" id="art" aria-hidden="true"></canvas><div class="card" id="card" role="status" hidden><p id="c-to"></p><p id="c-text"></p><p id="c-from"></p><div class="prints" id="prints" hidden></div></div><button type="button" class="big" id="big" aria-label="Close the photo" hidden></button><div class="wait" id="wait"></div><script>if (!/^#r=/.test(location.hash)) document.getElementById("wait").innerHTML = `<picture class="try-still"><source media="(max-width: 900px)" srcset="art/still-tall.webp"><source media="(min-width: 1700px)" srcset="art/still-big.webp"><img src="art/still-wide.webp" width="1040" height="1048" alt="" fetchpriority="high"></picture>`</script>
         <button type="button" class="mute" id="btn-mute" aria-pressed="false">Sound on</button>
         <p class="say" id="say" role="status"></p>
         <button type="button" class="btn help" id="help" hidden>Pull the ribbon</button>
         <div class="end" id="end" hidden><button type="button" class="btn" id="btn-back">Wrap one back</button><button type="button" class="btn quiet" id="btn-again">Again</button><button type="button" class="report-link" id="btn-report" hidden>Report this box</button></div>
         <div class="report" id="report" role="dialog" aria-labelledby="report-say" hidden><p id="report-say" role="status"></p><button type="button" class="btn" id="btn-send-report">Report</button><button type="button" class="btn quiet" id="btn-no-report">Cancel</button></div>
+        <button type="button" class="btn try-start" id="try-start">Try it first<small>About 15 seconds</small></button><button type="button" class="try-out" id="try-out">Back to the form</button><div class="try-end" id="try-end" role="status" data-part="That is the whole ride. Your photos can jump out of the box, too." data-whole="That is the whole ride. Your photos can jump out of the box, too." hidden><p id="try-say"></p><button type="button" class="btn" id="try-make">Make mine</button><button type="button" class="btn quiet" id="try-more">Again</button></div>
         <div class="sr" id="plain" role="status"></div>
       </article>
       <p class="recipient-only own-link"><a href="./">Make your own</a></p>
@@ -278,7 +281,8 @@
 <script src="../assets/play.js"></script>
 <script src="../assets/draw.js"></script>
 <script src="../assets/hear.js"></script>
-<script src="tool.js?v=2"></script>
+<script src="../assets/try.js"></script>
+<script src="tool.js?v=3"></script>
 <script src="../assets/studio.js?v=3"></script>
 <script src="../assets/fill.js"></script>
 </body>

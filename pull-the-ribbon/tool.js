@@ -230,7 +230,8 @@ window.RibbonPhotos = function (o) {
     try { sessionStorage.setItem(LOST, lost + 1); sessionStorage.setItem(KEEP, JSON.stringify({ hash: location.hash, end: end, form: form, pics: Ph ? Ph.pics.length : 0, codes: Ph ? Ph.codes() : [] })); } catch (e) { return; }
     location.reload();
   }
-  function flat() { body.classList.add('is-simple'); script('flat.js?v=2'); }
+  /* The quieter version has no try-out: its pictures are the whole of it. */
+  function flat() { var w = document.getElementById('wait'); if (w) w.hidden = true; body.classList.add('no-try'); if (window.SurpriseTry) window.SurpriseTry.stop(); body.classList.add('is-simple'); script('flat.js?v=2'); }
   function able() { try { var c = document.createElement('canvas'); return !!(c.getContext('webgl2')); } catch (e) { return false; } }
   if (window.Motion.reduce || lost > 1 || !able() || /[?&]flat\b/.test(location.search)) return flat();
   script('journey3d.min.js?v=2', function () { try { play(); } catch (e) { if (window.console) console.warn(e); if (!window.__play) flat(); } }, flat);
@@ -268,9 +269,12 @@ window.RibbonPhotos = function (o) {
     '!': [3.6, 'M0 10L.4 10M2.600 1.500L1.900 7M1.600 9.400L1.600 10'], '?': [6, 'M0 10L.4 10M1 3.400C1.300 .6 6 .8 5.400 3.800C5 5.600 3 5.400 2.800 7.200M2.600 9.400L2.600 10'], '&': [8.4, 'M0 10L.4 10M7.400 10L2.200 3.600C.6 .6 5.800 .4 5 3.200C4.200 5.400 .8 6 .8 8C1.200 11 6 10.600 7 6.800M7.400 10L8.400 10'], "'": [2.4, 'M0 10L2.400 10M1.700 0L1.300 2.400'], '-': [5, 'M0 10L.3 10M.8 7.200L4.200 7.200'], '.': [2.6, 'M0 10L2.600 10'], ',': [2.6, 'M0 10L2.600 10M1.600 10L.9 12']
   };
     var COLORS = ['red', 'green', 'blue', 'gold'], $ = function (i) { return document.getElementById(i); }, J = window.Journey3D.mount(art), T = J.T, P, S, view = $('stage');
-    var stage = 'tied', at = 0, pull = 0, grab = null, held = false, sway = 0, swayTo = 0, speed = .6, rub = 0, clock = 0, last = 0, W = 0, H = 0, D = 0, built = '', lines = [], byKey = false, timers = [], heldFor = 0, slow = 0, frames = 0, words = null, ph = 0, grown = 0, sad = 0;
+    var stage = 'tied', at = 0, pull = 0, grab = null, held = false, sway = 0, swayTo = 0, speed = .6, rub = 0, clock = 0, last = 0, W = 0, H = 0, D = 0, built = '', lines = [], byKey = false, timers = [], heldFor = 0, slow = 0, frames = 0, words = null, ph = 0, grown = 0, sad = 0, T1 = window.SurpriseTry, trying = false, tune = false, melting = false, seen = 0;
     var probe = document.createElementNS('http://www.w3.org/2000/svg', 'path'), CACHE = {};
     function later(ms, f) { timers.push(setTimeout(f, ms)); }
+    function rec() { return P.isRecipient || trying; }
+    /* The still picture lies on top until the real one is there, then it melts into it. */
+    function melt() { var w = $('wait'); if (!w || w.hidden || melting) return; melting = true; if (P.reduce) { w.hidden = true; return; } setTimeout(function () { w.classList.add('off'); setTimeout(function () { w.hidden = true; }, 600); }, 260); }
     function plain(s) { return s.toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/\u2013|\u2014/g, '-').replace(/\u00df/g, 'ss').replace(/\u00e6/g, 'ae').replace(/\u0153/g, 'oe').replace(/\u00f8/g, 'o').normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
     function odd(s) { return Array.from(plain(s)).find(function (c) { return c !== ' ' && !Object.prototype.hasOwnProperty.call(ABC, c); }); }
     function glyph(c) {
@@ -281,8 +285,8 @@ window.RibbonPhotos = function (o) {
     function width(l) { return l.reduce(function (a, w) { return a + Array.from(w).reduce(function (b, c) { return b + ABC[c][0]; }, 0); }, 0) + (l.length - 1) * 4.5; }
     /* Lays the words out in the space there is; every line becomes one long path of points. */
     function build() {
-      var few = Ph.count && P.isRecipient && H < 700 ? (H < 600 ? .28 : .33) : .37, key = [P.state.m, W, H, P.isRecipient, few].join('|'); if (key === built) return; built = key;
-      var wide = W / H > 1.15, top = P.isRecipient ? (wide ? H * .09 : 104) : (wide ? 40 : 54), area = wide ? [W * .16, top, W * .68, H * .44] : [16, top, W - 32, H * few], list = plain(P.state.m || 'your words').split(' ').filter(function (w) { return w; }), best = null;
+      var few = Ph.count && P.isRecipient && H < 700 ? (H < 600 ? .28 : .33) : .37, key = [P.state.m, W, H, rec(), few].join('|'); if (key === built) return; built = key;
+      var wide = W / H > 1.15, top = rec() ? (wide ? trying ? Math.max(H * .09, 66) : H * .09 : 104) : (wide ? 40 : 54), area = wide ? [W * .16, top, W * .68, H * .44] : [16, top, W - 32, H * few], list = plain(P.state.m || 'your words').split(' ').filter(function (w) { return w; }), best = null;
       for (var n = 1; n <= Math.min(4, list.length); n++) {
         var goal = width(list) / n, L = [], l = []; list.forEach(function (w) { if (l.length && L.length < n - 1 && width(l.concat(w)) > goal * 1.15) { L.push(l); l = []; } l.push(w); }); L.push(l);
         var k = Math.min(area[2] / (Math.max.apply(null, L.map(width)) + 21), area[3] / (L.length * 15.5 + 3), 19); if (!best || k > best.k) best = { L: L, k: k };
@@ -304,12 +308,13 @@ window.RibbonPhotos = function (o) {
     function offer() { if (stage === 'tied' && !grab) help('Pull the ribbon'); }
     function finish() {
       stage = 'done'; at = T.end; $('plain').textContent = P.state.m; S.duck(1.2); S.play('open', .75);
-      later(700, function () { card(P.state.n || (P.state.f && 'From ' + P.state.f), P.state.n && P.state.f); Ph.prints(true); if (P.isRecipient) { P.end(true); if (byKey) $('btn-back').focus({ preventScroll: true }); } });
+      later(700, function () { card(P.state.n || (P.state.f && 'From ' + P.state.f), P.state.n && P.state.f); if (trying) { later(900, function () { if (trying) T1.done(true); }); return; } Ph.prints(true); if (P.isRecipient) { P.end(true); if (byKey) $('btn-back').focus({ preventScroll: true }); } });
     }
     /* The open box waits here for the photos: until they have arrived, until they have been seen, or long enough to say that they are gone. */
     function show() { return Ph.count ? J.showing(Ph.count) : 0; }
     function next() { if (stage === 'go' && at === T.hold && Ph.count && ph < show() - 1.2) { ph = Math.min(show() - 1.2, (Math.floor((ph - .12) / J.STEP) + 1) * J.STEP + .12); S.play('open', .3); } }
     function waiting(dt) {
+      if (trying) { ph = 1e3; return false; } // the try-out leaves the photos in the box
       if (at < T.hold || ph >= 1e3) return false; if (at > T.hold + .3) { ph += 1e3; return false; } at = T.hold; grown += dt; if (!Ph.settled) { if (grown > 1) P.say('One moment.'); return true; }
       if (Ph.count) { var i = Math.floor((ph + dt - .12) / J.STEP); if (i < Ph.count && i !== Math.floor((ph - .12) / J.STEP)) S.play('fly', .45); ph += dt; P.say(Ph.count > 1 && ph > 1 && ph < (Ph.count - 1) * J.STEP ? 'Tap for the next one.' : ''); if (ph < show()) return true; }
       else if (Ph.why && (sad += dt) < 3.2) { P.say(Ph.why); return true; }
@@ -327,19 +332,26 @@ window.RibbonPhotos = function (o) {
       normalize: function (d) { return { m: P.text(d.m, 28), n: P.text(d.n, 120), to: P.text(d.to, 20), f: P.text(d.f, 24), c: COLORS.indexOf(d.c) >= 0 ? d.c : 'red', p: Ph.clean(d.p) }; },
       pack: function (s) { var o = { m: s.m }; ['n', 'to', 'f', 'p'].forEach(function (k) { if (s[k]) o[k] = s[k]; }); if (s.c !== 'red') o.c = s.c; return o; },
       missing: function (s) { var x = s.m && odd(s.m); return !s.m ? ['words', 'Write the words for the ribbon'] : x ? ['words', 'The ribbon cannot write \u201c' + x + '\u201d yet'] : Ph.missing(s); },
-      show: function (s, step) {
+      show: function (s, step) { if (trying) T1.stop(); setUp(s, step); }
+    });
+    function setUp(s, step) {
         timers.forEach(clearTimeout); timers = []; body.classList.remove('is-late'); $('plain').textContent = ''; grab = null; held = false; pull = 0; heldFor = 0; speed = .6; sway = swayTo = 0; ph = grown = sad = 0; stage = '';
         if (odd(s.m)) s = P.state = Object.assign({}, s, { m: Array.from(plain(s.m)).filter(function (c) { return c === ' ' || ABC[c]; }).join('').trim() });
         var look = s.c + '|' + s.to; if (look !== words) { words = look; J.set({ c: s.c, to: s.to }); }
         if (step) { stage = step === 'box' ? 'shown' : 'done'; at = step === 'box' ? 0 : T.end; P.say(''); help(''); card(step === 'box' ? s.n || (s.f && 'From ' + s.f) : '', s.n && s.f); Ph.show(s); if (stage === 'done') Ph.prints(true); ink(); return; }
-        Ph.show(s);
-        stage = 'tied'; at = 0; told = ''; card(''); P.say(s.to ? s.to + ', pull the ribbon.' : 'Pull the ribbon.'); help('Pull the ribbon', true); ink(); later(3000, offer);
-      }
-    });
+        if (!trying) Ph.show(s);
+        stage = 'tied'; at = 0; told = ''; card(''); P.say(s.to ? s.to + ', pull the ribbon.' : 'Pull the ribbon.'); help('Pull the ribbon', true); ink(); if (trying) help('Pull the ribbon'); later(3000, offer);
+    }
+    /* Try it first: the whole ride, only quicker. */
+    function tryOut() { trying = true; tune = false; S.hear(); Ph.prints(false); setUp(P.state, null); }
+    if (T1) {
+      document.addEventListener('try:start', tryOut);
+      document.addEventListener('try:stop', function () { trying = false; S.level('music', 0, .12); S.level('slide', 0, .05); if (!P.isRecipient) setUp(P.state, P.step()); });
+    }
     Ph.use(P); S = window.PlaySound(P, { music: [.15, 20.78, .34, 1], slide: [.15, .87, .5] }, ['slide', 'fly', 'open', 'music']);
 
     function spot(e) { var r = art.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
-    art.addEventListener('pointerdown', function (e) { if (!P.isRecipient) return; S.hear(); byKey = false; var p = spot(e); try { art.setPointerCapture(e.pointerId); } catch (x) {} if (stage === 'tied') { grab = p; help(''); } else if (stage === 'go') { next(); held = true; grab = p; } });
+    art.addEventListener('pointerdown', function (e) { if (!rec()) return; S.hear(); byKey = false; var p = spot(e); try { art.setPointerCapture(e.pointerId); } catch (x) {} if (stage === 'tied') { grab = p; if (!trying) help(''); } else if (stage === 'go') { next(); held = true; grab = p; } });
     art.addEventListener('pointermove', function (e) {
       if (!grab) return; var p = spot(e), d = Math.hypot(p[0] - grab[0], p[1] - grab[1]);
       if (stage === 'tied') { var k = Math.min(1, d / Math.min(150, W * .36)); if (Math.abs(k - pull) > .01) rub = 1; pull = Math.max(pull * .98, k); if (pull >= 1) { untie(); held = true; grab = p; } }
@@ -350,23 +362,24 @@ window.RibbonPhotos = function (o) {
 
     var told = '';
     function tell() { // short lines on the way
-      if (stage !== 'go' || !P.isRecipient || at === T.hold) return; var s = at < T.forest + .2 ? '' : at < T.clear - 1 ? (heldFor > .8 ? '' : 'Hold to go faster.') : at > T.clear + .4 && at < T.write ? 'Look up.' : ''; if (s !== told) { told = s; P.say(s); }
-      var skip = at > T.forest + .3 && at < T.clear; if (skip !== !$('help').hidden) help(skip ? 'Skip to the words' : '');
+      if (stage !== 'go' || !rec() || at === T.hold) return; var s = at < T.forest + .2 ? '' : at < T.clear - 1 ? (heldFor > .8 || trying ? '' : 'Hold to go faster.') : at > T.clear + .4 && at < T.write ? 'Look up.' : ''; if (s !== told) { told = s; P.say(s); }
+      var skip = !trying && at > T.forest + .3 && at < T.clear; if (skip !== !$('help').hidden) help(skip ? 'Skip to the words' : '');
     }
     function frame(now) {
       requestAnimationFrame(frame); var dt = Math.min(.05, (now - last) / 1000 || .016); last = now; if (!P.seen) return; clock += dt;
       var w = view.clientWidth, h = view.clientHeight, d = Math.min(devicePixelRatio || 1, 1.75) * (slow ? .62 : 1); if (!w || !h) return; if (w !== W || h !== H || d !== D) { W = w; H = h; D = d; J.size(w, h, d); built = ''; } build();
       if (stage === 'go') { // too slow for this phone: fewer pixels
         frames++; if (!slow && frames > 20 && frames < 200 && dt > .042) { frames += 4; if (++heavy > 14) slow = 1; }
-        var run = at > T.forest && at < T.clear - .5; if (held && run) heldFor += dt; speed += ((run ? (held ? 1.35 : .62) : 1) - speed) * Math.min(1, dt * 3); if (!waiting(dt)) at += dt * speed; if (at >= T.end - .7) finish();
+        var run = at > T.forest && at < T.clear - .5; if (held && run) heldFor += dt; speed += ((run ? trying ? 1.9 : (held ? 1.35 : .62) : trying && at > T.forest && at < T.write ? 1.4 : 1) - speed) * Math.min(1, dt * 3); if (!waiting(dt)) at += dt * speed; if (at >= T.end - .7) finish();
       }
       if (stage === 'tied' && !grab) pull += (0 - pull) * Math.min(1, dt * 7); rub *= Math.exp(-dt * 9); S.level('slide', stage === 'tied' && grab && rub > .25 ? 1 : 0, .05);
       sway += (swayTo - sway) * Math.min(1, dt * 4); if (stage === 'shown' && Ph.count) ph = Math.min(show(), ph + dt); ink(); tell(); J.draw(at, clock, pull, sway, stage === 'done' ? 1e6 : null, ph, grown);
+      if (++seen === 3) melt(); if (trying && !tune && S.has('music')) { tune = true; S.level('music', 1, 1); }
     }
     var heavy = 0;
     art.addEventListener('webglcontextlost', function (e) { e.preventDefault(); dropped(P.isRecipient && stage === 'done'); });
-    body.classList.remove('is-late'); P.start(); if (window.RibbonAtEnd && P.isRecipient) { body.classList.add('is-late'); P.say(''); help(''); finish(); } requestAnimationFrame(frame);
+    body.classList.remove('is-late'); P.start(); if (T1 && T1.on) tryOut(); if (window.RibbonAtEnd && P.isRecipient) { body.classList.add('is-late'); P.say(''); help(''); finish(); } requestAnimationFrame(frame);
     if (document.fonts) document.fonts.load('800 60px "Bricolage Grotesque"').then(function () { J.set({ c: P.state.c, to: P.state.to }); });
-    window.__play = { get sounds() { return S.names; }, get stage() { return stage; }, get pull() { return pull; }, get at() { return at; }, jump: function (t) { at = t; }, get spot() { return J.tail(); }, get lines() { return lines.length; }, get ready() { return true; }, get slow() { return slow; }, get ph() { return ph; }, jumpShow: function (t) { ph = t; }, Ph: Ph, J: J, get bounds() { var x = [], y = []; lines.forEach(function (l) { l.p.forEach(function (a) { x.push(a[0]); y.push(a[1]); }); }); return [Math.min.apply(null, x), Math.min.apply(null, y), Math.max.apply(null, x), Math.max.apply(null, y)].map(Math.round); } };
+    window.__play = { get trying() { return trying; }, get sounds() { return S.names; }, get stage() { return stage; }, get pull() { return pull; }, get at() { return at; }, jump: function (t) { at = t; }, get spot() { return J.tail(); }, get lines() { return lines.length; }, get ready() { return true; }, get slow() { return slow; }, get ph() { return ph; }, jumpShow: function (t) { ph = t; }, Ph: Ph, J: J, get bounds() { var x = [], y = []; lines.forEach(function (l) { l.p.forEach(function (a) { x.push(a[0]); y.push(a[1]); }); }); return [Math.min.apply(null, x), Math.min.apply(null, y), Math.max.apply(null, x), Math.max.apply(null, y)].map(Math.round); } };
   }
 })();

@@ -166,7 +166,7 @@ window.DropFlat = function (SKY) {
 (function () {
   'use strict';
   var $ = function (i) { return document.getElementById(i); }, MAX = { m: 60, n: 24 }, SKIES = ['sunset', 'morning', 'night'], IA = 2 / 3, TAU = Math.PI * 2;
-  var cv = $('art'), fx = $('fx'), g = fx.getContext('2d'), stage = $('stage'), P, G = null, F = null, RM = window.Motion.reduce;
+  var cv = $('art'), fx = $('fx'), g = fx.getContext('2d'), stage = $('stage'), P, G = null, F = null, RM = window.Motion.reduce, T = window.SurpriseTry, trying = false, enough = 0, melting = false;
   var MSG = '', TO = '', FROM = '', SKY = 'sunset', got = '', W = 0, H = 0, D = 1, wide = false, VF = [1, 1], A = 1, Q = 1;
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function cl(x) { return Math.max(0, Math.min(1, x)); }
@@ -235,7 +235,9 @@ window.DropFlat = function (SKY) {
     }
     if (slow || !tall) set('-s'); else { set(''); setTimeout(function () { if (!done && n === asking && !F) set('-s'); }, 2500); }
   }
-  function arrived() { ready = true; stage.classList.add('is-in'); if (P) { begin(); early(); } }
+  function arrived() { ready = true; stage.classList.add('is-in'); melt(); if (P) { if (trying) reset(false); else begin(); early(); } }
+  /* The still picture lies on top until the real one is there, then it melts into it. */
+  function melt() { var w = $('wait'); if (!w || w.hidden || melting) return; melting = true; if (RM) { w.hidden = true; return; } setTimeout(function () { w.classList.add('off'); setTimeout(function () { w.hidden = true; }, 600); }, 260); }
 
   /* ---------- Flecks: dabs with the marks of the bristles, in the colors of the place that was hit ---------- */
   var FLECK = [];
@@ -276,15 +278,17 @@ window.DropFlat = function (SKY) {
   /* ---------- State ---------- */
   var O = [], cam = [.5, .5, 1], camT = [.5, .5, 1], phase = 'load', tP = 0, DR = 0, WW = 0, SW = 0, bits = [], petals = [], gulls = [], shake = 0, woken = 0, idle = 0, wind = 0, par = [0, 0], parT = [0, 0], shown = '', byKey = false, sayT = 0, drop = { on: false };
   var LINE = ['It worked.\nAnd it left you another.', 'Keep going.', 'One corner left.', 'Now throw one at the sky.'];
+  function rec() { return P.isRecipient || trying; }
   function say(t) { if (shown === t) return; shown = t; var e = $('say'); clearTimeout(sayT); e.style.opacity = 0; sayT = setTimeout(function () { P.say(t); e.style.opacity = t ? 1 : 0; }, RM ? 0 : 380); }
   function toImg(x, y) { return [cam[0] + (x / W - .5) * VF[0] / cam[2], cam[1] + (y / H - .5) * VF[1] / cam[2]]; }
   function toScr(x, y) { return [((x - cam[0]) * cam[2] / VF[0] + .5) * W, ((y - cam[1]) * cam[2] / VF[1] + .5) * H]; }
   /* The camera may never look past the edge of the picture, on either layer. */
   function fit(c) { var zb = 1 + (c[2] - 1) * .62; return [0, 1].map(function (i) { var e = (wide ? 1 : VF[i]) / 2, m = Math.max(0, Math.min(.5 - e / c[2], (.5 - e / zb) / .72)); return .5 + Math.max(-m, Math.min(m, c[i] - .5)); }).concat(c[2]); }
-  function home() { return { x: W / 2, y: wide ? H * .82 : Math.min(H * .84, H - 124) }; }
+  function home() { var y = wide ? H * .82 : Math.min(H * .84, H - 124); return { x: W / 2, y: trying && innerWidth > 900 ? Math.min(y, innerHeight - 74 - 124) : y }; }
   function helper(on) { var b = $('help'), last = woken >= 4; b.hidden = !on; b.textContent = last ? 'Throw it for me' : 'Drop it for me'; }
-  function shy(on) { $('help').classList.toggle('is-shy', on); document.body.classList.toggle('is-late', !on); }
+  function shy(on) { $('help').classList.toggle('is-shy', on && !trying); document.body.classList.toggle('is-late', !on); }
   function reset(done) {
+    clearTimeout(enough);
     O = [0, 1, 2, 3, 4].map(function () { return done ? [.5, .5, 3, 9] : [.5, .5, 0, 0]; }); woken = done ? 5 : 0; cam = done || RM || F ? [.5, .5, 1] : [.62, .40, 1.75]; camT = [.5, .5, 1]; tP = 0; DR = done || RM ? 1 : 0; WW = done ? 1 : 0; SW = 0; bits = []; petals = []; gulls = []; shake = 0; idle = 0; byKey = false;
     drop = { x: W / 2, y: H * 1.2, vx: 0, vy: 0, s: 1, on: false, held: false }; phase = done ? 'done' : 'intro'; shown = '-'; helper(!done); shy(true); $('plain').textContent = ''; say(''); if (done) tell(); mix();
   }
@@ -296,7 +300,7 @@ window.DropFlat = function (SKY) {
     var i = toImg(x, y), n = RM ? 0 : k === 4 ? 200 : 130; O[k] = [i[0], i[1], .001, 0]; woken++; shake = RM ? 0 : 1; drop.on = false; mix(); if (navigator.vibrate) try { navigator.vibrate(18); } catch (e) {}
     for (var q = 0; q < n; q++) { var a = rnd(0, TAU), v = Math.pow(Math.random(), 1.7) * (k === 4 ? 1150 : 820) + 60; dab(x, y, Math.cos(a) * v, Math.sin(a) * v - 160, k, rnd(3, 11) * (Math.random() < .12 ? 1.9 : 1), rnd(.5, 1.25), 620); }
     if (k === 4) { phase = 'sky'; tP = 0; say(''); helper(false); shy(true); if (!RM && !F) { camT = [.5, .5, 1.14]; setTimeout(function () { if (phase === 'sky' || phase === 'end') camT = [.5, .5, 1]; }, 900); } }
-    else { phase = 'wake'; tP = 0; if (!RM && !F) camT = fit([.5 + (i[0] - .5) * .55, .5 + (i[1] - .5) * .30, wide ? 1.12 : 1.26]); }
+    else { phase = 'wake'; tP = 0; if (trying) helper(false); if (!RM && !F) camT = fit([.5 + (i[0] - .5) * .55, .5 + (i[1] - .5) * .30, wide ? 1.12 : 1.26]); }
   }
 
   /* ---------- Hands ---------- */
@@ -337,14 +341,14 @@ window.DropFlat = function (SKY) {
   function early() { var con = navigator.connection || {}, OC = window.OfflineAudioContext || window.webkitOfflineAudioContext, off = OC && new OC(1, 1, 44100); if (off && P.isRecipient && !con.saveData) FILES.forEach(function (n) { if (!LOOPS[n]) ready1(n, off).catch(function () {}); }); }
   function ready1(n, ac) { return BUF[n] ? Promise.resolve(BUF[n]) : raw(n).then(function (b) { return new Promise(function (ok, no) { ac.decodeAudioData(b.slice(0), ok, no); }); }).then(function (b) { return BUF[n] = BUF[n] || b; }); }
   function hear() {
-    if (!P.isRecipient) return; var ac = P.audio(); if (!ac || AC) return; AC = ac; LP = ac.createBiquadFilter(); LP.type = 'lowpass'; LP.frequency.value = 260; LP.Q.value = .4;
+    if (!rec()) return; var ac = P.audio(); if (!ac || AC) return; AC = ac; LP = ac.createBiquadFilter(); LP.type = 'lowpass'; LP.frequency.value = 260; LP.Q.value = .4;
     Object.keys(LOOPS).forEach(function (n) { var b = BUS[n] = ac.createGain(); b.gain.value = 0; b.connect(ac.destination); }); LP.connect(BUS.music); mix();
     FILES.forEach(function (n) { ready1(n, ac).then(function (b) { if (!LOOPS[n]) return; var s = ac.createBufferSource(); s.buffer = b; s.loop = true; s.loopStart = .15; s.loopEnd = b.duration - .15; s.connect(n === 'music' ? LP : BUS[n]); s.start(0, .15); }).catch(function () {}); });
   }
-  function play(n, v, rate, wait) { var ac = BUF[n] && P.isRecipient && P.audio(); if (!ac) return; var s = ac.createBufferSource(), k = ac.createGain(); s.buffer = BUF[n]; s.playbackRate.value = rate || 1; k.gain.value = v; s.connect(k); k.connect(ac.destination); s.start(ac.currentTime + (wait || 0)); }
+  function play(n, v, rate, wait) { var ac = BUF[n] && rec() && P.audio(); if (!ac) return; var s = ac.createBufferSource(), k = ac.createGain(); s.buffer = BUF[n]; s.playbackRate.value = rate || 1; k.gain.value = v; s.connect(k); k.connect(ac.destination); s.start(ac.currentTime + (wait || 0)); }
   /* Started while the drop is in the air, so the loudest moment falls on the splash. */
   function land(k, wait) { play('burst', .62, .9 + k * .07, wait); play(['tree', 'sea', 'town', 'hill', 'sky'][k], k === 4 ? .8 : .6, 1, wait + .05); }
-  function mix() { if (!AC) return; var t = AC.currentTime, w = Math.min(5, woken); LP.frequency.setTargetAtTime([260, 520, 1100, 2400, 4800, 19000][w], t, .5); BUS.music.gain.setTargetAtTime([.10, .16, .22, .28, .34, .5][w], t, .6); BUS.pencil.gain.setTargetAtTime([.32, .22, .14, .08, .04, 0][w], t, .5); BUS.coast.gain.setTargetAtTime(O[1] && O[1][2] > 0 ? .26 : .02, t, .8); }
+  function mix() { if (!AC) return; if (!rec()) { Object.keys(BUS).forEach(function (n) { BUS[n].gain.setTargetAtTime(0, AC.currentTime, .12); }); return; } var t = AC.currentTime, w = Math.min(5, woken); LP.frequency.setTargetAtTime([260, 520, 1100, 2400, 4800, 19000][w], t, .5); BUS.music.gain.setTargetAtTime([.10, .16, .22, .28, .34, .5][w], t, .6); BUS.pencil.gain.setTargetAtTime([.32, .22, .14, .08, .04, 0][w], t, .5); BUS.coast.gain.setTargetAtTime(O[1] && O[1][2] > 0 ? .26 : .02, t, .8); }
   document.addEventListener('visibilitychange', function () { if (!AC || P.quiet) return; if (document.hidden) AC.suspend(); else AC.resume(); });
 
   /* ---------- Drawing on top: flecks, petals, gulls, the arrow and the drop ---------- */
@@ -395,7 +399,7 @@ window.DropFlat = function (SKY) {
     if (fresh) last = ts - 16; var raw = ts - last, dt = Math.max(0, raw > AWAY ? 16 : raw) / 1000, t = (ts - t0) / 1000; last = ts; fresh = !ready; size(); if (!ready) { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, fx.width, fx.height); return; }
     /* A slow phone gets fewer pixels, a step at a time. Six frames in a row under five a second, or under ten with the fewest pixels: the simple picture takes over. */
     crawl = raw < 200 ? 0 : crawl + 1; if (crawl > 5 && !F) { simple(); return; }
-    if (P.isRecipient && raw < 200 && !F) { slow += raw; if (++seenN === 50) { if (slow / 50 > 36 && Q > .6) { Q *= .82; size(); } else if (slow / 50 > 100) { simple(); return; } slow = seenN = 0; } }
+    if (rec() && raw < 200 && !F) { slow += raw; if (++seenN === 50) { if (slow / 50 > 36 && Q > .6) { Q *= .82; size(); } else if (slow / 50 > 100) { simple(); return; } slow = seenN = 0; } }
     var n = Math.max(1, Math.ceil(dt / STEP - .1)), i; for (i = 0; i < n; i++) step(dt / n, t);
     g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, W, H); if (F) F.draw(g, O, WW, DR, wide);
     if (wide) { var pw = H * (IA * .93 - .028), ph = H * (.93 - .028); g.save(); g.beginPath(); g.rect((W - pw) / 2, (H - ph) / 2, pw, ph); g.clip(); } drawGulls(t, dt); drawPetals(t, dt); if (wide) g.restore(); drawBits(); if (drop.on) { if (phase === 'play') arrow(t); drawDrop(t); }
@@ -404,13 +408,15 @@ window.DropFlat = function (SKY) {
   /* one small step of the show */
   function step(dt, t) {
     tP += dt; idle += dt; shake = Math.max(0, shake - dt * 2.4); wind *= Math.exp(-dt * 1.3);
-    if (phase === 'intro') { DR = RM ? 1 : Math.min(1, tP / 3.2); if (tP > .5) say((TO ? TO + ', this' : 'This') + ' place ran out of color.'); if (tP > (RM ? 2.2 : 3.7)) { phase = 'play'; say('You have one drop left.\nDrag it anywhere.'); born(W / 2, H * 1.1); if (RM) shy(false); } }
-    if (phase === 'wake' && tP > (RM ? .3 : 1.55)) { phase = 'play'; camT = [.5, .5, 1]; say(LINE[woken - 1]); var k = O.findIndex(function (o) { return o[3] < 2.5 && o[2] > 0; }), s = toScr(O[Math.max(0, k)][0], O[Math.max(0, k)][1]); born(s[0], s[1]); if (RM) shy(false); }
+    if (phase === 'intro') { DR = RM ? 1 : Math.min(1, tP / (trying ? 1.5 : 3.2)); if (tP > (trying ? .1 : .5)) say((TO ? TO + ', this' : 'This') + ' place ran out of color.'); if (tP > (trying ? 2.1 : RM ? 2.2 : 3.7)) { phase = 'play'; say('You have one drop left.\nDrag it anywhere.'); born(W / 2, H * 1.1); if (RM) shy(false); } }
+    /* Trying it out: the first drop is theirs, three places wake by themselves, and the sky is theirs again. */
+    if (phase === 'wake' && trying && woken < 4) { if (tP > (RM ? .25 : woken < 2 ? .8 : .46)) { var z = [0, 1, 2, 3].filter(function (i) { return !O[i][2]; })[0], v = toScr(SPOT[z][0], SPOT[z][1]); say('The rest wakes up by itself,\njust this once.'); land(z, 0); burst(v[0], v[1], z); shake *= .5; camT = [.5, .5, 1]; } }
+    else if (phase === 'wake' && tP > (RM ? .3 : trying ? 1.1 : 1.55)) { phase = 'play'; camT = [.5, .5, 1]; say(LINE[woken - 1]); var k = O.findIndex(function (o) { return o[3] < 2.5 && o[2] > 0; }), s = toScr(O[Math.max(0, k)][0], O[Math.max(0, k)][1]); born(s[0], s[1]); if (RM) shy(false); }
     if (phase === 'play' && idle > 8 && !drop.held && !drop.go && $('help').classList.contains('is-shy')) shy(false);
-    if (phase === 'sky') { if (tP > 1.5 || RM) WW = RM ? 1 : Math.min(1, WW + dt / 2.6); if (tP > (RM ? .6 : 4.9)) { phase = 'end'; tell(); if (P.isRecipient) { P.end(true); if (byKey) $('btn-back').focus({ preventScroll: true }); } } }
+    if (phase === 'sky') { if (tP > 1.5 || RM) WW = RM ? 1 : Math.min(1, WW + dt / 2.6); if (tP > (RM ? .6 : trying ? 4.3 : 4.9)) { phase = 'end'; tell(); if (trying) enough = setTimeout(function () { if (trying) T.done(true); }, RM ? 500 : 1100); if (P.isRecipient) { P.end(true); if (byKey) $('btn-back').focus({ preventScroll: true }); } } }
     if (phase === 'end' && !RM) SW = Math.min(1, SW + dt / 1.9);
     O.forEach(function (o, k) { if (o[2] <= 0) return; o[3] += dt; var q = o[3]; o[2] = RM ? 3 : Math.min(3, .04 + .10 * (1 - Math.exp(-q * 14)) + Math.pow(Math.max(0, q - .10), 1.45) * (k === 4 ? .62 : .72)); });
-    var cs = RM ? 1 : Math.min(1, dt * (phase === 'intro' ? .95 : phase === 'wake' ? 3 : 1.9)); for (var i = 0; i < 3; i++) cam[i] += (camT[i] - cam[i]) * cs; for (i = 0; i < 2; i++) par[i] += ((RM || F ? 0 : parT[i]) - par[i]) * Math.min(1, dt * 3);
+    var cs = RM ? 1 : Math.min(1, dt * (phase === 'intro' ? trying ? 1.8 : .95 : phase === 'wake' ? 3 : 1.9)); for (var i = 0; i < 3; i++) cam[i] += (camT[i] - cam[i]) * cs; for (i = 0; i < 2; i++) par[i] += ((RM || F ? 0 : parT[i]) - par[i]) * Math.min(1, dt * 3);
     /* the drop follows the hand with some weight, or falls into place */
     if (drop.on) {
       if (drop.go) { var q = drop.go; q.t += dt / q.d; var u = Math.min(1, q.t), e = u * u * (3 - 2 * u), ox = drop.x, oy = drop.y; drop.x = q.x0 + (q.x - q.x0) * e; drop.y = q.y0 + (q.y - q.y0) * e - Math.sin(u * Math.PI) * (q.d > .1 ? 90 : 0); if (dt) { drop.vx = (drop.x - ox) / dt; drop.vy = (drop.y - oy) / dt; } if (u >= 1) { drop.go = null; burst(q.x, q.y, q.k); } }
@@ -445,10 +451,15 @@ window.DropFlat = function (SKY) {
     missing: function (s) { return s.m ? null : ['words', 'Write the words first']; },
     /* While the words are being written the finished painting is on show; the last step plays it from the start. */
     show: function (s, step) {
+      if (trying) T.stop();
       var same = MSG === (s.m || 'Your words here') && FROM === s.f; MSG = s.m || 'Your words here'; TO = s.to; FROM = s.f; SKY = s.c; load(); clearTimeout(wordsLater); if (!same) { if (P.isRecipient) words(); else wordsLater = setTimeout(words, 90); }
       if (!ready) return; var done = !P.isRecipient && step !== 'send'; if (!done || phase !== 'done') reset(done); else tell();
     }
   });
+  if (T) {
+    document.addEventListener('try:start', function () { trying = true; hear(); if (ready) reset(false); });
+    document.addEventListener('try:stop', function () { trying = false; id = null; if (ready && !P.isRecipient) begin(); mix(); });
+  }
   P.start(); if (ready) begin(); if (document.fonts) document.fonts.ready.then(function () { words(); }); requestAnimationFrame(tick);
   window.__drop = { get phase() { return phase; }, get woken() { return woken; }, get can() { return drop.on && !drop.go && drop.s > .9; }, get ready() { return ready; }, get fine() { return fine; }, get flat() { return !!F; }, get drop() { return [drop.x, drop.y]; }, get px() { return [cv.width, cv.height, Q]; }, get sky() { return F ? SKY : got; }, get sounds() { return Object.keys(BUF).sort().join(); }, get audio() { return AC && AC.state; }, at: toScr, part: partAt, spot: nextSpot, get awake() { return O.map(function (o) { return o[2] > 0 ? 1 : 0; }).join(''); } };
 })();

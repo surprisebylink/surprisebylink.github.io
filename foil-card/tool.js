@@ -314,21 +314,24 @@ window.FoilGL = function (cv) {
 
   /* ---------- Where the card is ---------- */
   var table = '', W = 0, H = 0, K = 0, last = performance.now(), clock = 0, slow = 0, res = 2, cur = { left: SHUT, right: 0, bend: .02, yaw: 0, pitch: 0, roll: 0, Q: [.5, 0, 0], S: 200, cx: 0, cy: 0, deskZ: .15, lift: 0, light: [0, 0], flick: 1, t: 0, dpr: 1 }, vel = 0, goal = SHUT, first = true;
-  var open = false, done = false, touched = false, mayAsk = false, byKey = false, hold = null, spin = [0, 0], own = [0, 0], tiltTo = [0, 0], tilt = [0, 0], swing = [0, 0, 0], zoom = 1, zoomTo = 1, focus = '', tour = 0, idle = 0, fingers = {}, pinch = null, free = null, aim = [0, 0], shine = 0, base = null, sensor = false, asked = false;
-  function drawStep() { return !!P && !P.isRecipient && P.step() === 'draw'; }
-  function playable() { return P.isRecipient || P.step() === 'send'; }
+  var open = false, done = false, touched = false, mayAsk = false, byKey = false, hold = null, spin = [0, 0], own = [0, 0], tiltTo = [0, 0], tilt = [0, 0], swing = [0, 0, 0], zoom = 1, zoomTo = 1, focus = '', tour = 0, idle = 0, fingers = {}, pinch = null, free = null, aim = [0, 0], shine = 0, base = null, sensor = false, asked = false, T = window.SurpriseTry, trying = false, told = false, tune = false, melting = false, due = 2, laid = false;
+  function rec() { return P.isRecipient || trying; }
+  function drawStep() { return !!P && !rec() && P.step() === 'draw'; }
+  function playable() { return rec() || P.step() === 'send'; }
   function openness() { return clamp((cur.left - SHUT) / (OPEN - SHUT), 0, 1); }
   function pose() {
-    var maker = !P.isRecipient, step = P.step(), draw = step === 'draw', side = !maker && W / H > 1.15, f = draw ? 'left' : step === 'inside' ? 'right' : focus, q = openness();
-    var cut = maker ? under : 0, rim = Math.max(18, H * .06), up = side ? rim : maker ? (draw ? 68 : 30) : H < 620 ? 88 : 104, low = side ? rim : maker ? (draw ? toolH + 24 : 30) : 84, wide = W - (W < 500 ? 34 : 70), tall = H - up - low - cut, lie = draw && H < 460 && W / H > 1.15;
+    var maker = !rec(), step = trying ? '' : P.step(), draw = step === 'draw', side = !maker && W / H > 1.15, f = draw ? 'left' : step === 'inside' ? 'right' : focus, q = openness();
+    var cut = P.isRecipient ? 0 : under, rim = Math.max(18, H * .06), up = side ? rim : maker ? (draw ? 68 : 30) : H < 620 ? 88 : 104, low = trying ? foot() : side ? rim : maker ? (draw ? toolH + 24 : step === 'cover' ? H <= 480 ? 84 : 130 : 30) : 84, wide = W - (W < 500 ? 34 : 70), tall = H - up - low - cut, lie = draw && H < 460 && W / H > 1.15;
     /* A phone on its side: the hint on the left, the page in the middle, the tools on the right. */
     if (lie) { up = 12; tall = H - 24; wide = W - 366; }
     /* As wide as the card is at this moment, so a half open card stays on the screen too. */
     var a0 = Math.min(0, Math.cos(cur.left)), a1 = Math.cos(cur.right), o = { S: Math.min(lerp(wide, W - (W < 500 ? 14 : 60), q) * (side ? .86 : 1) / (a1 - a0) / lerp(1, 1.055, q), tall / RATIO / (lerp(1, 1.06, q) + .13 * Math.sin(Math.min(cur.left, 3.14))), 620), Q: [(a0 + a1) / 2, 0, lerp(0, .12, q)], cx: W / 2, cy: up + tall / 2, yaw: 0 };
     /* Held sideways, the open card leaves the right edge to the buttons. */
-    if (side && !(free && !free.ui)) { o.S = Math.min(o.S, lerp(1e4, (W - 196) / 2.06, q)); o.cx = lerp(W / 2, Math.min(W / 2, W - 184 - o.S * 1.03), q); }
+    if (side && !trying && !(free && !free.ui)) { o.S = Math.min(o.S, lerp(1e4, (W - 196) / 2.06, q)); o.cx = lerp(W / 2, Math.min(W / 2, W - 184 - o.S * 1.03), q); }
     if (f && q > .6) { var a = f === 'left' ? cur.left : cur.right; o.S = Math.min(wide, tall / RATIO, 700); o.Q = [Math.cos(a) * .5, 0, Math.sin(a) * .5]; o.yaw = f === 'left' ? a - Math.PI : a; if (lie) o.cx = 142 + wide / 2; } return o;
   }
+  /* What the panel at the end of the try-out needs, or the button before it. */
+  function foot() { return !open ? 84 : H <= 480 ? 74 : W >= 640 ? 108 : 186; }
   /* On a computer the stage can reach below the window: the card and its tools stay in the part that shows. */
   var under = 0; function room() { measure(); var b = stage.getBoundingClientRect(), n = P.isRecipient || innerWidth <= 900 ? 0 : clamp(b.bottom + scrollY - innerHeight, 0, Math.max(0, H - 460)); if (n !== under) { under = n; stage.style.setProperty('--under', n + 'px'); } }
   function restart() { timers.forEach(clearTimeout); timers = []; open = done = touched = sensor = mayAsk = false; stage.classList.remove('is-open'); goal = SHUT; focus = ''; tour = idle = 0; zoomTo = 1; own = [0, 0]; spin = [0, 0]; tiltTo = [0, 0]; hold = base = null; }
@@ -336,12 +339,14 @@ window.FoilGL = function (cv) {
   function words() { return [card.m + '.', card.t && card.t + '.', real().length && 'A drawing in foil.', card.l, card.f].filter(Boolean).join(' '); }
   function begin() { if (!touched) { touched = true; S.play('card', .6); } S.hear(); }
   /* On a phone the right page stays up long enough to read. A long message stays until they tap. */
-  function stay() { return clamp(card.l.length * .05, 2.1, 4.5); }
+  function stay() { return trying ? 2 : clamp(card.l.length * .05, 2.1, 4.5); }
   function openUp() {
     if (open) return; var narrow = W / H < .9; begin(); open = true; stage.classList.toggle('is-open', P.isRecipient); goal = OPEN; own = [0, 0]; tiltTo = [0, 0]; P.say(''); help(''); S.play('card', .7, .9); if (P.reduce) { cur.left = OPEN; vel = 0; } if (!gl) flat();
-    later(P.reduce ? 0 : 700, function () { S.duck(2.4); S.play('glow', .7); $('plain').textContent = words(); if (P.isRecipient && gl && !P.reduce && narrow) tour = .001; });
+    later(P.reduce ? 0 : 700, function () { S.duck(2.4); S.play('glow', .7); $('plain').textContent = words(); if (rec() && gl && !P.reduce && narrow) tour = .001; });
     later(P.reduce ? 0 : 1500, function () {
-      done = true; if (!P.isRecipient) return; if (gl && !narrow && H > 460) P.say('Turn it in the light.');
+      done = true; if (!rec()) return; if (gl && !narrow && H > 460) P.say('Turn it in the light.');
+      /* Trying it out: a few seconds in the light, then the panel. */
+      if (trying) { later(P.reduce || !gl ? 900 : narrow ? 4400 : 4200, function () { if (!trying) return; told = true; P.say(''); T.done(true); }); return; }
       later(P.reduce || !gl ? 0 : narrow ? 2100 + stay() * 1000 : 1200, function () { P.end(true); mayAsk = true; if (byKey) $('btn-back').focus({ preventScroll: true }); if (gl && narrow && !P.reduce) P.say(focus ? 'Tap the page to step back.' : 'Turn it. Tap a page to look closer.'); later(5200, function () { P.say(''); }); });
     });
   }
@@ -376,7 +381,7 @@ window.FoilGL = function (cv) {
   $('help').addEventListener('click', function (e) { byKey = e.detail === 0; openUp(); });
   /* Phones: the card follows the way the phone is held. Asking is only needed on an iPhone, and only from a tap. */
   function feel(e) {
-    if (e.gamma === null || e.beta === null || !P.isRecipient) return; var a = (screen.orientation && screen.orientation.angle) || window.orientation || 0, x = e.gamma, y = e.beta; if (a === 90) { x = e.beta; y = -e.gamma; } else if (a === 270 || a === -90) { x = -e.beta; y = e.gamma; }
+    if (e.gamma === null || e.beta === null || !rec()) return; var a = (screen.orientation && screen.orientation.angle) || window.orientation || 0, x = e.gamma, y = e.beta; if (a === 90) { x = e.beta; y = -e.gamma; } else if (a === 270 || a === -90) { x = -e.beta; y = e.gamma; }
     if (!base) base = [x, y]; var dx = x - base[0], dy = y - base[1]; if (dx > 180) dx -= 360; if (dx < -180) dx += 360; if (Math.hypot(dx, dy) > 4) sensor = true; if (!sensor || (hold && hold.flip)) return; tiltTo = [clamp(dx / 38, -.75, .75), clamp(dy / 44, -.6, .6)]; base[0] += dx * .004; base[1] += dy * .004;
   }
   /* Not at the first touch, when the card is still the only thing on their mind: at the first tap after the tour. */
@@ -424,8 +429,8 @@ window.FoilGL = function (cv) {
   var flatCv = $('flat'), flatBox = {}; NAMES.forEach(function (n) { flatBox[n] = [0, 0, 1, 1]; });
   function flatSpot(n, u, v) { var b = flatBox[n]; return [b[0] + (n === 'left' ? 1 - u : u) * b[2], b[1] + (1 - v) * b[3]]; }
   function flat() {
-    if (gl || !P) return; var d = Math.min(devicePixelRatio || 1, 2), sw = stage.clientWidth, sh = stage.clientHeight, g = flatCv.getContext('2d'), p = PAPER[card.c], maker = !P.isRecipient; W = sw; H = sh; if (!sw) return; repaint(); room(); flatCv.width = sw * d; flatCv.height = sh * d; g.scale(d, d); g.imageSmoothingQuality = 'high';
-    var show = drawStep() ? ['left'] : P.step() === 'inside' ? ['right'] : open ? ['left', 'right'] : ['cover'], two = show.length > 1, stack = two && sw / sh < 1, top = maker ? 60 : 100, low = (drawStep() ? toolH + 24 : maker ? 24 : 84) + (maker ? under : 0), tall = sh - top - low, pw = Math.min((sw - 28) / (two && !stack ? 2 : 1), tall / RATIO / (stack ? 2.03 : 1)), ph = pw * RATIO, x0 = (sw - pw * (two && !stack ? 2 : 1)) / 2, y0 = top + (tall - ph * (stack ? 2.03 : 1)) / 2;
+    if (gl || !P) return; var d = Math.min(devicePixelRatio || 1, 2), sw = stage.clientWidth, sh = stage.clientHeight, g = flatCv.getContext('2d'), p = PAPER[card.c], maker = !rec(); W = sw; H = sh; if (!sw) return; repaint(); room(); flatCv.width = sw * d; flatCv.height = sh * d; g.scale(d, d); g.imageSmoothingQuality = 'high';
+    var show = drawStep() ? ['left'] : P.step() === 'inside' && !trying ? ['right'] : open ? ['left', 'right'] : ['cover'], two = show.length > 1, stack = two && sw / sh < 1, top = maker ? 60 : 100, low = (trying ? foot() : drawStep() ? toolH + 24 : maker ? P.step() === 'cover' ? 122 : 24 : 84) + (P.isRecipient ? 0 : under), tall = sh - top - low, pw = Math.min((sw - 28) / (two && !stack ? 2 : 1), tall / RATIO / (stack ? 2.03 : 1)), ph = pw * RATIO, x0 = (sw - pw * (two && !stack ? 2 : 1)) / 2, y0 = top + (tall - ph * (stack ? 2.03 : 1)) / 2;
     show.forEach(function (n, i) {
       var x = x0 + (stack ? 0 : i * pw), y = y0 + (stack ? i * ph * 1.03 : 0), a = document.createElement('canvas'), q = a.getContext('2d'); flatBox[n] = [x, y, pw, ph]; g.save(); g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 26; g.shadowOffsetY = 10; g.fillStyle = p.c; g.fillRect(x, y, pw, ph); g.restore(); if (n === 'right') { g.fillStyle = p.liner; g.fillRect(x + pw * .042, y + pw * .042, pw * .916, ph - pw * .084); }
       a.width = PW; a.height = PH; q.drawImage(art[n], 0, 0); q.globalCompositeOperation = 'source-atop'; var G = q.createLinearGradient(0, 0, PW, PH); [[0, '#5b3a0c'], [.28, '#c98f38'], [.42, '#fff'], [.56, '#b87c28'], [.8, '#6a4210'], [1, '#d8a850']].forEach(function (s) { G.addColorStop(s[0], s[1]); }); q.globalAlpha = card.c === 'ivory' || n === 'right' ? .72 : .5; q.fillStyle = G; q.fillRect(0, 0, PW, PH); g.drawImage(a, x, y, pw, ph);
@@ -442,22 +447,31 @@ window.FoilGL = function (cv) {
     normalize: function (d) { var has = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); }, own = d.own === true && d.ink === ink; return { m: P.text(d.m, 40), l: P.text(d.l, 240), f: P.text(d.f, 24), t: P.text(d.t, 40), c: has(PAPER, d.c) ? d.c : 'navy', k: METAL.indexOf(d.k) >= 0 ? d.k : 'gold', o: MOTIF.indexOf(d.o) >= 0 ? d.o : 'rays', ink: own ? real() : I.unpack(d.d), own: own }; },
     pack: function (s) { var o = { m: s.m }; if (s.l) o.l = s.l; if (s.f) o.f = s.f; if (s.c !== 'navy') o.c = s.c; if (s.k !== 'gold') o.k = s.k; if (s.o !== 'rays') o.o = s.o; if (s.t) o.t = s.t; if (s.ink.length) o.d = I.pack(s.ink); return o; },
     missing: function (s) { if (s.own) { long = false; $('ink-long').hidden = true; $('link-out').placeholder = EMPTY; } if (!s.m) return ['cover', 'Write the words for the cover']; if (!s.own) return null; var n = window.SurpriseLink.url('f', this.pack(s)).length; long = n > LIMIT; $('ink-long').hidden = !long; if (long) $('link-out').placeholder = 'Make the drawing simpler first'; return n > LIMIT ? ['draw', 'The drawing is too long for a link. Draw it a little simpler.'] : null; },
-    show: function (s, step) {
+    show: function (s, step) { if (trying) T.stop(); view(s, step); }
+  });
+  function view(s, step) {
       restart(); if (P.isRecipient && ink !== s.ink) { if (!kept) kept = [ink, sample]; ink = s.ink; sample = false; dirty.left = 1; } ['m', 'l', 'f', 't', 'c', 'k', 'o'].forEach(function (k) { if (card[k] !== s[k]) dirty.cover = dirty.left = dirty.right = 1; card[k] = s[k]; }); if (was !== step) { was = step; dirty.left = 1; }
       if (gl) look(); $('plain').textContent = ''; stage.classList.toggle('is-drawing', step === 'draw'); P.say(''); help(''); bar();
       if (step && step !== 'send') { open = step !== 'cover'; goal = open ? OPEN : SHUT; done = true; } else if (P.reduce) openUp(); else { help('Open it'); if (P.isRecipient) { P.say('A card for you'); later(2600, function () { if (!touched) P.say('Pull the cover open.'); }); } }
       if (first) { first = false; cur.left = goal; } W = gl ? 0 : W; flat();
-    }
-  });
+  }
+  /* Try it first: pull the cover open, turn it in the light. */
+  if (T) {
+    document.addEventListener('try:start', function () { trying = true; melt(); tune = told = false; S.hear(); restart(); dirty.left = 1; stage.classList.remove('is-drawing', 'is-stamp'); W = gl ? 0 : W; P.say('Pull the cover open.'); help('Open it'); flat(); });
+    document.addEventListener('try:stop', function () { trying = false; S.level('music', 0, .12); S.level('shimmer', 0, .1); if (!P.isRecipient) view(P.state, P.step()); });
+  }
   S = window.PlaySound(P, {"music": [0.15, 26.78, 0.42, 1], "shimmer": [0.15, 6.13, 0.5]}, ['card', 'shimmer', 'glow', 'music']);
+  /* The still picture lies on top until the real one is there, then it melts into it. */
+  function melt() { var w = $('wait'); if (!w || w.hidden || melting) return; melting = true; if (P.reduce) { w.hidden = true; return; } setTimeout(function () { w.classList.add('off'); setTimeout(function () { w.hidden = true; }, 600); }, 260); }
+  function settled() { if (--due === 0) melt(); }
   function look() { var p = PAPER[card.c]; gl.look({ c: p.c, ink: p.ink, liner: p.liner, wash: p.wash, g: GILT[METAL.indexOf(card.k)] }); }
 
   function tick(now) {
-    requestAnimationFrame(tick); var raw = now - last, dt = Math.min(.04, raw / 1000), i; last = now; if (!P.seen || !gl) return; if (!P.reduce) clock += dt; var cw = cv.clientWidth, ch = cv.clientHeight; if (!cw || !ch) return;
+    requestAnimationFrame(tick); if (trying && !tune && S.has('music')) { tune = true; S.level('music', 1, 1); } var raw = now - last, dt = Math.min(.04, raw / 1000), i; last = now; if (!P.seen || !gl) return; if (!P.reduce) clock += dt; var cw = cv.clientWidth, ch = cv.clientHeight; if (!cw || !ch) return;
     /* Slow phones get fewer pixels, not fewer frames. */
     slow = slow * .97 + (raw > 30 && raw < 200 ? .03 : 0); if (slow > .6 && res > 1.1) { res = Math.max(1, Math.min(res, devicePixelRatio || 1) * .8); slow = 0; }
     var d = Math.min(devicePixelRatio || 1, res), jump = cw !== W || ch !== H; if (jump || d !== K) { W = cw; H = ch; K = d; cv.width = Math.round(cw * d); cv.height = Math.round(ch * d); lay(); room(); } repaint(); if (free) { film(); show(); return; }
-    if (tour) { tour += dt; focus = tour < .8 ? '' : tour < 2.9 ? 'left' : tour < 2.9 + stay() || card.l.length > 90 ? 'right' : ''; if (tour > 3 + stay()) tour = 0; }
+    if (tour) { tour += dt; focus = tour < .8 ? '' : tour < 2.9 ? 'left' : tour < 2.9 + stay() || card.l.length > 90 && !trying ? 'right' : ''; if (tour > 3 + stay()) tour = 0; }
     /* The cover is on a spring, so it swings a little past and settles; the paper bends as it moves. */
     var drawing = drawStep(), byHand = hold && hold.flip, st = byHand ? 190 : 42, da = byHand ? 25 : 8.2; if (P.reduce) { cur.left = goal; vel = 0; } else for (i = 0; i < 4; i++) { vel += ((goal - cur.left) * st - vel * da) * dt / 4; cur.left += vel * dt / 4; if (cur.left < SHUT * .8) { cur.left = SHUT * .8; vel *= -.25; } if (cur.left > 3.05) { cur.left = 3.05; vel *= -.2; } }
     var q = openness(), T = pose(), k = P.reduce || jump ? 1 : 1 - Math.exp(-dt * (tour ? 3.2 : 6)), ease = function (a, b, r) { return a + (b - a) * (P.reduce ? 1 : Math.min(1, dt * r)); }; cur.right = .24 * q; cur.bend = ease(cur.bend, drawing ? 0 : clamp(-vel * .045, -.32, .32) + .045 * Math.sin(q * 3.14) + .035, 14); zoom = ease(zoom, zoomTo, 10);
@@ -471,13 +485,13 @@ window.FoilGL = function (cv) {
   function show() { cur.t = clock; cur.dpr = K; cur.flick = P.reduce ? 1 : 1 + .10 * Math.sin(clock * 7.3) * Math.sin(clock * 3.1) + .05 * Math.sin(clock * 13.7); gl.draw(cur); }
 
   function boot() { gl = window.FoilGL(cv); dirty = { cover: 1, left: 1, right: 1 }; look(); table = ''; }
-  function lay() { var n = W / H > 1.1 ? 'wide' : 'tall', im; if (n === table) return; table = n; im = new Image(); im.onload = function () { if (gl && table === n) gl.desk(im); }; im.src = 'art/desk-' + n + '.webp'; }
-  function lost() { gl = null; stage.classList.add('is-flat'); flat(); }
+  function lay() { var n = W / H > 1.1 ? 'wide' : 'tall', im; if (n === table) return; table = n; im = new Image(); im.onload = function () { if (gl && table === n) gl.desk(im); if (!laid) { laid = true; settled(); } }; im.onerror = function () { if (!laid) { laid = true; settled(); } }; im.src = 'art/desk-' + n + '.webp'; }
+  function lost() { gl = null; stage.classList.add('is-flat'); flat(); melt(); }
   try { boot(); } catch (e) { gl = null; stage.classList.add('is-flat'); if (window.console) console.warn(e); }
   addEventListener('resize', flat); cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); lost(); }); cv.addEventListener('webglcontextrestored', function () { try { boot(); stage.classList.remove('is-flat'); W = 0; } catch (x) { lost(); } });
-  ink = I.unpack($('stamps').dataset.sample || ''); sample = ink.length > 0; P.start(); requestAnimationFrame(tick);
-  if (document.fonts) Promise.all(['800 90px "Foil Italic"', '520 40px "Foil Text"'].map(function (f) { return document.fonts.load(f); })).then(function () { dirty = { cover: 1, left: 1, right: 1 }; flat(); }, function () {});
-  window.__play = { get sounds() { return S.names; }, get done() { return done; }, get open() { return openness(); }, get opened() { return open; }, get gl() { return !!gl; }, get turn() { return [cur.yaw, cur.pitch]; }, get focus() { return focus; }, get zoom() { return zoom; }, get ink() { return ink; }, spot: spotAt };
+  ink = I.unpack($('stamps').dataset.sample || ''); sample = ink.length > 0; P.start(); requestAnimationFrame(tick); if (!gl) melt();
+  if (document.fonts) Promise.all(['800 90px "Foil Italic"', '520 40px "Foil Text"'].map(function (f) { return document.fonts.load(f); })).then(function () { dirty = { cover: 1, left: 1, right: 1 }; flat(); settled(); }, settled); else settled();
+  window.__play = { get trying() { return trying; }, get told() { return told; }, get sounds() { return S.names; }, get done() { return done; }, get open() { return openness(); }, get opened() { return open; }, get gl() { return !!gl; }, get turn() { return [cur.yaw, cur.pitch]; }, get focus() { return focus; }, get zoom() { return zoom; }, get ink() { return ink; }, spot: spotAt };
 
   /* For filming. __card.set({ open: 0..1, yaw, pitch, roll (degrees), zoom, light: [x, y] (degrees), page: 'left', 'right' or '', bend, ui: true to keep the words and buttons }) holds the card there; __card.free() lets go. */
   function film() { var q = clamp(free.open, 0, 1), r = Math.PI / 180, f = focus; cur.left = lerp(SHUT, OPEN, q); cur.right = .24 * q; cur.bend = free.bend === null ? .035 + .10 * Math.sin(q * 3.14) : free.bend; focus = free.page; var T = pose(); focus = f; cur.S = T.S * free.zoom; cur.Q = T.Q; cur.cx = T.cx; cur.cy = T.cy; cur.yaw = T.yaw + free.yaw * r; cur.pitch = free.pitch * r; cur.roll = free.roll * r; cur.deskZ = lerp(.10, .62, q) + Math.abs(Math.sin(cur.yaw)) * .25; cur.light = [free.light[0] * r, free.light[1] * r]; }

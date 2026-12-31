@@ -29,6 +29,22 @@
 @keyframes far-cue { 0%, 12% { transform: none; opacity: 0; } 22% { transform: none; opacity: 1; } 74% { transform: translateY(72px); opacity: 1; } 92%, 100% { transform: translateY(72px); opacity: 0; } }
 .p-far .view .veil { position: absolute; inset: 0; z-index: 2; background: #0a0f26; opacity: 0; transition: opacity .22s; pointer-events: none; } .p-far .view .veil.is-on { opacity: 1; }
 
+/* try it first */
+.p-far .wait { position: absolute; inset: 0; z-index: 2; background: #0a0f26; } .p-far .wait[hidden], .p-far.is-recipient .wait { display: none; } .p-far.has-try:not(.is-recipient) .view::before { content: none; }
+.p-far .try-still img { object-position: 50% 50%; }
+.p-far .try-top { background: var(--pop); color: var(--pop-ink); }
+.p-far .view .btn.try-start { background: #ffc46b; color: #2a1400; box-shadow: 0 10px 30px rgb(10 8 20 / .45); } .p-far .view .btn.try-start:hover { background: #ffd592; }
+.p-far .view .try-out { top: 14px; left: 14px; background: #0b1028; color: #fff; }
+.p-far .view .try-end { background: #fff4e0; color: #1b1430; }
+@container (min-aspect-ratio: 5/4) and (max-height: 520px) {
+  .p-far .view .try-end:not([hidden]) { display: flex; left: 50%; bottom: 8px; translate: -50% 0; width: max-content; max-width: calc(100% - 20px); padding: 7px 8px 8px 18px; gap: 12px; } .p-far .view .try-end p { margin: 0; max-width: 20rem; font-size: .98rem; text-align: left; }
+  .p-far .view .try-end .btn { min-height: 44px; margin: 0; padding: 0 16px; font-size: 1rem; } .p-far .view .btn.try-start { min-height: 60px; padding: 8px 30px 9px; font-size: 1.4rem; } .p-far.has-try .view .try-start { bottom: 12px; }
+}
+.p-far.is-trying .view .say { top: max(70px, 9.5cqh) !important; }
+@media (min-width: 901px) { .p-far.is-trying .view .cue { bottom: calc(82px + max(0px, 100cqh - 100svh + 74px)); } }
+@media (max-width: 900px) and (max-height: 430px) { .p-far.has-try:not(.is-recipient) h1 { font-size: 1.8rem; } .p-far .try-top { margin-top: 10px; min-height: 54px; } }
+@container (max-height: 480px) { .p-far.is-trying .view .say { top: 12px !important; left: 172px; } }
+
 .p-far .lines { --line: #cfd6f3; --line-bg: #27357f; --line-on: #fff; }
 .p-far .m-left { min-height: 1.5em; } .p-far .m-left.is-full { color: #9a2c12; font-weight: 700; }
 .sw-gold { background: radial-gradient(circle at 42% 40%, #fff3d6 0 14%, #ffbf62 40%, #14204c 74%); } .sw-rose { background: radial-gradient(circle at 42% 40%, #ffe9ee 0 14%, #ff7d9f 40%, #251a52 74%); } .sw-aurora { background: radial-gradient(circle at 42% 40%, #f2fffb 0 14%, #6fe3c4 40%, #0e2a4a 74%); }

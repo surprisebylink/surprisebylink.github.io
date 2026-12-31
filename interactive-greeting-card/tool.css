@@ -10,6 +10,23 @@
 .p-drop .view .mute { background: rgb(43 38 34 / .74); }
 .p-drop .view .btn { background: #fff6e2; color: #38180c; } .p-drop .view .btn.quiet { background: rgb(43 28 34 / .78); color: #fff; }
 .p-drop .view .btn:focus-visible, .p-drop .view .mute:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 7px #2447d8; }
+/* try it first */
+.p-drop .wait { position: absolute; inset: 0; z-index: 2; background: #e9e4da; } .p-drop .wait[hidden], .p-drop.is-recipient .wait { display: none; } .p-drop.has-try:not(.is-recipient) .view::before { content: none; }
+.p-drop .try-still img { object-position: 50% 50%; }
+.p-drop .try-top { background: var(--pop); color: var(--pop-ink); }
+.p-drop .view .btn.try-start { background: #fff6e2; color: #38180c; box-shadow: 0 10px 30px rgb(10 8 20 / .45); } .p-drop .view .btn.try-start:hover { background: #fff; }
+.p-drop .view .try-out { top: 14px; left: 14px; background: rgb(43 38 34 / .86); color: #fff6e2; }
+.p-drop .view .try-end { background: #fff6e2; color: #38180c; }
+@container (min-aspect-ratio: 5/4) and (max-height: 520px) {
+  .p-drop .view .try-end:not([hidden]) { display: flex; left: 50%; bottom: 8px; translate: -50% 0; width: max-content; max-width: calc(100% - 20px); padding: 7px 8px 8px 18px; gap: 12px; } .p-drop .view .try-end p { margin: 0; max-width: 20rem; font-size: .98rem; text-align: left; }
+  .p-drop .view .try-end .btn { min-height: 44px; margin: 0; padding: 0 16px; font-size: 1rem; } .p-drop .view .btn.try-start { min-height: 60px; padding: 8px 30px 9px; font-size: 1.4rem; } .p-drop.has-try .view .try-start { bottom: 12px; }
+}
+.p-drop.is-trying .view .art { cursor: grab; } .p-drop .view .btn.try-start { background: #b23d1f; color: #fff6e2; } .p-drop .view .btn.try-start:hover { background: #c94a29; } .p-drop .view .try-end .btn { background: #b23d1f; color: #fff6e2; }
+.p-drop.is-trying .view .say { top: max(68px, 9cqh) !important; }
+@container (min-aspect-ratio: 23/20) { .p-drop.is-trying .view .help { left: auto; right: 24px; translate: none; } }
+@container (min-aspect-ratio: 23/20) and (max-height: 560px) {
+  .p-drop.is-trying .view .say { left: 16px; right: auto; top: 22cqh !important; width: calc(50cqw - 31cqh - 28px); max-width: none; padding: 0; color: #fffaf0; text-shadow: 0 1px 10px #0009, 0 0 2px #0008; font-size: clamp(1.1rem, 7cqh, 1.8rem); }
+}
 .p-drop .lines { --line: #ffc9a8; --line-bg: #a33c22; --line-on: #fff; }
 .sw-sunset { background: linear-gradient(#3158c6, #c48fcd 45%, #ffb07c 80%, #ef6a4e); } .sw-morning { background: linear-gradient(#4a9db0, #a7d8cc 45%, #fff0cd 80%, #f5b3bf); } .sw-night { background: radial-gradient(circle at 70% 28%, #ffe2a0 0 12%, transparent 14%), linear-gradient(#111b4d, #43368a 60%, #7a559f); }
 /* A wide screen: a sheet of paper on a table. The buttons go on the table. */

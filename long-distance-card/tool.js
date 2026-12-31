@@ -94,7 +94,7 @@ window.FarFlat = function (img) {
   'use strict';
   var $ = function (i) { return document.getElementById(i); }, MAX = { m: 40, h: 16, n: 18 }, LIGHT = ['gold', 'rose', 'aurora'], WHO = ['bear', 'long', 'short'];
   var cv = $('art'), fx = $('fx'), g2 = fx.getContext('2d'), stage = $('stage'), P, G = null, F2 = null, RM = window.Motion.reduce, NET = navigator.connection || {};
-  var S = { m: '', h: 'hi', to: '', f: '', c: 'gold', w: 'bear' }, W = 0, H = 0, D = 1, level = 0;
+  var S = { m: '', h: 'hi', to: '', f: '', c: 'gold', w: 'bear' }, W = 0, H = 0, D = 1, level = 0, T = window.SurpriseTry, trying = false, enough = 0, melting = false;
   function cl(x, a, b) { return Math.max(a === undefined ? 0 : a, Math.min(b === undefined ? 1 : b, x)); }
   function ez(x) { x = cl(x); return x * x * (3 - 2 * x); }
   function str(x) { return typeof x === 'string' ? x : ''; }
@@ -144,18 +144,21 @@ window.FarFlat = function (img) {
     }).catch(function () { simple('missing'); });
   }
   function words() { if (G) { G.message(S.m || 'Your words here', S.c, '"Bricolage Grotesque", sans-serif'); G.card(note()); } else if (F2) F2.set(S, note(), CARD); }
-  function arrived() { ready = true; first = true; stage.classList.add('is-in'); if (P) { begin(); early(); } }
+  function arrived() { ready = true; first = true; stage.classList.add('is-in'); melt(); if (P) { if (trying) reset(false); else begin(); early(); } }
+  /* The still picture lies on top until the real one is there, then it melts into it. */
+  function melt() { var w = $('wait'); if (!w || w.hidden || melting) return; melting = true; if (RM) { w.hidden = true; return; } setTimeout(function () { w.classList.add('off'); setTimeout(function () { w.hidden = true; }, 600); }, 260); }
 
   /* ---------- State ---------- */
   var STOPS = [0, .13, .27, .40, .55, .74, 1], phase = 'load', tP = 0, Z = 0, goal = 0, vel = 0, wave = 0, rise = 0, idle = 0, auto = false, line = -1, shown = '', sayT = 0, spin = [0, 0], spinV = [0, 0], bt = 0, sparks = 0, step = 0, peek = 'planet', lastStep = '', first = true, byKey = false, passed = false;
-  function LINES() { var to = S.to && (S.to + S.f).length < 21 ? S.to : ''; /* two long names would hide the face */ return [[0, (to ? to + ', ' : '') + (S.f || (to ? 'someone' : 'Someone')) + ' is waving at you.\n' + (RM ? 'Pull back.' : coarse() ? 'Drag down to pull back.' : 'Scroll down to pull back.')], [.085, 'Further.'], [.20, 'There is the whole street.'], [.34, 'And the whole city.'], [.55, 'Up through the clouds.'], [.72, 'Nearly there.'], [.90, '']]; }
+  function LINES() { var to = S.to && (S.to + S.f).length < 21 ? S.to : ''; /* two long names would hide the face */ return [[0, (to ? to + ', ' : '') + (S.f || (to ? 'someone' : 'Someone')) + ' is waving at you.\n' + (RM ? 'Pull back.' : coarse() ? 'Drag down to pull back.' : 'Scroll down to pull back.')], [.085, 'Further.'], [.20, 'There is the whole street.'], [.34, 'And the whole city.'], [.55, 'Up through the clouds.'], [.72, 'Nearly there.'], [.90, '']].filter(function (l) { return !trying || l[0] !== .085 && l[0] !== .72; }); }
   function say(t) {
     if (shown === t) return; shown = t; var e = $('say'); clearTimeout(sayT); e.classList.remove('is-on');
     sayT = setTimeout(function () { e.textContent = ''; t.split('\n').forEach(function (l, i) { if (!l) return; if (i) e.appendChild(document.createElement('br')); var s = document.createElement('span'); s.textContent = l; e.appendChild(s); }); if (t) e.classList.add('is-on'); }, RM ? 0 : 260);
   }
   function helper(on) { $('help').hidden = !on; }
-  function shy(on) { $('help').classList.toggle('is-shy', on); document.body.classList.toggle('is-late', !on); $('cue').classList.toggle('is-on', phase === 'pull' && Z < .05 && on && !RM); }
+  function shy(on) { $('help').classList.toggle('is-shy', on && !trying); document.body.classList.toggle('is-late', !on); $('cue').classList.toggle('is-on', phase === 'pull' && Z < .05 && on && !RM); }
   function reset(done) {
+    clearTimeout(enough);
     phase = done ? 'done' : 'intro'; tP = 0; vel = 0; idle = 0; auto = false; line = -1; spin = [0, 0]; spinV = [0, 0]; step = 0; byKey = false; passed = false; sparks = 0;
     var far = done && peek !== 'window'; Z = goal = wave = rise = far ? 1 : 0; shown = '-'; say(''); helper(false); shy(true); $('plain').textContent = ''; $('cue').classList.remove('is-on'); if (done) tell(); mix();
   }
@@ -164,7 +167,8 @@ window.FarFlat = function (img) {
 
   /* ---------- Hands: drag, scroll, pinch, keys ---------- */
   var fingers = new Map(), pinch = 0, moved = 0, lastT = 0;
-  function here() { return P.isRecipient || P.step() === 'send'; }
+  function rec() { return P.isRecipient || trying; }
+  function here() { return rec() || P.step() === 'send'; }
   function live() { return ready && phase === 'pull' && here(); }
   function pull(d) { if (!live()) return; idle = 0; auto = false; if (RM) return; goal = cl(goal + d); if (d > 0) { shy(true); play1('air', .5); } }
   function local(e) { var b = stage.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; }
@@ -178,8 +182,8 @@ window.FarFlat = function (img) {
   function onUp(e) { if (!fingers.has(e.pointerId)) return; var p = fingers.get(e.pointerId); fingers.delete(e.pointerId); pinch = 0; if (e.type === 'pointercancel') { vel = 0; return; } if (performance.now() - lastT > 90) vel = 0; if (phase === 'end') { if (moved < 12) spark(p[0] / W, p[1] / H); } else if (RM && live()) next(); }
   [cv, fx].forEach(function (c) { c.addEventListener('pointerdown', onDown); c.addEventListener('pointermove', onMove); c.addEventListener('pointerup', onUp); c.addEventListener('pointercancel', onUp); });
   stage.addEventListener('wheel', function (e) { if (!live()) return; e.preventDefault(); hear(); var d = e.deltaY * (e.deltaMode === 1 ? 30 : e.deltaMode === 2 ? 400 : 1); if (RM) { if (d > 0) next(); return; } pull(cl(d, -260, 260) * .00034); }, { passive: false });
-  document.addEventListener('keydown', function (e) { if (!P.isRecipient || !live() || e.target.closest && e.target.closest('button,a')) return; var d = { ArrowDown: 1, PageDown: 1, '-': 1, ArrowUp: -1, PageUp: -1, '+': -1 }[e.key]; if (!d) return; e.preventDefault(); hear(); byKey = true; if (RM) { if (d > 0) next(); } else pull(d * .07); });
-  $('help').addEventListener('click', function (e) { byKey = e.detail === 0; hear(); if (!live()) return; if (RM) { next(); return; } auto = true; idle = 0; shy(true); $('cue').classList.remove('is-on'); play1('air', .5); });
+  document.addEventListener('keydown', function (e) { if (!rec() || !live() || e.target.closest && e.target.closest(trying ? 'input,textarea' : 'button,a')) return; var d = { ArrowDown: 1, PageDown: 1, '-': 1, ArrowUp: -1, PageUp: -1, '+': -1 }[e.key]; if (!d) return; e.preventDefault(); hear(); byKey = true; if (RM) { if (d > 0) next(); } else pull(d * .07); });
+  $('help').addEventListener('click', function (e) { byKey = e.detail === 0; hear(); if (!live()) return; if (RM) { next(); return; } auto = true; idle = 0; shy(true); if (trying) helper(false); $('cue').classList.remove('is-on'); play1('air', .5); });
 
   /* Without motion each press is one still picture further out, through a short fade. */
   var veil = $('veil'), hop = false;
@@ -190,7 +194,7 @@ window.FarFlat = function (img) {
 
   function ignite() { play('ignite', .85); mix(); }
   function spark(x, y) { if (RM) return; var n = G ? G.pick(x, y) : F2.pick(x, y, W, H); if (!n) return; if (G) G.burst(n, true); else F2.burst(n); sparks++; play('spark', .42, .88 + Math.random() * .3); }
-  function finish() { phase = 'end'; tP = 0; Z = goal = wave = 1; tell(); say(S.f ? 'From ' + S.f + ', at one small window.' : 'It all started at one small window.'); mix(); if (P.isRecipient) { P.end(true); if (byKey) $('btn-back').focus({ preventScroll: true }); } }
+  function finish() { phase = 'end'; tP = 0; Z = goal = wave = 1; tell(); say(S.f ? 'From ' + S.f + ', at one small window.' : 'It all started at one small window.'); mix(); if (P.isRecipient) { P.end(true); if (byKey) $('btn-back').focus({ preventScroll: true }); } if (trying) enough = setTimeout(function () { if (trying) T.done(true); }, RM ? 500 : 1000); }
 
   /* ---------- Sound: the room, the street, the wind, then only the tune ---------- */
   var AC = null, BUF = {}, BUS = {}, RAW = {}, lastPlay = {}, LOOPS = { music: 1, room: 1, street: 1, wind: 1 }, FILES = ['air', 'cloud', 'ignite', 'spark', 'music', 'room', 'street', 'wind'], tone = null;
@@ -199,15 +203,15 @@ window.FarFlat = function (img) {
   function early() { var OC = window.OfflineAudioContext || window.webkitOfflineAudioContext, off = OC && new OC(1, 1, 44100); if (off && P.isRecipient && !NET.saveData) FILES.forEach(function (n) { if (!LOOPS[n]) decode(n, off).catch(function () {}); }); }
   function decode(n, ac) { return BUF[n] ? Promise.resolve(BUF[n]) : raw(n).then(function (b) { return new Promise(function (ok, no) { ac.decodeAudioData(b.slice(0), ok, no); }); }).then(function (b) { return BUF[n] = BUF[n] || b; }); }
   function hear() {
-    if (!P.isRecipient) return; var ac = P.audio(); if (!ac || AC) return; AC = ac; tone = ac.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = 700; tone.connect(ac.destination);
+    if (!rec()) return; var ac = P.audio(); if (!ac || AC) return; AC = ac; tone = ac.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = 700; tone.connect(ac.destination);
     Object.keys(LOOPS).forEach(function (n) { var b = BUS[n] = ac.createGain(); b.gain.value = 0; b.connect(n === 'music' ? tone : ac.destination); }); mix();
     FILES.forEach(function (n) { decode(n, ac).then(function (b) { if (!LOOPS[n]) return; var s = ac.createBufferSource(); s.buffer = b; s.loop = true; s.loopStart = .15; s.loopEnd = b.duration - .15; s.connect(BUS[n]); s.start(0, .15); }).catch(function () {}); });
   }
-  function play(n, v, rate) { var ac = BUF[n] && P.isRecipient && P.audio(); if (!ac) return; lastPlay[n] = performance.now(); var s = ac.createBufferSource(), k = ac.createGain(); s.buffer = BUF[n]; s.playbackRate.value = rate || 1; k.gain.value = v; s.connect(k); k.connect(ac.destination); s.start(); }
+  function play(n, v, rate) { var ac = BUF[n] && rec() && P.audio(); if (!ac) return; lastPlay[n] = performance.now(); var s = ac.createBufferSource(), k = ac.createGain(); s.buffer = BUF[n]; s.playbackRate.value = rate || 1; k.gain.value = v; s.connect(k); k.connect(ac.destination); s.start(); }
   function play1(n, v) { if (performance.now() - (lastPlay[n] || -1e9) > 2600) play(n, v, .92 + Math.random() * .16); }
   function hill(x, a, b, c, d) { return ez((x - a) / (b - a)) * (1 - ez((x - c) / (d - c))); }
   function mix() {
-    if (!AC) return; var t = AC.currentTime, over = phase === 'end' || phase === 'light', m = { room: .34 * (1 - ez(Z / .17)), street: .40 * hill(Z, .03, .22, .36, .56), wind: .36 * hill(Z, .40, .58, .70, .92), music: phase === 'end' ? .62 : phase === 'light' ? .34 : .20 + .26 * ez((Z - .3) / .6) };
+    if (!AC) return; if (!rec()) { Object.keys(BUS).forEach(function (n) { BUS[n].gain.setTargetAtTime(0, AC.currentTime, .12); }); return; } var t = AC.currentTime, over = phase === 'end' || phase === 'light', m = { room: .34 * (1 - ez(Z / .17)), street: .40 * hill(Z, .03, .22, .36, .56), wind: .36 * hill(Z, .40, .58, .70, .92), music: phase === 'end' ? .62 : phase === 'light' ? .34 : .20 + .26 * ez((Z - .3) / .6) };
     Object.keys(m).forEach(function (n) { BUS[n].gain.setTargetAtTime(m[n], t, .35); }); tone.frequency.setTargetAtTime(over ? 18000 : 620 * Math.pow(22, ez(Z / .75)), t, .3);
   }
   document.addEventListener('visibilitychange', function () { skipOne = true; if (!AC || P.quiet) return; if (document.hidden) AC.suspend(); else AC.resume(); });
@@ -235,18 +239,18 @@ window.FarFlat = function (img) {
   function tick(ts) {
     requestAnimationFrame(tick); var gone = ts - last; last = ts; if (!P.seen || !P.state || !ready) { skipOne = true; return; } if (first) { first = false; skipOne = true; } if (G) guard(gone);
     var dt = Math.max(0, Math.min(.25, gone / 1000)) /* real time: a slow device skips ahead instead of playing in slow motion */, rest = !P.isRecipient && phase === 'done'; clock += dt; if (rest && (half = !half)) return; if (rest) dt *= 2; size(); if (!W) return; tP += dt; idle += dt;
-    if (phase === 'intro' && tP > (RM ? .4 : .9)) { phase = 'pull'; tP = 0; idle = 0; helper(true); shy(!RM); }
+    if (phase === 'intro' && tP > (RM || trying ? .4 : .9)) { phase = 'pull'; tP = 0; idle = 0; helper(true); shy(!RM); }
     if (phase === 'pull') {
       if (!RM) {
-        if (auto) goal = Math.min(1, goal + dt * .095); else if (!fingers.size) { goal = cl(goal + vel * dt); vel *= Math.exp(-dt * 2.6); if (goal > .03) goal = Math.min(1, goal + dt * .010); }
+        if (auto) goal = Math.min(1, goal + dt * (trying ? .19 : .095)); else if (!fingers.size) { goal = cl(goal + vel * dt); vel *= Math.exp(-dt * 2.6); if (goal > .03) goal = Math.min(1, goal + dt * (trying ? .10 : .010)); }
         /* never faster than about seven seconds from the window to the sky */
-        Z += cl((goal - Z) * (1 - Math.exp(-dt * 3.6)), -.22 * dt, .145 * dt); goal = cl(goal, Z - .12, Math.min(1, Z + .20)); if (Z > .90) goal = 1;
+        Z += cl((goal - Z) * (1 - Math.exp(-dt * 3.6)), -.22 * dt, (trying ? .20 : .145) * dt); goal = cl(goal, Z - .12, Math.min(1, Z + .20)); if (Z > .90) goal = 1;
         if (Z > .55 && !passed) { passed = true; play('cloud', .55); } if (Z < .4) passed = false;
         if (Z > .955) { phase = 'light'; tP = 0; fingers.clear(); helper(false); shy(true); ignite(); }
       }
       if (phase === 'pull') { var L = LINES(), i = 0; while (i < L.length - 1 && Z >= L[i + 1][0]) i++; if (i !== line) { line = i; say(L[i][1]); if (!auto) shy(!RM); } if (idle > 8 && !auto && !RM && $('help').classList.contains('is-shy')) shy(false); }
     }
-    if (phase === 'light') { if (!RM) { Z += (1 - Z) * (1 - Math.exp(-dt * 1.4)); wave = ez(tP / 2.7); rise = ez((tP - 2.0) / 2.6); } if (tP > (RM ? .8 : 4.0)) finish(); }
+    if (phase === 'light') { if (!RM) { Z += (1 - Z) * (1 - Math.exp(-dt * 1.4)); wave = ez(tP / (trying ? 2.2 : 2.7)); rise = ez((tP - (trying ? 1.4 : 2.0)) / (trying ? 2.0 : 2.6)); } if (tP > (RM ? .8 : trying ? 3.2 : 4.0)) finish(); }
     if (phase === 'end' && !RM) {
       rise = Math.min(1, rise + dt * .4); if (!fingers.size) { spin[0] = cl(spin[0] + spinV[0] * dt, -.9, .9); spin[1] = cl(spin[1] + spinV[1] * dt, -.6, .6); spinV[0] *= Math.exp(-dt * 4); spinV[1] *= Math.exp(-dt * 4); if (idle > 3) { spin[0] *= Math.exp(-dt * .6); spin[1] *= Math.exp(-dt * .6); } }
       if ((bt -= dt) < 0) { bt = .5 + Math.random() * 1.3; if (G) G.burst(G.around()); else F2.burst(null); }
@@ -254,9 +258,11 @@ window.FarFlat = function (img) {
     if ((mixT += dt) > .15) { mixT = 0; mix(); } paint(dt);
   }
   /* How big the planet may be and how far it moves, so the words stay clear of the line above and the buttons below. */
+  /* The panel at the end of the try-out, or the button before it, and what a low window cuts off. */
+  function foot(low) { var under = innerWidth > 900 ? Math.max(0, H - innerHeight + 74) : 0; return under + (trying ? low ? 74 : W >= 640 ? 104 : 184 : P.step() === 'words' ? low ? 84 : 132 : 14); }
   function room3() {
-    var full = P.isRecipient, low = H <= 480, top = full ? (low ? 62 : Math.max(70, H * .095) + 50) : 14, bot = full ? (low ? 74 : W < 440 ? 146 : 92) : 14, L = G ? G.lines : F2 && F2.lines, use = H - top - bot, r = W < H ? W * .565 : H * .5, tall = L ? cl((L.L.length * .94 + .12) * L.f / 940, .3) : 1;
-    return [Math.min(r, use / 1.62 / tall), (top - bot) / 2, (full ? low ? 14 : Math.max(70, H * .095) : low ? 14 : H * .07) + 3.3 * cl(Math.min(W * .055, H * .034), 18.9, 30.4)];
+    var full = rec(), low = H <= 480, top = full ? (low ? 62 : Math.max(70, H * .095) + 50) : 14, bot = !P.isRecipient ? foot(low) : low ? 74 : W < 440 ? 146 : 92, L = G ? G.lines : F2 && F2.lines, use = H - top - bot, r = W < H ? W * .565 : H * .5, under = P.isRecipient || innerWidth <= 900 ? 0 : Math.max(0, H - innerHeight + 74), tall = L ? cl((L.L.length * .94 + .12) * L.f / 940, .3) : 1;
+    return [Math.min(r, (H - under) * .5, use / 1.62 / tall), (top - bot) / 2, (full ? low ? 14 : Math.max(70, H * .095) : low ? 14 : H * .07) + 3.3 * cl(Math.min(W * .055, H * .034), 18.9, 30.4)];
   }
   function paint(dt) {
     var v = room3(), s = { r: v[0], dy: v[1], top: v[2],  Z: Z, t: RM ? 4 : clock + 3, dt: dt, wave: wave, rise: rise, wag: wag(0), lag: wag(.9) - wag(0), still: RM, sx: spin[0], sy: spin[1] };
@@ -278,6 +284,12 @@ window.FarFlat = function (img) {
     }, 'image/jpeg', .92);
   });
 
+  /* ---------- Try it first: the whole way out, only quicker ---------- */
+  if (T) {
+    document.addEventListener('try:start', function () { trying = true; hear(); if (ready) reset(false); });
+    document.addEventListener('try:stop', function () { trying = false; fingers.clear(); if (ready && !P.isRecipient) begin(); mix(); });
+  }
+
   /* ---------- The form: how much room is left ---------- */
   var box = $('f-m'), left = $('m-left');
   function room() { var v = box.value.replace(/\s+/g, ' ').trim(), n = v.length, long = v.split(' ').reduce(function (a, w) { return Math.max(a, w.length); }, 0); left.textContent = n >= MAX.m ? 'That is all the room there is: ' + MAX.m + ' characters.' : long > 13 ? 'One very long word makes all the letters smaller.' : n > 28 ? n + ' of ' + MAX.m + '. Still easy to read, but fewer words come out bigger.' : n + ' of ' + MAX.m + ' characters.'; left.classList.toggle('is-full', n >= MAX.m || long > 13); }
@@ -291,11 +303,12 @@ window.FarFlat = function (img) {
     missing: function (s) { return s.m ? null : ['words', 'Write the words first']; },
     /* While they write, the finished planet is on show; the window comes up while they change the window. The last step plays it from the start. */
     show: function (s, at) {
+      if (trying) T.stop();
       var o = S, moved_ = lastStep !== at, pk = at !== 'window' ? 'planet' : o.c !== s.c ? 'planet' : moved_ || o.h !== s.h || o.w !== s.w ? 'window' : peek, turned = pk !== peek || moved_; S = s; peek = pk; lastStep = at; room(); load();
       if (!ready) return; if (G) { if (o.m !== s.m || o.h !== s.h || o.c !== s.c) words(); if (o.w !== s.w) dress(s.w); } else F2.set(S, note(), CARD);
       var done = !P.isRecipient && at !== 'send'; if (!done || phase !== 'done' || turned) reset(done); else tell();
     }
   });
   P.start(); if (ready) begin(); requestAnimationFrame(tick);
-  window.__far = { get phase() { return phase; }, get z() { return Z; }, get ready() { return ready; }, get flat() { return !!F2; }, get why() { return why; }, get level() { return level; }, get fps() { return seenFps; }, get state() { return S; }, get wave() { return wave; }, get rise() { return rise; }, get sparks() { return sparks; }, get spin() { return spin; }, get lines() { return G ? G.lines : F2 && F2.lines; }, get px() { return [cv.width, cv.height, D]; }, get sounds() { return Object.keys(BUF).sort().join(); }, get audio() { return AC && AC.state; }, get peek() { return peek; }, get d() { return G && G.d; }, get view() { return room3(); }, jump: function (z) { Z = goal = z; } };
+  window.__far = { get trying() { return trying; }, get phase() { return phase; }, get z() { return Z; }, get ready() { return ready; }, get flat() { return !!F2; }, get why() { return why; }, get level() { return level; }, get fps() { return seenFps; }, get state() { return S; }, get wave() { return wave; }, get rise() { return rise; }, get sparks() { return sparks; }, get spin() { return spin; }, get lines() { return G ? G.lines : F2 && F2.lines; }, get px() { return [cv.width, cv.height, D]; }, get sounds() { return Object.keys(BUF).sort().join(); }, get audio() { return AC && AC.state; }, get peek() { return peek; }, get d() { return G && G.d; }, get view() { return room3(); }, jump: function (z) { Z = goal = z; } };
 })();

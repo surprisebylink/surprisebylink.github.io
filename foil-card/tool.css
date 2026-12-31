@@ -38,6 +38,19 @@
 .stamps button:hover { background: #eadfc9; }
 .stamps canvas { width: 100%; max-width: 62px; height: auto; }
 .fill #ink-long { color: #8c1d10; font-weight: 700; }
+/* try it first */
+.p-foil .wait { position: absolute; inset: 0; z-index: 2; background: #24140b; } .p-foil .wait[hidden], .p-foil.is-recipient .wait { display: none; } .p-foil.has-try:not(.is-recipient) .view::before { content: none; }
+.p-foil .try-still img { object-position: 50% 50%; }
+.p-foil .try-top { background: var(--pop); color: var(--pop-ink); }
+.p-foil .view .btn.try-start { background: linear-gradient(115deg, #d79a26, #ffe9a8 45%, #e3a530); color: #241500; box-shadow: 0 10px 30px rgb(10 8 20 / .45); } .p-foil .view .btn.try-start:hover { background: linear-gradient(115deg, #e3a530, #fff3c8 45%, #f0b848); }
+.p-foil .view .try-out { top: 14px; left: 14px; background: rgb(24 12 5 / .86); color: #ffe9c4; }
+.p-foil .view .try-end { background: #fbf1dc; color: #2b1607; }
+@container (min-aspect-ratio: 5/4) and (max-height: 520px) {
+  .p-foil .view .try-end:not([hidden]) { display: flex; left: 50%; bottom: 8px; translate: -50% 0; width: max-content; max-width: calc(100% - 20px); padding: 7px 8px 8px 18px; gap: 12px; } .p-foil .view .try-end p { margin: 0; max-width: 20rem; font-size: .98rem; text-align: left; }
+  .p-foil .view .try-end .btn { min-height: 44px; margin: 0; padding: 0 16px; font-size: 1rem; } .p-foil .view .btn.try-start { min-height: 60px; padding: 8px 30px 9px; font-size: 1.4rem; } .p-foil.has-try .view .try-start { bottom: 12px; }
+}
+.p-foil .view .try-end .btn { background: #f0c35a; color: #241500; } .p-foil.is-trying .view .say { top: 66px !important; }
+@container (min-aspect-ratio: 23/20) and (max-height: 520px) { .p-foil.is-trying .view .say { left: 14px; right: auto; max-width: 21cqw; border-radius: 22px; font-size: 1.05rem; text-align: left; } .p-foil.is-trying .view .help { left: auto; right: 14px; translate: none; } }
 .p-foil .lines { --line: #e0c083; --line-bg: #101a3d; --line-on: #ffe7ae; }
 .sw-navy { background: #1f2c58; } .sw-wine { background: #701a2c; } .sw-green { background: #1a4a3b; } .sw-ivory { background: #efe3cd; }
 .sw-gold { background: linear-gradient(120deg, #7a4d0c, #e3a530 45%, #fff0b8); } .sw-rose { background: linear-gradient(120deg, #84392f, #ee8f76 45%, #ffe2d6); } .sw-silver { background: linear-gradient(120deg, #59616e, #b4bfcd 45%, #fff); }

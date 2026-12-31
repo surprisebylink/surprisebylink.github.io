@@ -120,13 +120,23 @@ window.CatArt = function (P) {
     orange: ['#f39a3d', '#d97a1f', '#fff1dc'], black: ['#34313c', '#1f1c26', '#f4f1f7'], grey: ['#9aa3ad', '#7a848f', '#f5f7f9'], cream: ['#f3dfc1', '#a87b56', '#fffaf2'] };
   var MAX = { m: 200, n: 24, p: 16 }, BACK = ['green', 'rose', 'night'], FONT = '"Bricolage Grotesque", system-ui, sans-serif';
   var MSG = '', TO = '', FROM = '', PET = '', FUR = FURS.orange, timers = [], P, A, from = [200, 268];
-  var cv = $('art'), g = cv.getContext('2d'), VW = 400, S = 1, OX = 0, OY = 0, BX = 0, BY = 50, CW = 0, CH = 0, K = 1;
+  var cv = $('art'), g = cv.getContext('2d'), VW = 400, S = 1, OX = 0, OY = 0, BX = 0, BY = 50, CW = 0, CH = 0, K = 1, T = window.SurpriseTry, trying = false, told = 0, lift = 0, tune = false, melting = false;
   /* Tall screens keep the box under the letter, wide ones put it beside. */
   function size() {
     var d = Math.min(devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight; if (!w || (w === CW && h === CH && K === d)) return;
     CW = w; CH = h; K = d; cv.width = w * d; cv.height = h * d;
-    if (w / h > 1.15) { BX = 296; BY = -215; S = Math.min(w / 880, h / 500, 1.75); OX = (w - 880 * S) / 2; OY = (h - 500 * S) / 2 - 62 * S; }
-    else { var top = P.isRecipient ? 122 : 66, room = h - 72 - top; BX = 0; BY = 50; S = Math.min(w / VW, room / 681); OX = (w - VW * S) / 2; OY = top - 109 * S + Math.max(0, room - 681 * S) / 3; }
+    layout();
+  }
+  function rec() { return P.isRecipient || trying; }
+  /* The panel at the end of the try-out, or the button before it, and what a low window cuts off. */
+  function foot(wide) {
+    if (P.isRecipient) return wide ? 0 : 72; var under = innerWidth > 900 ? Math.max(0, CH - innerHeight + 74) : 0, low = CH <= 480, from = wide ? 14 : 76;
+    return under + (trying ? from + ((low ? 72 : CW >= 640 ? 104 : 162) - from) * lift : P.step() === 'letter' ? low ? 84 : 134 : wide ? 0 : 72);
+  }
+  function layout() {
+    var w = CW, h = CH; if (!w) return;
+    if (w / h > 1.15) { h -= foot(true); BX = 296; BY = -215; S = Math.min(w / 880, h / 500, 1.75); OX = (w - 880 * S) / 2; if (trying && CH <= 480) OX = Math.max(OX, 184 - 32 * S); OY = (h - 500 * S) / 2 - 62 * S; }
+    else { var top = trying ? 136 - 26 * lift : P.isRecipient ? 122 : 66, room = h - foot(false) - top; BX = 0; BY = 50; S = Math.min(w / VW, room / 681); OX = (w - VW * S) / 2; OY = top - 109 * S + Math.max(0, room - 681 * S) / 3; }
     place();
   }
 
@@ -157,13 +167,13 @@ window.CatArt = function (P) {
   var byKey = false;
   function later(ms, f) { timers.push(setTimeout(f, ms)); }
   function to(p) { from = [now[0], now[1]]; A.pose(p, P.reduce); goal = p; aim = pose(p); if (P.reduce) now = aim.slice(); }
-  function help(t, shy) { var b = $('help'); b.hidden = !t; if (t) b.textContent = t; b.classList.toggle('is-shy', !!shy); }
+  function help(t, shy) { var b = $('help'); b.hidden = !t; if (t) b.textContent = t; b.classList.toggle('is-shy', !!shy && !trying); }
   function next() {
     rub = 0;
     if (stage === 0) { stage = 1; SND.play('chirp', .6); to('flop'); P.say((PET || 'It') + ' likes that. Not leaving, though.'); }
     else if (stage === 1) {
       stage = 2; swat = 1; meow(1.2); later(260, function () { to('high'); }); P.say('Now ' + (PET || 'it') + ' is on the other half.'); help('');
-      later(P.reduce ? 600 : 1900, function () { boxGo = 1; SND.play('box', .6); document.body.classList.add('is-late'); help(PET ? 'Give ' + PET + ' a box' : 'Give it a box'); P.say('Only one thing works.'); if (byKey) $('help').focus({ preventScroll: true }); });
+      later(P.reduce ? 600 : trying ? 1300 : 1900, function () { boxGo = 1; SND.play('box', .6); document.body.classList.add('is-late'); help(PET ? 'Give ' + PET + ' a box' : 'Give it a box'); P.say('Only one thing works.'); if (byKey) $('help').focus({ preventScroll: true }); });
     }
   }
   /* On a slow line the next pose may still be on its way: wait for it. */
@@ -177,6 +187,7 @@ window.CatArt = function (P) {
     later(P.reduce ? 0 : 1250, function () {
       P.say('If it fits, it sits.'); happy = 1; for (var i = 0; i < 14; i++) heart(200 + BX + (i - 6.5) * 17, 560 + BY - Math.random() * 90); tell();
       if (P.isRecipient) { P.end(true); if (byKey) $('btn-back').focus({ preventScroll: true }); }
+      if (trying) later(P.reduce ? 300 : 1100, function () { told = 1; T.done(true); });
     });
   }
   function tell() { $('plain').textContent = (TO ? 'Dear ' + TO + ', ' : '') + MSG + (FROM ? ' ' + FROM : ''); }
@@ -187,7 +198,7 @@ window.CatArt = function (P) {
   /* The cat has arrived, as a picture or as the simple drawing. */
   function arrived() { if (stage !== 0 || $('help').textContent && !$('help').hidden) return; help('Pet ' + (PET || 'the cat'), !P.reduce); P.say(hello()); }
   function reset(done) {
-    timers.forEach(clearTimeout); timers = []; leaping = false; stage = done ? 3 : 0; rub = hop = swat = happy = 0; bits = []; box = boxGo = done ? 1 : 0; goal = done ? 'box' : 'loaf'; aim = pose(goal); now = aim.slice(); vel = now.map(function () { return 0; });
+    timers.forEach(clearTimeout); timers = []; leaping = false; told = lift = 0; stage = done ? 3 : 0; rub = hop = swat = happy = 0; bits = []; box = boxGo = done ? 1 : 0; goal = done ? 'box' : 'loaf'; aim = pose(goal); now = aim.slice(); vel = now.map(function () { return 0; });
     A.pose(goal, true); document.body.classList.remove('is-late'); $('plain').textContent = '';
     if (done) { help(''); P.say('This is what the cat is hiding'); tell(); return; }
     help('Pet ' + (PET || 'the cat'), !P.reduce); P.say(hello()); nudge(); if (!here()) help('');
@@ -201,7 +212,7 @@ window.CatArt = function (P) {
     var p = at(e), d = Math.hypot(p[0] - ptr.x, p[1] - ptr.y); ptr.x = p[0]; ptr.y = p[1]; ptr.on = true;
     if (!here() || !onCat(p[0], p[1]) || (e.pointerType !== 'mouse' && !ptr.down)) return;
     happy = Math.min(1, happy + d / 260); rub += d; if (Math.random() < d / 70) heart(p[0], p[1]);
-    if (rub > 560 && stage < 2 && !swat && A.has(stage ? 'high' : 'flop')) next();
+    if (rub > (trying ? 320 : 560) && stage < 2 && !swat && A.has(stage ? 'high' : 'flop')) next();
   });
   ['pointerup', 'pointercancel'].forEach(function (n) { addEventListener(n, function () { ptr.down = false; }); });
 
@@ -274,15 +285,18 @@ window.CatArt = function (P) {
     if (hop > 0) hop = Math.max(0, hop - dt * 1.5); if (swat > 0) swat = Math.max(0, swat - dt * 3.2);
     box += ((boxGo ? 1 : 0) - box) * Math.min(1, dt * 7); happy = Math.max(stage > 2 ? .5 : 0, happy - dt * .5);
     if (blink > 0) blink -= dt; else if (Math.random() < dt * .3) blink = .13;
-    SND.level('purr', P.isRecipient && happy > .25 && P.seen ? 1 : 0, .25);
+    if (told && lift < 1) { lift = Math.min(1, lift + dt * 2.4); layout(); } if (trying && !tune && SND.has('music')) { tune = true; SND.level('music', 1, 1); }
+    SND.level('purr', rec() && happy > .25 && P.seen ? 1 : 0, .25);
     A.step(dt, t, me()); bits = bits.filter(function (b) { b.a += dt; b.y -= b.v * dt; return b.a < 1.5; });
   }
   /* What the picture cat needs to know: where it is, where the hand is. */
-  function me() { var b = goal === 'box'; return { cx: b ? 200 + BX : now[0], cy: b ? 640 + BY : now[1], x: ptr.x, y: ptr.y, on: ptr.on, happy: happy, blink: blink, from: from, bs: 1, touch: ptr.on && onCat(ptr.x, ptr.y) && (ptr.down || P.isRecipient && matchMedia('(hover: hover)').matches) }; }
+  function me() { var b = goal === 'box'; return { cx: b ? 200 + BX : now[0], cy: b ? 640 + BY : now[1], x: ptr.x, y: ptr.y, on: ptr.on, happy: happy, blink: blink, from: from, bs: 1, touch: ptr.on && onCat(ptr.x, ptr.y) && (ptr.down || rec() && matchMedia('(hover: hover)').matches) }; }
+  /* The still picture lies on top until the real one is there, then it melts into it. */
+  function melt() { var w = $('wait'); if (!w || w.hidden || melting) return; melting = true; if (P.reduce) { w.hidden = true; return; } setTimeout(function () { w.classList.add('off'); setTimeout(function () { w.hidden = true; }, 600); }, 260); }
   function draw(ts) {
     var dt = Math.min(.033, (ts - last) / 1000), t = (ts - t0) / 1000; last = ts; requestAnimationFrame(draw); if (!P.seen) return; size(); step(dt, t);
     g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.setTransform(K, 0, 0, K, 0, 0); A.desk(g, CW, CH); g.restore(); g.setTransform(K * S, 0, 0, K * S, OX * K, OY * K);
-    if (A.fail && !stage && $('help').hidden) arrived(); letter(); var o = me();
+    if (!melting && here()) melt(); if (A.fail && !stage && $('help').hidden) arrived(); letter(); var o = me();
     if (A.ok) { if (box > .01 && !A.boxed()) { if (!A.empty(g, 200 + BX, 640 + boxY(), Math.min(1, box * 2), o)) { boxBack(); boxFront(); } } A.cat(g, o); }
     else if (A.fail) { if (box > .01) boxBack(); g.save(); if (hop > 0) g.translate(0, -Math.sin((1 - hop) * 3.14) * 120); cat(t); g.restore(); }
     g.save(); g.setTransform(K, 0, 0, K, 0, 0); A.air(g, CW, CH, t); g.restore();
@@ -297,14 +311,20 @@ window.CatArt = function (P) {
     pack: function (s) { var o = { m: s.m }; ['to', 'f', 'p'].forEach(function (k) { if (s[k]) o[k] = s[k]; }); if (s.fur !== 'orange') o.fur = s.fur; if (s.c !== 'green') o.c = s.c; return o; },
     missing: function (s) { return s.m ? null : ['letter', 'Write the letter first']; },
     /* While the letter is being written the cat is already in its box, so the words can be read. */
-    show: function (s, step) {
+    show: function (s, step) { if (trying) T.stop(); view(s, step); }
+  });
+  function view(s, step) {
       MSG = s.m || 'Your words go here.'; TO = s.to; FROM = s.f; PET = s.p; FUR = FURS[s.fur]; brief = short(); if (step !== 'letter') A.pose('loaf', true); else if (stage !== 3) A.pose('box', true); A.load(s.fur); A.scene(s.c); CW = 0; size();
       if (step !== 'letter') reset(false); else if (stage !== 3) reset(true); else tell();
-    }
-  });
+  }
+  /* Try it first: the same cat, a little less stubborn. */
+  if (T) {
+    document.addEventListener('try:start', function () { trying = true; tune = false; SND.hear(); A.pose('loaf', true); CW = 0; size(); reset(false); });
+    document.addEventListener('try:stop', function () { trying = false; ptr.down = false; SND.level('music', 0, .12); SND.level('purr', 0, .1); stage = -1; if (!P.isRecipient) view(P.state, P.step()); });
+  }
   SND = window.PlaySound(P, {"music": [0.15, 23.0, 0.24, 1], "purr": [0.15, 6.13, 0.85]}, ['purr', 'chirp', 'meow', 'box', 'music']);
-  A = window.CatArt(P); A.here = arrived; stage = -1; P.start(); requestAnimationFrame(draw);
+  A = window.CatArt(P); A.here = function () { melt(); arrived(); }; stage = -1; P.start(); requestAnimationFrame(draw);
   if (document.fonts) document.fonts.load('800 32px "Bricolage Grotesque"');
   window.__play = { get sounds() { return SND.names; } };
-  window.__cat = { get brief() { return brief; }, get photo() { return A.ok && A.has('flop') && A.has('high') && A.has('box') && !A.fail; }, get stage() { return stage; }, get ready() { return stage === 2 && !!boxGo; }, get ok() { return A.ok; }, get fade() { return A.k; }, get fail() { return A.fail; }, get now() { return now; }, get view() { return [OX, OY, S, BX, BY]; } };
+  window.__cat = { get trying() { return trying; }, get brief() { return brief; }, get photo() { return A.ok && A.has('flop') && A.has('high') && A.has('box') && !A.fail; }, get stage() { return stage; }, get ready() { return stage === 2 && !!boxGo; }, get ok() { return A.ok; }, get fade() { return A.k; }, get fail() { return A.fail; }, get now() { return now; }, get view() { return [OX, OY, S, BX, BY]; } };
 })();

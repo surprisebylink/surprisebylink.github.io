@@ -3,6 +3,20 @@
 .p-cat .fill { --act: #1f6552; }
 .studio .view[data-theme="green"] { --stage: #1c5a50; } .studio .view[data-theme="rose"] { --stage: #9c3f5a; } .studio .view[data-theme="night"] { --stage: #1a2250; }
 .view .art { touch-action: none; cursor: grab; } body:not(.is-recipient) .view .art { touch-action: pan-y; }
+/* try it first */
+.p-cat .wait { position: absolute; inset: 0; z-index: 2; background: #2f6f5e; } .p-cat .wait[hidden], .p-cat.is-recipient .wait { display: none; } .p-cat.has-try:not(.is-recipient) .view::before { content: none; }
+.p-cat .try-still img { object-position: 50% 50%; }
+.p-cat .try-top { background: var(--pop); color: var(--pop-ink); }
+.p-cat .view .btn.try-start { background: #ffd23f; color: #2a1600; box-shadow: 0 10px 30px rgb(10 8 20 / .45); } .p-cat .view .btn.try-start:hover { background: #ffe17d; }
+.p-cat .view .try-out { top: 14px; left: 14px; background: #17372f; color: #fff; }
+.p-cat .view .try-end { background: #fffaf0; color: #2a1600; }
+@container (min-aspect-ratio: 5/4) and (max-height: 520px) {
+  .p-cat .view .try-end:not([hidden]) { display: flex; left: 50%; bottom: 8px; translate: -50% 0; width: max-content; max-width: calc(100% - 20px); padding: 7px 8px 8px 18px; gap: 12px; } .p-cat .view .try-end p { margin: 0; max-width: 20rem; font-size: .98rem; text-align: left; }
+  .p-cat .view .try-end .btn { min-height: 44px; margin: 0; padding: 0 16px; font-size: 1rem; } .p-cat .view .btn.try-start { min-height: 60px; padding: 8px 30px 9px; font-size: 1.4rem; } .p-cat.has-try .view .try-start { bottom: 12px; }
+}
+.p-cat .view .try-end .btn { background: #ffd23f; color: #2a1600; } .p-cat.is-trying .view .say { top: 66px !important; }
+@container (min-aspect-ratio: 23/20) { .p-cat.is-trying .view .say { top: max(22px, 7cqh) !important; } }
+@container (min-aspect-ratio: 23/20) and (max-height: 480px) { .p-cat.is-trying .view .say { left: 54%; right: 14%; font-size: 1.35rem; } }
 .p-cat .lines { --line: #9fd6c2; --line-bg: #f39a3d; --line-on: #2a1600; }
 .sw-orange { background: linear-gradient(135deg, #ff881e 62%, #ffe6c1 62%); } .sw-black { background: linear-gradient(135deg, #544e62 62%, #f0eae2 62%); } .sw-grey { background: linear-gradient(135deg, #9eaabe 62%, #f7f5ee 62%); } .sw-cream { background: linear-gradient(135deg, #f6d8aa 62%, #be7c52 62%); }
 .sw-green { background: linear-gradient(135deg, #56b28e 50%, #267a68 50%); } .sw-rose { background: linear-gradient(135deg, #fa9e9e 50%, #ce5470 50%); } .sw-night { background: linear-gradient(135deg, #5c70c4 50%, #283678 50%); }
