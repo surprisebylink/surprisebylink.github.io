@@ -265,7 +265,9 @@ window.ToneFlat = function (cv) {
 (function () {
   'use strict';
   var $ = function (i) { return document.getElementById(i); }, T = window.Tone, Silk = window.Silk, PI2 = Math.PI * 2, MAX = { m: 70, x: 120, n: 18 }, RAW = 'efebe2', FACE = '"Tone Label", Georgia, serif', RM = window.Motion.reduce, OFF = 2.1, SIDE = .452;
-  var cv = $('art'), fx = $('fx'), stage = $('stage'), reel = $('reel'), R = null, flat = false, why = '', P, S = { k: '1f6f78', m: '', x: '', to: '', f: '', b: '' }, W = 0, H = 0, D = 1, level = 0, mode = '', was = '';
+  var cv = $('art'), fx = $('fx'), stage = $('stage'), reel = $('reel'), R = null, flat = false, why = '', P, S = { k: '1f6f78', m: '', x: '', to: '', f: '', b: '' }, W = 0, H = 0, D = 1, level = 0, mode = '', was = '', TR = window.SurpriseTry, trying = false, told = 0;
+  /* What the try-out asks for: not the color in the form, because that one is in plain sight. */
+  var SAMPLE = { k: 'e07b39', m: 'The kitchen we painted twice' };
   if ((navigator.connection || {}).saveData) Array.prototype.forEach.call(document.querySelectorAll('video[data-src]'), function (v) { v.removeAttribute('data-src'); });
   function cl(x, a, b) { return Math.max(a === undefined ? 0 : a, Math.min(b === undefined ? 1 : b, x)); }
   function ez(x) { x = cl(x); return x * x * (3 - 2 * x); }
@@ -281,7 +283,8 @@ window.ToneFlat = function (cv) {
     Promise.race([font, new Promise(function (ok) { setTimeout(ok, 1800); })]).then(function () { try { R = window.ToneGL(cv, { small: phone || level > 0 }); } catch (e) { simple('nogl'); return; } cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); simple('lost'); }); size(true); arrived(); });
     font.then(function () { if (label.on) weave(); });
   }
-  function arrived() { ready = true; stage.classList.add('is-in'); if (P && P.state) start(); }
+  function melt() { var w = $('wait'); if (!w || w.hidden) return; if (RM) { w.hidden = true; return; } setTimeout(function () { w.classList.add('off'); setTimeout(function () { w.hidden = true; }, 600); }, 260); }
+  function arrived() { ready = true; stage.classList.add('is-in'); melt(); if (P && P.state) start(); }
 
   /* ---------- Where everything goes ---------- */
   function plan(k, raw) {
@@ -292,7 +295,7 @@ window.ToneFlat = function (cv) {
       o.ledge = low ? H * .40 : o.bowl.y - o.bowl.ry * 1.22; o.z = z; return o;
     }
     if (k === 'look') { z = low ? Math.min(W * .4, (H - 74) / Silk.H) : Math.min(W * .80, (H - top - 130) / Silk.H, 640); o.z = z; o.y = low ? 40 : top + Math.max(0, (H - top - 110 - z * Silk.H) * .34); o.x = low ? -.05 * W / z : 0; o.ledge = H - (low ? 14 : 58); return o; }
-    room = H - top - (full ? (W < 480 ? 130 : 84) : 24); var one = k === 'solo'; z = low ? Math.min(W * (one ? .26 : .19), (H - 60) * .62) : Math.min(W * (one ? .60 : .475), room * (one ? .52 : .46), one ? 430 : 350); o.z = z; o.y = low ? 38 : top; o.x = low ? .01 * W / z : 0; o.ledge = H - (low ? 12 : 54); o.low = low; o.room = room; o.top = top; if (!low && !raw && label.on && !label.tag) o.y += label.free; return o;
+    room = H - top - (trying ? W >= 640 ? 100 : 176 : full ? (W < 480 ? 130 : 84) : 24); var one = k === 'solo'; z = low ? Math.min(W * (one ? .26 : .19), (H - 60) * .62) : Math.min(W * (one ? .60 : .475), room * (one ? .52 : .46), one ? 430 : 350); o.z = z; o.y = low ? 38 : top; o.x = low ? .01 * W / z : 0; o.ledge = H - (low ? 12 : 54); o.low = low; o.room = room; o.top = top; if (!low && !raw && label.on && !label.tag) o.y += label.free; return o;
   }
   var cam = { x: 0, y: 0, z: 300 }, ledge = 0, bowl = { x: 0, y: 0, rx: 100, ry: 60, on: false }, where = 'look', goal = null, jump = true;
   function go(k, now) { where = k; if (now) jump = true; }
@@ -371,17 +374,19 @@ window.ToneFlat = function (cv) {
   function who() { return S.f || 'Someone'; }
   function acts(a, b) { $('go').hidden = !a; if (a) $('go').textContent = a; $('skip').hidden = !b; $('acts').hidden = !a && !b; }
   function to(p) { phase = p; tP = 0; idle = 0; stage.dataset.phase = p; reel.hidden = !(p === 'tune' || p === 'make'); document.body.classList.toggle('is-busy', p !== 'load'); }
-  function clear() { mine = their = null; pair = []; flying = []; drops = []; label.on = false; popped = 0; rang = false; stick = 0; ring = 0; held = null; stirred = slid = false; shown = '-'; say('', true); $('plain').textContent = ''; if (R) R.calm(); acts(); }
+  function clear() { mine = their = null; pair = []; flying = []; drops = []; label.on = false; popped = 0; rang = false; told = 0; stick = 0; ring = 0; held = null; stirred = slid = false; shown = '-'; say('', true); $('plain').textContent = ''; if (R) R.calm(); acts(); }
   function plain(solo) { $('plain').textContent = (S.f || 'Theirs') + (S.f ? '’s color' : '') + ': ' + T.name(S.k) + '. ' + (solo ? '' : 'Yours: ' + T.name(hexNow()) + ', ' + pct() + ' percent remembered. ') + 'The label says: ' + S.m + (S.x ? '. ' + S.x : ''); }
+  /* Nobody has to be good with dye to get on: one button brings it close. */
+  function assist() { var p = pick(S.k); g = { h: (p.h + .02) % 1, s: cl(p.s * .92), d: cl(p.d + .03) }; toTip(); stirred = slid = true; wet = .6; play('plop', .5); mixed(); idle = 0; }
   function start() { if (mode === 'play') intro(); else if (mode === 'sample') sample(); else make(); }
   function make() { clear(); go('tune', true); g = pick(S.k); toTip(); mine = hang(0, S.k); mixed('form'); stick = 1; to('make'); }
   function pick(hex) { var p = T.parts(hex); return { h: p.h, s: p.s, d: p.d }; }
   function sample() { clear(); go('solo', true); their = hang(0, S.k); sew(true, true); to('sample'); }
   function intro() { clear(); g = pick(RAW); toTip(); mixed('form'); if (S.b) { pair = [hang(-SIDE, S.b.slice(0, 6)), hang(SIDE, S.b.slice(6))]; go('meet', true); } else { go('look', true); tie(); } to('intro'); }
-  function pull() { if (phase !== 'intro') return; hear(); play('rope', .7); go('look'); their = hang(OFF, S.k); their.to = 0; pair.forEach(function (s) { s.to = s.x - OFF * 1.6; }); tagTo = -OFF; acts('', true); say('Look closely.'); to('pull'); }
+  function pull() { if (phase !== 'intro') return; hear(); play('rope', .7); go('look'); their = hang(OFF, S.k); their.to = 0; pair.forEach(function (s) { s.to = s.x - OFF * 1.6; }); tagTo = -OFF; acts('', !trying); say('Look closely.'); to('pull'); }
   function words() { hear(); if (phase === 'words' || phase === 'end') return; play('rope', .6); if (!their || !their.held[0] || !their.held[1] || !their.held[2]) { their = hang(RM ? 0 : -OFF, S.k); } their.to = 0; if (mine) mine.to = OFF; pair.forEach(function (s) { s.to = OFF * 1.6; }); tagTo = OFF; acts(); say(''); go('solo'); to('words'); }
   function done() { if (phase !== 'tune' || !(stirred || slid)) return; hear(); held = null; acts(); say(''); go('meet'); their = hang(RM ? -SIDE : -SIDE - OFF, S.k); their.to = -SIDE; mine.to = SIDE; mine.dye(target, true); play('rope', .7); to('meet'); }
-  function finish(solo) { to('end'); P.end(true); if (byKey) $('btn-back').focus(); void solo; }
+  function finish(solo) { to('end'); if (trying) { told = 2; setTimeout(function () { if (trying && phase === 'end') TR.done(true); }, RM ? 300 : 1100); return; } P.end(true); if (byKey) $('btn-back').focus(); void solo; }
   function verdict(n) { return n >= 97 ? 'You could not pass a thread\nbetween them.' : n >= 86 ? 'So close, you could sew them\ninto one.' : n >= 68 ? 'The same family,\nat the very least.' : n >= 40 ? 'You remember it\nin your own way.' : 'Memory has ideas\nof its own.'; }
 
   /* ---------- Hands ---------- */
@@ -396,7 +401,7 @@ window.ToneFlat = function (cv) {
   }
   function up(e) { if (!held || e.pointerId !== held.id) return; var h = held; held = null; if (h.pull && performance.now() - h.t < 500) pull(); [mine, their].concat(pair).forEach(function (s) { if (s) s.push = null; }); if (h.stir) idle = 0; }
   stage.addEventListener('pointerdown', function (e) { if (e.target === cv || e.target === fx) down.call(e.target, e); }); stage.addEventListener('pointermove', move); stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
-  function main() { hear(); if (!ready) return; if (phase === 'intro') pull(); else if (phase === 'tune') done(); }
+  function main() { hear(); if (!ready) return; if (phase === 'intro') pull(); else if (phase === 'tune') { if (trying && !stirred && !slid) assist(); else done(); } }
   $('go').addEventListener('click', main); $('skip').addEventListener('click', words);
   document.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { byKey = true; if (P.isRecipient && (e.target === document.body || e.target === stage) && phase === 'intro') { e.preventDefault(); main(); } } });
   [['s-h', 'h', 360], ['s-s', 's', 100], ['s-d', 'd', 1000]].forEach(function (a) {
@@ -409,12 +414,13 @@ window.ToneFlat = function (cv) {
   function hear() { if (snd) snd.hear(); }
   function here() { return P && (P.isRecipient || mode === 'play'); }
   function play(n, v, r, w) { if (snd && here()) snd.play(n, v, r, w); }
-  function note(s, v, wait) { if (!P || !P.isRecipient) return; var ac = P.audio(); if (!ac) return; var t = ac.currentTime + (wait || 0), o; [[1, 1, 1.5], [2.76, .22, .5], [5.4, .07, .22]].forEach(function (p) { o = ac.createOscillator(); var q = ac.createGain(); o.frequency.value = 392 * Math.pow(2, s / 12) * p[0]; q.gain.setValueAtTime(0, t); q.gain.linearRampToValueAtTime(v * .16 * p[1], t + .006); q.gain.exponentialRampToValueAtTime(.0001, t + p[2]); o.connect(q); q.connect(ac.destination); o.start(t); o.stop(t + p[2] + .05); }); }
+  function heard() { return P && (P.isRecipient || trying); }
+  function note(s, v, wait) { if (!heard()) return; var ac = P.audio(); if (!ac) return; var t = ac.currentTime + (wait || 0), o; [[1, 1, 1.5], [2.76, .22, .5], [5.4, .07, .22]].forEach(function (p) { o = ac.createOscillator(); var q = ac.createGain(); o.frequency.value = 392 * Math.pow(2, s / 12) * p[0]; q.gain.setValueAtTime(0, t); q.gain.linearRampToValueAtTime(v * .16 * p[1], t + .006); q.gain.exponentialRampToValueAtTime(.0001, t + p[2]); o.connect(q); q.connect(ac.destination); o.start(t); o.stop(t + p[2] + .05); }); }
   function pitch(k) { return SC[Math.floor(k.h * 9.99)] + (k.d > .62 ? -12 : 0); }
   function chime(d) { var b = Math.floor(g.h * 9.99), now = performance.now(); if (b !== lastBin && now - lastBell > 90) { lastBin = b; lastBell = now; note(pitch(g), .28 + .3 * g.s); } void d; }
-  function tock(a, b) { if (Math.floor(a * 24) !== Math.floor(b * 24) && performance.now() - lastBell > 45) { lastBell = performance.now(); if (!P.isRecipient) return; var ac = P.audio(); if (!ac) return; var o = ac.createOscillator(), q = ac.createGain(), t = ac.currentTime; o.type = 'triangle'; o.frequency.setValueAtTime(620 - b * 330, t); o.frequency.exponentialRampToValueAtTime(240 - b * 90, t + .04); q.gain.setValueAtTime(.09, t); q.gain.exponentialRampToValueAtTime(.0001, t + .06); o.connect(q); q.connect(ac.destination); o.start(t); o.stop(t + .08); } }
+  function tock(a, b) { if (Math.floor(a * 24) !== Math.floor(b * 24) && performance.now() - lastBell > 45) { lastBell = performance.now(); if (!heard()) return; var ac = P.audio(); if (!ac) return; var o = ac.createOscillator(), q = ac.createGain(), t = ac.currentTime; o.type = 'triangle'; o.frequency.setValueAtTime(620 - b * 330, t); o.frequency.exponentialRampToValueAtTime(240 - b * 90, t + .04); q.gain.setValueAtTime(.09, t); q.gain.exponentialRampToValueAtTime(.0001, t + .06); o.connect(q); q.connect(ac.destination); o.start(t); o.stop(t + .08); } }
   /* water that moves as fast as the hand */
-  function slosh() { if (!P || !P.isRecipient || (!bub && !wet)) return; var ac = P.audio(); if (!ac) return; if (!bub) { var n = ac.sampleRate * 2, b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0), i, lp = 0; for (i = 0; i < n; i++) { lp += (Math.random() * 2 - 1 - lp) * .22; d[i] = lp; } for (i = 0; i < 4000; i++) d[i] = d[i] * (i / 4000) + d[n - 4000 + i] * (1 - i / 4000); var s = ac.createBufferSource(), f = ac.createBiquadFilter(), q = ac.createGain(); s.buffer = b; s.loop = true; s.loopEnd = (n - 4000) / ac.sampleRate; f.type = 'bandpass'; f.frequency.value = 500; f.Q.value = .9; q.gain.value = 0; s.connect(f); f.connect(q); q.connect(ac.destination); s.start(); bub = { f: f, g: q }; } var t = ac.currentTime; bub.g.gain.setTargetAtTime(wet * .34, t, .05); bub.f.frequency.setTargetAtTime(330 + wet * 700 + Math.sin(clock * 9) * 90, t, .06); if (wet > .12 && Math.random() < wet * .16) { var o = ac.createOscillator(), z = ac.createGain(), fr = 300 + Math.random() * 480; o.frequency.setValueAtTime(fr, t); o.frequency.exponentialRampToValueAtTime(fr * 1.9, t + .07); z.gain.setValueAtTime(.0001, t); z.gain.linearRampToValueAtTime(.045 * wet, t + .012); z.gain.exponentialRampToValueAtTime(.0001, t + .09); o.connect(z); z.connect(ac.destination); o.start(t); o.stop(t + .1); } }
+  function slosh() { if (!heard() || (!bub && !wet)) return; var ac = P.audio(); if (!ac) return; if (!bub) { var n = ac.sampleRate * 2, b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0), i, lp = 0; for (i = 0; i < n; i++) { lp += (Math.random() * 2 - 1 - lp) * .22; d[i] = lp; } for (i = 0; i < 4000; i++) d[i] = d[i] * (i / 4000) + d[n - 4000 + i] * (1 - i / 4000); var s = ac.createBufferSource(), f = ac.createBiquadFilter(), q = ac.createGain(); s.buffer = b; s.loop = true; s.loopEnd = (n - 4000) / ac.sampleRate; f.type = 'bandpass'; f.frequency.value = 500; f.Q.value = .9; q.gain.value = 0; s.connect(f); f.connect(q); q.connect(ac.destination); s.start(); bub = { f: f, g: q }; } var t = ac.currentTime; bub.g.gain.setTargetAtTime(wet * .34, t, .05); bub.f.frequency.setTargetAtTime(330 + wet * 700 + Math.sin(clock * 9) * 90, t, .06); if (wet > .12 && Math.random() < wet * .16) { var o = ac.createOscillator(), z = ac.createGain(), fr = 300 + Math.random() * 480; o.frequency.setValueAtTime(fr, t); o.frequency.exponentialRampToValueAtTime(fr * 1.9, t + .07); z.gain.setValueAtTime(.0001, t); z.gain.linearRampToValueAtTime(.045 * wet, t + .012); z.gain.exponentialRampToValueAtTime(.0001, t + .09); o.connect(z); z.connect(ac.destination); o.start(t); o.stop(t + .1); } }
 
   /* ---------- Time ---------- */
   var last = 0, seenFps = 60, slow = 0, quick = 0, ups = 0, bad = 0, warmT = 0;
@@ -432,13 +438,13 @@ window.ToneFlat = function (cv) {
     if (!RM && (phase === 'tune' || phase === 'make') && mine && stirred && Math.random() < dt * (held ? 3.2 : .8) && drops.length < 8) { var a = mine.at(.18 + Math.random() * .64, 1), e = R.see({ cam: cam }, a[0], a[1], a[2]); if (Math.abs(e[0] - bowl.x) < bowl.rx * .72 && e[1] < bowl.y) drops.push({ x: e[0], y: e[1], v: 0, r: Math.max(1.8, cam.z * .0095), end: bowl.y + (Math.random() * .7 - .2) * bowl.ry * Math.sqrt(1 - Math.pow((e[0] - bowl.x) / bowl.rx, 2)) }); }
     for (k = drops.length; k--;) { var q = drops[k]; q.v += 1500 * dt; q.y += q.v * dt; if (q.y > q.end) { R.drip((q.x - bowl.x) / bowl.rx / .862, ((q.end - bowl.y) / bowl.ry - .085) / .862, -.8, 1.7); if (Math.random() < .5) play('plop', .12, 1.3 + Math.random() * .5); drops.splice(k, 1); } }
     labelMove(dt);
-    if (phase === 'intro') { if (S.b) say((S.f || 'They') + ' remembered\n' + T.same(S.b.slice(0, 6), S.b.slice(6)) + '% of yours. Your turn.'); else say(who().length > 10 ? 'From ' + who() + ':\none color, three seconds.' : who() + ' picked a color for you.\nYou get three seconds.'); acts('Pull the line', true); }
+    if (phase === 'intro') { if (S.b) say((S.f || 'They') + ' remembered\n' + T.same(S.b.slice(0, 6), S.b.slice(6)) + '% of yours. Your turn.'); else say(who().length > 10 ? 'From ' + who() + ':\none color, three seconds.' : who() + ' picked a color for you.\nYou get three seconds.'); if (trying) { if (tP > (RM ? 1.2 : 1.9)) pull(); } else acts('Pull the line', true); }
     else if (phase === 'pull') { if (Math.abs(their.x) < .05 || RM) { their.to = 0; pair = []; label.on = false; to('look'); } }
-    else if (phase === 'look') { k = Math.min(3, Math.floor(tP)); say('Look closely.\n' + (k > 2 ? 'Gone' : 3 - k + (k === 2 ? ' second' : ' seconds')), tP > .02); if (popped < k) { if (!RM) unpeg([2, 0, 1][popped]); else note(-5 + popped * 2, .3); popped++; } if (popped > 2) { play('smooth', .55, 1.15); acts('', true); to('fall'); } }
+    else if (phase === 'look') { k = Math.min(3, Math.floor(tP)); say('Look closely.\n' + (k > 2 ? 'Gone' : 3 - k + (k === 2 ? ' second' : ' seconds')), tP > .02); if (popped < k) { if (!RM) unpeg([2, 0, 1][popped]); else note(-5 + popped * 2, .3); popped++; } if (popped > 2) { play('smooth', .55, 1.15); acts('', !trying); to('fall'); } }
     else if (phase === 'fall') { if (tP > (RM ? .4 : 1.0)) { their = null; say('Gone. Now bring it back.'); mine = hang(RM ? 0 : OFF, RAW); mine.to = 0; go('tune'); play('rope', .6); to('blank'); } }
     else if (phase === 'blank') { if (Math.abs(mine.x) < .03 && tP > 1) { to('tune'); } }
-    else if (phase === 'tune') { say(!stirred ? 'Stir the dye until the silk\nis the color you saw.' : !slid ? 'Slide the peg for\nlighter or deeper.' : idle > 1.2 || shown.indexOf('Is') === 0 ? 'Is that the one?' : shown); acts(stirred || slid ? 'That’s the one' : '', true); }
-    else if (phase === 'meet') { if (!rang && Math.abs(their.x + SIDE) < .12) { rang = true; play('unfold', .3, 1.2); note(pitch(T.parts(S.k)), .7); note(pitch(g), .7, .32); say((S.f ? S.f + '’s' : 'Theirs') + ' on the left.\nYours on the right.'); if (!RM) { their.push = [their.x + .4, .5, .8, 0, 2]; mine.push = [mine.x - .4, .5, -.8, 0, 2]; setTimeout(function () { if (their) their.push = null; if (mine) mine.push = null; }, 160); } tP = 0; } if (rang && tP > (RM ? 1.2 : 2.2) && !label.on) { sew(false); plain(false); play('smooth', .5, 1.35); say(verdict(pct())); if (pct() >= 86) [0, 4, 7, 12].forEach(function (s, i) { note(s, .5, .5 + i * .11); }); } if (label.on && label.at > (RM ? .2 : 1.6)) finish(); }
+    else if (phase === 'tune') { say(!stirred ? 'Stir the dye until the silk\nis the color you saw.' : !slid ? 'Slide the peg for\nlighter or deeper.' : idle > 1.2 || shown.indexOf('Is') === 0 ? 'Is that the one?' : shown); acts(stirred || slid ? 'That’s the one' : trying && idle > 5 ? 'Dye it for me' : '', !trying); }
+    else if (phase === 'meet') { if (!rang && Math.abs(their.x + SIDE) < .12) { rang = true; play('unfold', .3, 1.2); note(pitch(T.parts(S.k)), .7); note(pitch(g), .7, .32); say((S.f ? S.f + '’s' : 'Theirs') + ' on the left.\nYours on the right.'); if (!RM) { their.push = [their.x + .4, .5, .8, 0, 2]; mine.push = [mine.x - .4, .5, -.8, 0, 2]; setTimeout(function () { if (their) their.push = null; if (mine) mine.push = null; }, 160); } tP = 0; } if (trying && !told && rang && tP > (RM ? .6 : 1.5)) { told = 1; say('Theirs left, yours right.\n' + pct() + '% remembered.'); TR.done(); } if (rang && (!trying || told > 1) && tP > (RM ? 1.2 : 2.2) && !label.on) { sew(false); plain(false); play('smooth', .5, 1.35); say(verdict(pct())); if (pct() >= 86) [0, 4, 7, 12].forEach(function (s, i) { note(s, .5, .5 + i * .11); }); } if (label.on && label.at > (RM ? .2 : 1.6)) finish(); }
     else if (phase === 'words') { if (Math.abs(their.x) < .1 && (!label.on || label.tag)) { mine = null; pair = []; sew(true); plain(true); play('smooth', .5, 1.35); note(pitch(T.parts(S.k)), .7); say((S.f ? S.f + '’s' : 'Their') + ' color:\n' + T.name(S.k) + '.'); } if (label.on && !label.tag && label.at > (RM ? .2 : 1.4)) finish(true); }
   }
   function paint() { table(); lay(); R.draw({ cam: cam, t: RM ? 3 : clock, calm: RM, dapple: phase === 'tune' ? .28 : .5, cloths: [their, mine].concat(pair).filter(Boolean).slice(0, 3), pegs: pegs(), line: line, ledge: ledge, bowl: bowl, dye: target, tip: tip, lean: lean, L: cmL, cm: cm, stick: ez(stick), ring: ring, drops: drops, label: label }); }
@@ -454,6 +460,13 @@ window.ToneFlat = function (cv) {
       function dl() { var a = document.createElement('a'), u = URL.createObjectURL(x); a.href = u; a.download = 'our-color.jpg'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000); tell('Saved'); }
       if (f && matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f] }).then(function () { tell('Done'); }, function (e) { if (e.name !== 'AbortError') dl(); }); else dl(); }, 'image/jpeg', .93);
   });
+
+  /* ---------- Try it first: a color of ours, for three seconds ---------- */
+  if (TR) {
+    document.addEventListener('try:start', function () { trying = true; hear(); mode = 'play'; S = { k: SAMPLE.k, m: SAMPLE.m, x: '', to: '', f: '', b: '' }; if (ready) start(); });
+    document.addEventListener('try:more', function () { told = 2; });
+    document.addEventListener('try:stop', function () { trying = false; if (bub) bub.g.gain.value = 0; if (P.isRecipient) return; mode = ''; drive = false; view(P.state, P.step()); });
+  }
 
   /* ---------- The form ---------- */
   var box = $('f-k'), cur = $('c-now'), drive = false, trackKey = '';
@@ -482,13 +495,14 @@ window.ToneFlat = function (cv) {
     normalize: function (d) { var b = str(d.b).toLowerCase(); return { k: T.ok(d.k) ? d.k.toLowerCase() : '1f6f78', m: P.text(str(d.m), MAX.m), x: P.text(str(d.x), MAX.x), to: P.text(str(d.to), MAX.n), f: P.text(str(d.f), MAX.n), b: /^[0-9a-f]{12}$/.test(b) ? b : '' }; },
     pack: function (s) { var o = { k: s.k, m: s.m }; ['x', 'to', 'f', 'b'].forEach(function (k) { if (s[k]) o[k] = s[k]; }); return o; },
     missing: function (s) { return s.m ? null : ['words', 'Say what the color is first']; },
-    show: function (s, at) {
+    show: function (s, at) { if (trying) TR.stop(); if (ready && !P.isRecipient && s.k !== S.k) document.body.classList.add('is-own'); view(s, at); }
+  });
+  function view(s, at) {
       var o = S, next = P.isRecipient || at === 'send' ? 'play' : at === 'words' ? 'sample' : 'make', turned = next !== mode || at === null; S = s; mode = next; count(); load(); if (!P.isRecipient && !drive && (o.k !== s.k || turned)) { g = pick(s.k); toTip(); } if (!P.isRecipient && next !== 'play') sliders(); if (!ready) return;
       if (turned) start(); else if (next === 'make') { mixed('form'); if (o.k !== s.k) stirred = true; } else if (next === 'sample') { their.dye(T.rgb(s.k), true); weave(); }
-    }
-  });
+  }
   snd = window.PlaySound(P, {}, ['peg', 'rope', 'plop', 'unfold', 'smooth']);
   P.start(); if (ready) start(); requestAnimationFrame(tick);
-  window.__tone = { get phase() { return phase; }, get ready() { return ready; }, get flat() { return flat; }, get why() { return why; }, get fps() { return seenFps; }, get level() { return level; }, get state() { return S; }, get guess() { return hexNow(); }, get g() { return g; }, get pct() { return pct(); }, get label() { return label; }, get bowl() { return bowl; }, get cam() { return cam; }, get goal() { return goal; }, get sounds() { return snd.names; }, get cloths() { return [their, mine].concat(pair).filter(Boolean).length; }, get their() { return their; }, get mine() { return mine; }, get size() { return [W, H, D]; },
+  window.__tone = { get trying() { return trying; }, get phase() { return phase; }, get ready() { return ready; }, get flat() { return flat; }, get why() { return why; }, get fps() { return seenFps; }, get level() { return level; }, get state() { return S; }, get guess() { return hexNow(); }, get g() { return g; }, get pct() { return pct(); }, get label() { return label; }, get bowl() { return bowl; }, get cam() { return cam; }, get goal() { return goal; }, get sounds() { return snd.names; }, get cloths() { return [their, mine].concat(pair).filter(Boolean).length; }, get their() { return their; }, get mine() { return mine; }, get size() { return [W, H, D]; },
     spot: function (h, s) { var a = h * PI2; return [bowl.x + Math.cos(a) * s * .94 * .862 * bowl.rx, bowl.y + (Math.sin(a) * s * .94 * .862 + .085) * bowl.ry]; }, parts: T.parts, simple: simple, picture: picture };
 })();

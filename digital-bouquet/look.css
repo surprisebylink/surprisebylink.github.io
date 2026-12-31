@@ -19,3 +19,22 @@
 .p-bouquet:not(.is-recipient) #hint { bottom: 18px; } .p-bouquet:not(.is-recipient) #hud { inset: 12px 12px auto; } .p-bouquet:not(.is-recipient) .stage:not(.is-beside) #end { bottom: 14px; }
 .under > .grow3 .more-row { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Try it first */
+.p-bouquet .stage.view { container-type: size; }
+.p-bouquet .try-top { background: var(--pop); color: var(--pop-ink); }
+.p-bouquet .view .btn.try-start { border: 0; border-radius: 999px; background: #ffd3dc; color: #3d0a22; box-shadow: 0 10px 30px rgb(10 14 50 / .5); font-family: var(--font-ui); font-weight: 700; cursor: pointer; } .p-bouquet .view .btn.try-start:hover { background: #fff; }
+/* here the picture starts at the very top of the window, behind the header */
+@media (min-width: 901px) { .p-bouquet.has-try:not(.is-recipient) .view :is(.try-start, .try-end, #hud, #hint) { --under: max(0px, calc(100cqh - 100svh)); } .p-bouquet.is-trying:not(.is-recipient) .stage.view #line { width: min(820px, calc(100% - 2 * var(--pad) - 320px)); } }
+@media (max-height: 480px) and (min-width: 560px) { .p-bouquet.is-trying:not(.is-recipient) .stage.view[data-mode] #line { top: 16px; width: 52%; font-size: 1.4rem; } .p-bouquet.is-trying:not(.is-recipient) [data-mode="gather"] #line, .p-bouquet.is-trying:not(.is-recipient) [data-mode="end"] #line { left: 50%; } }
+/* the way back has the left corner, so "Water them all" goes to the bottom, under the hint */
+.p-bouquet.is-trying:not(.is-recipient) #hud { bottom: calc(22px + var(--under, 0px)); align-items: flex-start; } .p-bouquet.is-trying #btn-all { position: absolute; bottom: 0; left: 50%; translate: -50% 0; } .p-bouquet.is-trying:not(.is-recipient) #hint { bottom: calc(78px + var(--under, 0px)); }
+.p-bouquet .view .try-end { background: #fff; color: #3d0a22; } .p-bouquet .view .try-end .btn { border: 0; background: #3d0a22; color: #fff; }
+@media (min-width: 901px) {
+  .p-bouquet.has-try .view .try-start { left: 70%; } .p-bouquet .view .try-out { top: 76px; left: var(--pad); }
+  .p-bouquet.has-try:has(.fill-step:first-of-type[hidden]) .view .try-start { top: 84px; right: var(--pad); }
+}
+@media (max-width: 900px) {
+  .p-bouquet.is-trying:not(.is-recipient) .preview .stage.view { position: fixed; inset: 0; z-index: 60; height: 100vh; height: 100dvh; min-height: 0; border-radius: 0; }
+  .p-bouquet.is-trying:not(.is-recipient) :is([data-mode="rain"], [data-mode="gather"], [data-mode="end"]) #line { top: 70px; }
+}

@@ -23,7 +23,8 @@
 <link rel="stylesheet" href="../assets/site.css?v=3">
 <link rel="stylesheet" href="tool.css">
 <link rel="stylesheet" href="../assets/studio.css?v=3">
-<link rel="stylesheet" href="look.css">
+<link rel="stylesheet" href="../assets/try.css?v=2">
+<link rel="stylesheet" href="look.css?v=2">
 <link rel="stylesheet" href="../assets/fill.css">
 <script type="application/ld+json">
 {
@@ -126,7 +127,7 @@
 </script>
 <script src="../assets/stats.js" defer></script>
 </head>
-<body class="studio has-fill p-bouquet">
+<body class="studio has-fill has-try p-bouquet">
 <a class="skip maker-only" href="#controls">Skip to the bouquet maker</a>
 
 <header class="top maker-only">
@@ -144,11 +145,12 @@
       <h1>Send a digital bouquet they grow themselves</h1>
       <p class="notice" id="bad-link" hidden>That link looks incomplete, so it could not be opened. Ask the sender to copy it again, or make your own below.</p>
       <p class="lede">They get a dark garden and a rain cloud. Every flower they water gives up part of your message, and then it all becomes a bouquet. Free, with no sign-up and no app.</p>
+      <button type="button" class="try-top" id="try-top"><img src="try-face.webp" loading="lazy" width="48" height="48" alt=""><span>Try it first<small>About 15 seconds</small></span></button>
     </div>
 
     <section class="preview" aria-label="The bouquet">
       <div class="sticky">
-      <article class="stage bq" id="stage" data-mode="show">
+      <article class="stage bq view" id="stage" data-mode="show">
         <canvas id="scene" aria-hidden="true"></canvas>
         <p id="line"></p>
         <div id="hud" hidden>
@@ -167,6 +169,7 @@
           <a class="btn btn-primary" id="btn-back" href="./">Send a bouquet back</a>
           <div class="row"><button type="button" class="linklike" id="btn-save">Save as a picture</button><button type="button" class="linklike" id="btn-again">Grow it again</button></div>
         </div>
+        <button type="button" class="btn try-start" id="try-start">Try it first<small>About 15 seconds</small></button><button type="button" class="try-out" id="try-out">Back to the form</button><div class="try-end" id="try-end" role="status" data-part="" data-whole="That is all of it. Yours says what you write, with your flowers." hidden><p id="try-say"></p><button type="button" class="btn" id="try-make">Make mine</button><button type="button" class="btn quiet" id="try-more">Again</button></div>
         <p class="sr" id="live" role="status" aria-live="polite"></p>
       </article>
       </div>
@@ -252,7 +255,8 @@
 <script src="../assets/idea.js"></script>
 <script src="../assets/motion.js"></script>
 <script src="flowers.js"></script>
-<script src="tool.js"></script>
+<script src="../assets/try.js"></script>
+<script src="tool.js?v=2"></script>
 <script src="../assets/studio.js?v=3"></script>
 <script src="../assets/fill.js"></script>
 </body>

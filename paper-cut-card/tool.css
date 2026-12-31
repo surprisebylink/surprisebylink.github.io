@@ -23,6 +23,20 @@
 .p-cut .view .btn:focus-visible, .p-cut .view .mute:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 7px #2447d8; }
 .p-cut.is-recipient:has(#open-up:not([hidden])) .own-link { display: none; }
 
+/* try it first */
+.p-cut .wait { position: absolute; inset: 0; z-index: 2; background: #efe5d2; } .p-cut .wait[hidden], .p-cut.is-recipient .wait { display: none; } .p-cut.has-try:not(.is-recipient) .view::before { content: none; }
+.p-cut .try-still img { object-position: 50% 50%; }
+.p-cut .try-top { background: var(--pop); color: var(--pop-ink); }
+.p-cut .view .btn.try-start { background: #ffe3b0; color: #3d0a0e; box-shadow: 0 10px 30px rgb(50 10 5 / .45); } .p-cut .view .btn.try-start:hover { background: #fff3d8; }
+.p-cut .view .try-out { top: 14px; left: 14px; background: #3d0a0e; color: #fff6e6; }
+.p-cut.is-trying .view .say { top: max(70px, 7.5cqh) !important; }
+.p-cut .view .try-end { background: #fffaf0; color: #3d0a0e; } .p-cut .view .try-end .btn.quiet { background: #f3dccb; color: #3d0a0e; }
+@container (min-aspect-ratio: 5/4) and (max-height: 520px) {
+  .p-cut .view .try-end:not([hidden]) { display: flex; left: 50%; bottom: 8px; translate: -50% 0; width: max-content; max-width: calc(100% - 20px); padding: 7px 8px 8px 18px; gap: 12px; } .p-cut .view .try-end p { margin: 0; max-width: 18rem; font-size: .98rem; text-align: left; }
+  .p-cut .view .try-end .btn, .p-cut .view .try-end .btn + .btn { min-height: 44px; margin: 0; padding: 0 16px; font-size: 1rem; } .p-cut .view .try-end .btn + .btn { margin-left: -4px; } .p-cut .view .btn.try-start { min-height: 60px; padding: 8px 30px 9px; font-size: 1.4rem; } .p-cut.has-try .view .try-start { bottom: 12px; }
+  .p-cut.is-trying .view .say { top: 66px !important; left: 0; right: auto; width: 32%; padding: 0 0 0 14px; font-size: 1.02rem; text-align: left; }
+}
+
 .p-cut .lines { --line: #f3c9bd; --line-bg: #a90f19; --line-on: #fff6e6; }
 .p-cut .m-left { min-height: 1.5em; } .p-cut .m-left.is-full { color: #9a2c12; font-weight: 700; }
 .sw-red { background: #cf141f; } .sw-rose { background: #e0336b; } .sw-blue { background: #1d3f9e; } .sw-green { background: #0f7a55; }

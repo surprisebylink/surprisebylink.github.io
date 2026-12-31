@@ -15,6 +15,7 @@
   var stage = $('stage'), canvas = $('scene'), ctx = canvas.getContext('2d'), line = $('line'), end = $('end');
   var bits = M.bits(stage);
   var state = { f: MIXES.garden, m: DEFAULT_M, n: '', t: '', s: '', p: 'kraft' };
+  var T = window.SurpriseTry, trying = false;
   var recipient = false, mode = 'show';      // show, intro, rain, gather, end
   var W = 0, H = 0, D = 1, plants = [], tufts = [], drops = [], slots = [], nights, dawns, cloudPic;
   var time = 0, dawn = 1, k = 1, nest = { x: 0, y: 0, r: 40 };
@@ -116,9 +117,9 @@
   function settle() {
     var card = !end.hidden && end.offsetHeight > 0;
     stage.classList.toggle('is-beside', card && W >= 700);
-    var top = line.offsetTop + line.offsetHeight, beside = card && W >= 700, low = !card || beside ? (recipient ? 30 : 18) : end.offsetHeight + (H - end.offsetTop - end.offsetHeight);
+    var top = line.offsetTop + line.offsetHeight, beside = card && W >= 700, side = trying && H <= 480 && W > H * 1.2, low = side ? 12 : trying ? (W >= 640 ? 100 : 176) + (window.innerWidth > 900 ? Math.max(0, H - window.innerHeight) : 0) : !card || beside ? (recipient ? 30 : 18) : end.offsetHeight + (H - end.offsetTop - end.offsetHeight);
     var room = Math.max(120, H - top - low), r = clamp(Math.min(room / 8.3, W / 6.6), 14, 84);
-    nest = { x: beside ? W * .33 : !recipient && stage.dataset.mode === 'show' && window.innerWidth > 900 ? W * .7 : W / 2, y: top + room / 2 - 1.05 * r, r: r };
+    nest = { x: side ? W * .62 : beside ? W * .33 : !recipient && stage.dataset.mode === 'show' && window.innerWidth > 900 ? W * .7 : W / 2, y: top + room / 2 - 1.05 * r, r: r };
   }
 
   /* ---------- Drawing ---------- */
@@ -213,7 +214,7 @@
     if (rain) {
       cloud.wet += dt * 95; while (cloud.wet > 1) { cloud.wet--; if (drops.length < 170) drops.push({ x: cloud.x + (Math.random() - .5) * cloud.w * .74, y: cloud.y + cloud.w * .16 + Math.random() * 14, v: 560 + Math.random() * 180, hit: 0 }); }
       var half = cloud.w * .4;
-      plants.forEach(function (p) { if (p.water < 1 && Math.abs(p.x - cloud.x) < half) p.water = Math.min(1, p.water + dt / .95); });
+      plants.forEach(function (p) { if (p.water < 1 && Math.abs(p.x - cloud.x) < half) p.water = Math.min(1, p.water + dt / (trying ? .6 : .95)); });
       tufts.forEach(function (t) { if (Math.abs(t.x - cloud.x) < half) t.w = Math.min(1, t.w + dt * .9); });
     }
     drops = drops.filter(function (d) { if (d.hit) { d.hit += dt * 3.4; return d.hit < 1; } d.y += d.v * dt; if (d.y > ground(d.x, H, W) + 6 + odd(d.v) * 18) { d.hit = .01; } return true; });
@@ -268,7 +269,7 @@
   function rain() {
     if (M.reduce) { to('end'); show('intro', false); card(); plant(); full(); words(true); settle(); draw(); $('end').focus({ preventScroll: true }); return; }
     wake(); plant(); dry(); k = dawn = 0; words(false); to('rain'); show('intro', false); show('end', false); show('hud', true); show('btn-all', true);
-    if (!recipient) { show('btn-stop', true); show('btn-try', false); }
+    if (!recipient && !trying) { show('btn-stop', true); show('btn-try', false); }
     cloud.tx = W / 2; cloud.ty = H * .27;
     $('hint').textContent = matchMedia('(pointer: coarse)').matches ? 'Drag the cloud over the glowing seeds' : 'Move the cloud over the glowing seeds';
     $('live').textContent = 'A dark garden with ' + plants.length + ' seeds. Move the cloud with the left and right arrow keys, or use the button that waters them all.';
@@ -282,7 +283,7 @@
   }
   function gather() {
     to('gather'); show('btn-all', false); $('hint').textContent = ''; cloud.rain = cloud.auto = false; cloud.key = 0;
-    card(); end.classList.add('is-off'); settle(); keep(ctx, nest, F.PAPER[state.p], D);
+    if (!trying) { card(); end.classList.add('is-off'); } settle(); keep(ctx, nest, F.PAPER[state.p], D);
     [0, 4, 7, 12, 16, 19, 24].forEach(function (n, i) { note(n, .5 + i * .3, 2.2, .055); });
   }
   function finish() {
@@ -291,6 +292,7 @@
     $('live').textContent = 'The flowers are a bouquet now. It says: ' + state.m;
     var c = M.middle(stage); bits.emit(c[0], c[1] - H * .1, { count: 46, colors: ['#fff6cf', '#ffd1dc', '#ffffff'], speed: 520, up: 80, size: 12, gravity: 90, drag: 1.5, life: 1.9, spark: true });
     if (recipient) end.focus({ preventScroll: true });
+    if (trying) setTimeout(function () { if (trying && mode === 'end') T.done(true); }, 900);
   }
 
   $('btn-start').addEventListener('click', rain);
@@ -299,6 +301,10 @@
   $('btn-stop').addEventListener('click', bouquet);
   $('btn-all').addEventListener('click', function () { cloud.auto = true; this.hidden = true; $('hint').textContent = ''; });
   $('btn-mute').addEventListener('click', function () { muted = !muted; this.setAttribute('aria-pressed', muted); this.textContent = muted ? 'Sound off' : 'Sound on'; if (!muted) wake(); });
+
+  /* Try it first: the same garden with the words and flowers of the form; the seeds only drink faster. */
+  document.addEventListener('try:start', function () { trying = true; rain(); });
+  document.addEventListener('try:stop', function () { trying = false; if (hiss) hiss.gain.value = 0; bouquet(); });
 
   /* Touch: the cloud floats above the finger. Mouse: it follows and rains. Keys: left and right. */
   function aim(e) { var b = stage.getBoundingClientRect(); cloud.tx = clamp(e.clientX - b.left, 10, W - 10); cloud.ty = clamp(e.clientY - b.top - (e.pointerType === 'mouse' ? 10 : 90), H * .2, H * .38); }
@@ -383,6 +389,7 @@
     show('btn-try', false); show('intro', true); setTimeout(function () { Array.from(state.f).forEach(function (q) { F.warm(q, crisp()); }); }, 60); plant(); dry(); words(false); to('intro'); k = dawn = 0; window.scrollTo(0, 0);
   }
   route();
+  if (M.reduce) document.body.classList.add('no-try');
   if (!recipient) maker();
   measure();
   new ResizeObserver(measure).observe(stage);
@@ -391,5 +398,5 @@
   document.addEventListener('visibilitychange', function () { if (document.hidden && hiss) hiss.gain.value = 0; last = performance.now(); run(); });
   if (window.IntersectionObserver) new IntersectionObserver(function (l) { seen = l[0].isIntersecting; last = performance.now(); run(); }).observe(stage);
   run();
-  window.__bouquet = { get mode() { return mode; }, get plants() { return plants; }, get state() { return state; }, picture: picture };
+  window.__bouquet = { get trying() { return trying; }, get mode() { return mode; }, get plants() { return plants; }, get state() { return state; }, picture: picture };
 })();

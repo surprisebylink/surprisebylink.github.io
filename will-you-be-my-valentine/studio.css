@@ -165,3 +165,7 @@
 @media (max-width: 1000px) and (min-width: 901px) { .long-title .nos b { padding: 0 8px !important; font-size: .9rem; } .long-title .play { padding: 0 10px; } .long-title .go { padding: 0 14px; } }
 /* A long German word must not push the page wider than a small phone. */
 .long-title .more h2 { hyphens: auto; overflow-wrap: anywhere; }
+/* Phones: the card is below the form, so a button under the title goes there and plays it from the envelope. */
+.studio .try-top { margin: 0 0 18px; background: var(--cream); color: var(--wine); }
+.studio .try-mine { display: none; } .studio .try-mine .go { padding: 0 32px; }
+@media (max-width: 900px) { .studio[data-step="write"]:is([data-scene="yes"], [data-scene="no"]):not(.is-recipient) .try-mine { display: block; margin: 4px 0 26px; text-align: center; } }

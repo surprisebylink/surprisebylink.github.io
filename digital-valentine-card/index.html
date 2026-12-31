@@ -26,7 +26,8 @@
 <link rel="stylesheet" href="../assets/studio.css?v=3">
 <link rel="stylesheet" href="../assets/trail/look.css">
 <link rel="stylesheet" href="../assets/fill.css">
-<link rel="stylesheet" href="../assets/trail/sweet.css">
+<link rel="stylesheet" href="../assets/try.css?v=2">
+<link rel="stylesheet" href="../assets/trail/sweet.css?v=2">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -136,7 +137,7 @@
 </script>
 <script src="../assets/stats.js" defer></script>
 </head>
-<body class="studio has-fill wide p-trail p-sweet" data-scene="dessert" data-scenes="dessert snow sea sky" data-draw="BE MINE" data-note="Happy Valentine's Day">
+<body class="studio has-fill wide has-try p-trail p-sweet" data-scene="dessert" data-scenes="dessert snow sea sky" data-draw="BE MINE" data-note="Happy Valentine's Day">
 <a class="skip maker-only" href="#controls">Skip to the card options</a>
 
 <header class="top maker-only">
@@ -154,11 +155,12 @@
       <h1>A digital valentine card they can ride</h1>
       <p class="notice" id="bad-link" hidden>That link looks incomplete, so it could not be opened. Ask the sender to copy it again, or make your own below.</p>
       <p class="lede">Write a few words by hand. They become a ski trail across a frosted cake. Your valentine rides it, and only sees what it says from the sky.</p>
+      <button type="button" class="try-top" id="try-top"><img src="../assets/trail/try-face.webp" loading="lazy" width="48" height="48" alt=""><span>Try it first<small>About 15 seconds</small></span></button>
     </div>
 
     <section class="preview" aria-label="The card">
       <div class="sticky">
-      <article class="stage" id="stage">
+      <article class="stage view" id="stage">
         <canvas id="pad" role="img" aria-label="Drawing area. You can also type your words in the form."></canvas>
         <div id="pad-ui" class="maker-only">
           <p class="pill" id="pad-note" role="status">Write or draw here</p>
@@ -189,6 +191,7 @@
           <button type="button" class="linklike" id="btn-again">Ride again</button>
           <button type="button" class="linklike maker-only" id="btn-back">Back to writing</button>
         </div>
+        <button type="button" class="btn try-start" id="try-start">Try it first<small>About 15 seconds</small></button><button type="button" class="try-out" id="try-out">Back to the form</button><div class="try-end" id="try-end" role="status" data-part="They ride every letter, and then your note opens." data-whole="That is the whole ride. Your note opens right here." hidden><p id="try-say"></p><button type="button" class="btn" id="try-make">Make mine</button><button type="button" class="btn quiet" id="try-more">Ride all of it</button></div>
         <p class="sr" id="live" role="status" aria-live="polite"></p>
       <div class="peek maker-only" aria-hidden="true"><p class="peek-cap">At the end of the trail, they read this</p><p data-echo="f-to"></p><p class="big" data-echo="f-note" data-or></p><p data-echo="f-from"></p></div></article>
       <p class="recipient-only own-link"><a href="./">Make your own trail</a></p>
@@ -281,7 +284,8 @@
 <script src="../assets/idea.js"></script>
 <script src="../assets/motion.js"></script>
 <script src="../assets/trail/strokes.js"></script>
-<script src="../assets/trail/trail-page.js?v=2"></script>
+<script src="../assets/try.js"></script>
+<script src="../assets/trail/trail-page.js?v=3"></script>
 <script src="../assets/studio.js?v=3"></script>
 <script src="../assets/fill.js"></script>
 </body>

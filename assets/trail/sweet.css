@@ -14,3 +14,15 @@
   .p-sweet.is-recipient .stage[data-scene="dessert"] #end-note { font-size: 1.35rem; }
   .p-sweet.is-recipient .stage[data-scene="dessert"] ~ .own-link, .p-sweet.is-recipient .stage[data-scene="dessert"] .own-link { left: 28px; right: auto; text-align: left; }
 }
+
+/* Try it first. While the example is still there the big button stands for "Ride it"; once they have written something, "Ride it" is back. */
+.p-sweet .stage.view { container-type: size; }
+.p-sweet .try-top { background: var(--pop); color: var(--pop-ink); }
+.p-sweet .view .btn.try-start { border: 0; border-radius: 999px; background: #ffd3c4; color: #4a0d18; box-shadow: 0 10px 30px rgb(50 5 15 / .45); font-family: var(--font-ui); font-weight: 700; cursor: pointer; } .p-sweet .view .btn.try-start:hover { background: #fff; }
+.p-sweet.has-try:not(.is-own, .no-try, .is-recipient):has(.fill-step:first-of-type:not([hidden])) #btn-ride { display: none; }
+.p-sweet.has-try:is(.is-own, :has(.fill-step:first-of-type[hidden])) .view .try-start { display: none !important; }
+.p-sweet .view .try-out { z-index: 6; top: 14px; left: 14px; background: rgb(74 13 24 / .86); }
+.p-sweet.is-trying #hud .top > span:first-child, .p-sweet.is-trying #btn-skip { display: none; } .p-sweet.is-trying #hud .top { justify-content: flex-end; }
+@media (max-width: 900px) { .p-sweet.is-trying .bar { display: none; } }
+.p-sweet .view .try-end { background: #fff; color: #4a0d18; } .p-sweet .view .try-end .btn { border: 0; background: #4a0d18; color: #fff; } .p-sweet .view .try-end .btn.quiet { background: #ffe1d8; color: #4a0d18; }
+.try-puff { position: absolute; inset: 0; z-index: 4; background: #fff4ee; pointer-events: none; animation: try-puff .9s ease both; } @keyframes try-puff { 0% { opacity: 0; } 28%, 40% { opacity: 1; } 100% { opacity: 0; } }

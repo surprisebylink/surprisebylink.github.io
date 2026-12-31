@@ -39,6 +39,15 @@
   var strokes = [], example = true, current = null, trail = null, playing = false, recipient = false, seconds = 0, ready = false;
   var W = 1, H = 1, brought = null;
 
+  /* "Try it first" (assets/try.js), on the pages that have it: a short stretch of the ride, then the view from above. */
+  var Y = document.getElementById('try-start') ? window.SurpriseTry : null, trying = false, whole = false, since = 0, cutAt = 0, pending = false;
+  function room() { return Math.min(.5, ((stage.clientWidth >= 640 ? 100 : 176) + (window.innerWidth > 900 ? Math.max(0, stage.clientHeight - window.innerHeight + 74) : 0)) / stage.clientHeight); }
+  /* The first seconds and the last turn are enough to see what it is: a puff of sugar hides the jump between them. */
+  function cut() {
+    cutAt = 0; var puff = document.createElement('i'); puff.className = 'try-puff'; stage.appendChild(puff);
+    setTimeout(function () { if (trying && playing && trail && trail.mode === 'ride') trail.skip(); }, 260); setTimeout(function () { puff.remove(); }, 900);
+  }
+
   var LEFT = body.dataset.title || 'Someone left you a trail';
 
   function scene() { return SCENES.find(function (x) { return x.id === state.s; }) || SCENES[0]; }
@@ -152,7 +161,7 @@
     seconds = trail ? trail.setStrokes(strokes) : S.length(strokes) / 14;
     paint();
     if (recipient) return;
-    var empty = !strokes.length;
+    var empty = !strokes.length; body.classList.toggle('is-own', !example);
     $('btn-ride').disabled = $('btn-undo').disabled = $('btn-clear').disabled = empty;
     $('btn-copy').disabled = $('btn-share').disabled = empty;
     $('pad-note').textContent = empty ? X.write : example ? X.example : say(X.takes, Math.max(9, Math.round(seconds)));
@@ -207,9 +216,10 @@
     miss: function (p) { T.star(p.note, p.round, false); },
     jump: function () { $('tip').textContent = X.spin; },
     land: function () { $('tip').textContent = ''; if (!T) note(-12, 0, .3, .08); },
-    progress: function (k) { $('bar').style.transform = 'scaleX(' + k + ')'; if (k > .16 && $('tip').dataset.first) { $('tip').dataset.first = ''; $('tip').textContent = ''; } },
+    progress: function (k) { if (trying && !whole) { since = since || performance.now(); if (cutAt && performance.now() - since > 6500) cut(); } $('bar').style.transform = 'scaleX(' + k + ')'; if (k > .16 && $('tip').dataset.first) { $('tip').dataset.first = ''; $('tip').textContent = ''; } },
     rise: function () {
       hud(false);
+      if (trying) { if (kind === 'sweet3d.min.js' && stage.clientHeight <= 520 && stage.clientWidth > stage.clientHeight * 1.25) trail.inset(0, .4); else trail.inset(room()); if (T) T.light(); else [0, 4, 7, 12, 16, 19].forEach(function (n, i) { note(n, .5 + i * .28, 1.8, .06); }); return; }
       /* The words wait at the bottom, so the camera knows how much room to leave. */
       $('end').hidden = false; $('end').classList.add('is-off');
       if (kind !== 'sweet3d.min.js') trail.inset(Math.min(.5, ($('end').offsetHeight + 40) / stage.clientHeight));
@@ -226,6 +236,7 @@
       waiting = setTimeout(function () { blow(); }, 15000);
     },
     reveal: function (n, all) {
+      if (trying) { $('live').textContent = X.made; Y.done(whole); return; }
       if (T) T.finale();
       $('end').classList.remove('is-off');
       $('end-count').textContent = T ? (n === all ? X.all : say(X.some, n, all)) : say(X[scene().what], n, all);
@@ -249,7 +260,7 @@
     if (!strokes.length) return;
     if (typing) { clearTimeout(typing); typing = 0; if (trail && kind) changed(); }
     calm();
-    playing = true; step = 0;
+    playing = true; step = 0; since = 0; cutAt = seconds > 13 ? 1 : 0;
     fill();
     show('intro', false); show('end', false); show('pad-ui', false);
     body.classList.add('playing');
@@ -395,6 +406,13 @@
     $('btn-open').addEventListener('click', function (e) { if (!strokes.length) e.preventDefault(); });
   }
 
+  if (Y) {
+    document.addEventListener('try:start', function () { trying = true; whole = false; if (playing) stopRide(); if (!strokes.length) typed(body.dataset.draw); if (trail) ride(); else { pending = true; wake(); } });
+    document.addEventListener('try:more', function () { whole = true; ride(); });
+    document.addEventListener('try:stop', function () { trying = pending = false; if (playing) stopRide(); });
+    document.addEventListener('fill:step', function () { if (trying) Y.stop(); });
+  }
+
   /* ---------- Start ---------- */
   function fromLink() {
     var hash = location.hash.replace(/^#/, '');
@@ -425,7 +443,7 @@
   new ResizeObserver(measure).observe(pad);
 
   function flat() {
-    trail = null;
+    trail = null; if (Y && !recipient) { body.classList.add('no-try'); if (trying) Y.stop(); }
     if (T) show('btn-quiet', false);
     stage.classList.add('is-flat');
     $('btn-start').disabled = false; $('btn-start').textContent = X.openIt;
@@ -449,10 +467,11 @@
       trail = s.engine ? window.Sweet3D.create(stage, { coat: COLORS[state.c], models: models, voice: here + s.sound, slow: function () { trail.destroy(); flat(); if (playing) ride(); } })
         : window.Trail3D.create(stage, { scene: state.s, coat: COLORS[state.c], tune: T && T.score, candles: !!T });
       if (stage.classList.contains('is-flat')) { stage.classList.remove('is-flat'); words.forEach(function (w) { $(w[0]).textContent = w[1]; }); }
+      if (Y) body.classList.remove('no-try');
       stage.classList.add('has-3d');
       window.__trail = trail;
       $('btn-start').disabled = false;
-      if (recipient) { trail.setStrokes(strokes); trail.wait(); } else { changed(true); trail.write(); }
+      if (recipient) { trail.setStrokes(strokes); trail.wait(); } else { changed(true); trail.write(); if (pending) { pending = false; if (trying) ride(); } }
       paint();
     }).catch(function () { if (mine === job) flat(); });
   }

@@ -25,7 +25,8 @@
 <link rel="stylesheet" href="../assets/studio.css?v=3">
 <link rel="stylesheet" href="../assets/fill.css">
 <link rel="stylesheet" href="../assets/play.css">
-<link rel="stylesheet" href="tool.css">
+<link rel="stylesheet" href="../assets/try.css?v=2">
+<link rel="stylesheet" href="tool.css?v=2">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -135,7 +136,7 @@
 </script>
 <script src="../assets/stats.js" defer></script>
 </head>
-<body class="studio has-fill wide p-tone">
+<body class="studio has-fill wide p-tone has-try">
 <a class="skip maker-only" href="#controls">Skip to the maker</a>
 
 <header class="top maker-only">
@@ -153,16 +154,18 @@
       <h1>Do they remember the color?</h1>
       <p class="notice" id="bad-link" hidden>That link looks incomplete, so it could not be opened. Ask the sender to copy it again, or make your own below.</p>
       <p class="lede">You pick a color that means something. They see it for three seconds, then dye it back from memory and find out what it was.</p>
+      <button type="button" class="try-top" id="try-top"><img src="art/face.webp" loading="lazy" width="48" height="48" alt=""><span>Try it first<small>About 20 seconds</small></span></button>
     </div>
 
     <section class="preview" aria-label="The washing line">
       <div class="sticky">
       <article class="stage view" id="stage" data-theme="">
-        <canvas class="art" id="art" aria-hidden="true"></canvas><canvas class="art over" id="fx" aria-hidden="true"></canvas><canvas id="words" aria-hidden="true" hidden></canvas><div class="reel" id="reel" hidden><canvas id="yarn" aria-hidden="true"></canvas><input type="range" id="s-d" min="0" max="1000" step="10" aria-label="Lighter or deeper"></div><div class="unseen"><input type="range" id="s-h" min="0" max="360" step="4" aria-label="Color, all the way round"><input type="range" id="s-s" min="0" max="100" step="2" aria-label="From plain to strong"></div>
+        <canvas class="art" id="art" aria-hidden="true"></canvas><canvas class="art over" id="fx" aria-hidden="true"></canvas><canvas id="words" aria-hidden="true" hidden></canvas><div class="reel" id="reel" hidden><canvas id="yarn" aria-hidden="true"></canvas><input type="range" id="s-d" min="0" max="1000" step="10" aria-label="Lighter or deeper"></div><div class="unseen"><input type="range" id="s-h" min="0" max="360" step="4" aria-label="Color, all the way round"><input type="range" id="s-s" min="0" max="100" step="2" aria-label="From plain to strong"></div><div class="wait" id="wait"></div><script>if (!/^#d=/.test(location.hash)) document.getElementById("wait").innerHTML = `<picture class="try-still"><source media="(max-width: 900px)" srcset="art/still-tall.webp"><source media="(min-width: 1700px)" srcset="art/still-big.webp"><img src="art/still-wide.webp" width="1040" height="1048" alt="" fetchpriority="high"></picture>`</script>
         <button type="button" class="mute" id="btn-mute" aria-pressed="false">Sound on</button>
         <p class="say" id="say" role="status"></p>
         <div class="end" id="end" hidden><button type="button" class="btn" id="btn-back">Send a color back</button><button type="button" class="btn quiet" id="btn-save">Keep the label</button><button type="button" class="btn quiet" id="btn-again">Try it again</button></div>
         <div class="acts" id="acts" hidden><button type="button" class="btn" id="go" hidden></button><button type="button" class="btn quiet" id="skip" hidden>Skip to the words</button></div>
+        <button type="button" class="btn try-start" id="try-start">Try it first<small>About 20 seconds</small></button><button type="button" class="try-out" id="try-out">Back to the form</button><div class="try-end" id="try-end" role="status" data-part="Then a label tells them what the color was." data-whole="That color was ours. Yours is the one you pick, in your words." hidden><p id="try-say"></p><button type="button" class="btn" id="try-make">Make mine</button><button type="button" class="btn quiet" id="try-more">Read the label</button></div>
         <div class="sr" id="plain" role="status"></div>
       </article>
       <p class="recipient-only own-link"><a href="./">Make your own</a></p>
@@ -247,7 +250,8 @@
 <script src="../assets/motion.js"></script>
 <script src="../assets/play.js"></script>
 <script src="../assets/hear.js"></script>
-<script src="tool.js"></script>
+<script src="../assets/try.js"></script>
+<script src="tool.js?v=2"></script>
 <script src="../assets/studio.js?v=3"></script>
 <script src="../assets/fill.js"></script>
 </body>

@@ -28,7 +28,8 @@
 <link rel="preload" href="../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css?v=3">
 <link rel="stylesheet" href="tool.css">
-<link rel="stylesheet" href="../will-you-be-my-valentine/studio.css?v=3">
+<link rel="stylesheet" href="../will-you-be-my-valentine/studio.css?v=4">
+<link rel="stylesheet" href="../assets/try.css?v=2">
 <link rel="stylesheet" href="../assets/fill.css">
 <script type="application/ld+json">
 {
@@ -92,6 +93,7 @@
     <div class="intro maker-only">
       <nav class="crumb" aria-label="Breadcrumb"><a href="../">Home</a> / Will You Be My Valentine? Link</nav>
       <h1>Ask your Valentine with a link</h1>
+      <button type="button" class="try-top" id="try-top" data-play="btn-replay"><img src="try-face.webp" loading="lazy" width="48" height="48" alt=""><span>Try it first<small>Open it and answer</small></span></button>
       <p class="notice" id="bad-link" hidden>That link looks incomplete, so it could not be opened. Ask the sender to copy it again, or write your own here.</p>
       <div class="fill maker-only">
         <ol class="fill-tabs" aria-label="Steps"><li><button type="button" data-name="Question"><i>1</i>Question</button></li><li><button type="button" data-name="After yes"><i>2</i>After yes</button></li><li><button type="button" data-name="Style"><i>3</i>Style</button></li><li><button type="button" data-name="Send"><i>4</i>Send</button></li></ol>
@@ -162,6 +164,7 @@
 
     <div class="wipe" id="wipe" aria-hidden="true"></div>
     <div class="v-hearts" id="v-hearts" aria-hidden="true"></div>
+    <p class="maker-only try-mine"><button type="button" class="go" data-goto="write">Make mine</button></p>
     <p class="recipient-only own-link"><a href="./">Make your own link like this</a></p>
   </article>
   </form>

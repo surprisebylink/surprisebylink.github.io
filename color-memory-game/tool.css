@@ -15,7 +15,7 @@
 .p-tone .view .say.is-on { opacity: 1; }
 .p-tone .view .say span { padding: .2em .6em .25em; background: #fffdf7; color: #2b2418; box-shadow: 0 2px 6px rgb(60 45 20 / .22); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .p-tone.is-recipient .view .say { top: 62px; }
-.p-tone:not(.is-recipient):not([data-step="send"]) .view .say { display: none; }
+.p-tone:not(.is-recipient, .is-trying):not([data-step="send"]) .view .say { display: none; }
 .p-tone .view .mute { top: 12px; right: 12px; background: #2b2418; color: #fffdf7; }
 
 .p-tone .view .btn { background: #22314f; color: #fff; box-shadow: 0 5px 14px rgb(40 30 10 / .28); } .p-tone .view .btn.quiet { background: #fffdf7; color: #2b2418; }
@@ -34,6 +34,24 @@
 .p-tone .unseen { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .p-tone .view[data-phase]:not([data-phase="tune"], [data-phase="make"]) .unseen { display: none; }
 .p-tone .view.is-keys::after { content: ""; position: absolute; inset: 6px; border: 3px solid #2447d8; border-radius: 8px; pointer-events: none; z-index: 6; }
+
+/* ---------- Try it first ---------- */
+.p-tone .wait { position: absolute; inset: 0; z-index: 2; background: #cfc8ba; } .p-tone .wait[hidden], .p-tone.is-recipient .wait { display: none; }
+.p-tone .try-still img { object-position: 50% 0; }
+.p-tone .try-top { background: #22314f; color: #fffdf7; }
+.p-tone .view .btn.try-start { background: #22314f; color: #fffdf7; box-shadow: 0 10px 28px rgb(40 30 10 / .38); }
+/* On this page the bowl and the thread work right away, so the button hangs on the silk. Once they have picked a color it steps aside. */
+.p-tone.has-try:not(.is-recipient, .is-own, :has(.fill-step:first-of-type[hidden])) .view .try-start { top: 19%; bottom: auto; }
+.p-tone.has-try.is-own .view .try-start { left: auto; right: 14px; bottom: auto; top: 14px; translate: none; min-height: 46px; padding: 0 20px; align-content: center; font-size: 1.15rem; } .p-tone.is-own .view .try-start small, .p-tone.is-own .view .try-start::before { display: none; }
+.p-tone .view .try-out { top: 12px; left: 12px; background: #2b2418; color: #fffdf7; }
+.p-tone.is-trying .view .say { top: 66px !important; }
+.p-tone .view .try-end { background: #fffdf7; color: #2b2418; }
+.p-tone.is-tried .view .acts { display: none; }
+@container (min-aspect-ratio: 5/4) and (max-height: 520px) {
+  /* the label hangs in the middle here, so the panel stands to the right of it */
+  .p-tone .view .try-end:not([hidden]) { left: auto; right: 10px; bottom: 10px; translate: none; width: 31cqw; padding: 12px 10px 12px; } .p-tone .view .try-end p { font-size: .98rem; } .p-tone .view .try-end .btn, .p-tone .view .try-end .btn + .btn { min-height: 44px; margin: 3px 1px 0; padding: 0 14px; font-size: 1rem; } .p-tone .view .btn.try-start { min-height: 60px; padding: 8px 30px 9px; font-size: 1.4rem; }
+  .p-tone.is-trying .view .say { top: 62px !important; left: 0; right: auto; width: 31%; padding: 0 0 0 14px; font-size: 1.02rem; text-align: left; }
+}
 
 /* ---------- The form ---------- */
 .p-tone .now { display: flex; align-items: center; gap: 12px; margin: 14px 0 10px; font-size: 1.12rem; } .p-tone .now i { flex: none; width: 62px; height: 46px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .14); }

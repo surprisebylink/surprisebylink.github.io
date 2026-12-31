@@ -207,7 +207,7 @@ window.CutFlat = function (cv) {
 (function () {
   'use strict';
   var $ = function (i) { return document.getElementById(i); }, A = window.CutArt, MAX = { m: 32, n: 18 }, CUT = ['goat', 'dove', 'snow', 'garden'], PAPER = ['red', 'rose', 'blue', 'green'], FACE = '"Cut Letters", Georgia, serif', PI = Math.PI;
-  var cv = $('art'), fx = $('fx'), stage = $('stage'), R = null, flat = false, P, RM = window.Motion.reduce, S = { m: '', to: '', f: '', c: 'goat', p: 'red' }, W = 0, H = 0, D = 1, level = 0, why = '';
+  var cv = $('art'), fx = $('fx'), stage = $('stage'), R = null, flat = false, P, RM = window.Motion.reduce, S = { m: '', to: '', f: '', c: 'goat', p: 'red' }, W = 0, H = 0, D = 1, level = 0, why = '', T = window.SurpriseTry, trying = false, told = 0;
   if ((navigator.connection || {}).saveData) Array.prototype.forEach.call(document.querySelectorAll('video[data-src]'), function (v) { v.removeAttribute('data-src'); });
   function cl(x, a, b) { return Math.max(a === undefined ? 0 : a, Math.min(b === undefined ? 1 : b, x)); }
   function ez(x) { x = cl(x); return x * x * (3 - 2 * x); }
@@ -243,11 +243,13 @@ window.CutFlat = function (cv) {
       cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); simple('lost'); }); size(true); R.dress(S.c, S.p); redraw(); return R.warm().then(function () { if (!flat) { clearTimeout(lamp); arrived(); } });
     }).catch(function () { simple('missing'); });
   }
-  function arrived() { ready = true; stage.classList.add('is-in'); if (P) begin(); }
+  function arrived() { ready = true; stage.classList.add('is-in'); melt(); if (P) begin(); }
+  function melt() { var w = $('wait'); if (!w || w.hidden) return; if (RM) { w.hidden = true; return; } setTimeout(function () { w.classList.add('off'); setTimeout(function () { w.hidden = true; }, 600); }, 260); }
 
   /* ---------- Where we are ---------- */
   var phase = 'load', tP = 0, clock = 0, fold = [0, 0, 0], goal = [0, 0, 0], win = 0, zoom = 0, ripple = 0, guide = null, want = 0, auto = false, step = 0, nth = 0, idle = 0, stroke = null, shown = '-', sayT = 0, note = 0, lastSnip = 0, sc = { on: 0, x: 0, y: 0, ang: 0, open: .2, k: .8, out: [1.1, -1.2] }, preview = false, byKey = false, landed = false, lastAt = '';
-  function here() { return P.isRecipient || P.step() === 'send'; }
+  function live() { return P.isRecipient || trying; }
+  function here() { return live() || P.step() === 'send'; }
   function say(t) { if (shown === t) return; shown = t; var e = $('say'); clearTimeout(sayT); e.classList.remove('is-on'); sayT = setTimeout(function () { e.textContent = ''; t.split('\n').forEach(function (l, i) { if (!l) return; if (i) e.appendChild(document.createElement('br')); var s = document.createElement('span'); s.textContent = l; e.appendChild(s); }); if (t) e.classList.add('is-on'); }, RM ? 0 : 240); }
   function helper(t, shy) { var h = $('help'); h.hidden = !t; if (t) h.textContent = t; h.classList.toggle('is-shy', !!shy); document.body.classList.toggle('is-late', !!t && !shy); }
   function to(p) { phase = p; tP = 0; idle = 0; auto = false; $('open-up').hidden = true; }
@@ -258,7 +260,7 @@ window.CutFlat = function (cv) {
   function place() { var p = at(guide.prog); sc.x = p[0]; sc.y = p[1]; }
   function who() { return S.f || 'Someone'; }
   function reset(full) {
-    preview = full; step = 0; nth = 0; note = 0; zoom = 0; stroke = null; byKey = false; landed = false; shown = '-'; say(''); helper(''); $('plain').textContent = ''; if (R) R.sweep();
+    preview = full; step = 0; nth = 0; told = 0; note = 0; zoom = 0; stroke = null; byKey = false; landed = false; shown = '-'; say(''); helper(''); $('plain').textContent = ''; if (R) R.sweep();
     if (full) { done = 3; own = [halfShape(S.c)]; fold = [1, 1, 1]; goal = [1, 1, 1]; win = 1; ripple = .3; guide = null; sc.on = 0; to('done'); tell(); }
     else { done = 0; own = []; fold = [0, 0, 0]; goal = [0, 0, 0]; win = 0; ripple = 0; sc.on = 0; setGuide(0); to('intro'); }
     redraw();
@@ -290,7 +292,7 @@ window.CutFlat = function (cv) {
   function unit() { var a = R.where(0, 0), b = R.where(1, 0); return Math.hypot(a[0] - b[0], a[1] - b[1]); }
   function down(e) {
     hear(); byKey = false; if (!ready || !here() || held) return; try { this.setPointerCapture(e.pointerId); } catch (x) {} held = { id: e.pointerId, a: spot(e), t: performance.now(), far: 0 }; idle = 0;
-    if (phase === 'intro' || phase === 'cut') { if (phase === 'intro') { sc.on = Math.max(sc.on, .6); to('cut'); } auto = false; follow(held.a); } else if (phase === 'own' && zoom > .9 && own.length < 4) { var s = R.pick(held.a[0], held.a[1]); if (s) stroke = [clampOwn(s)]; } else if (phase === 'read' && tP > 1.2) held.stick = true;
+    if (phase === 'intro' || phase === 'cut') { if (phase === 'intro') { sc.on = Math.max(sc.on, .6); to('cut'); } auto = false; follow(held.a); } else if (phase === 'own' && zoom > .9 && own.length < 4) { var s = R.pick(held.a[0], held.a[1]); if (s) stroke = [clampOwn(s)]; } else if (phase === 'read' && tP > 1.2) held.stick = !trying;
   }
   function move(e) {
     if (!held || e.pointerId !== held.id) return; var q = spot(e), d = Math.hypot(q[0] - held.a[0], q[1] - held.a[1]); held.far = Math.max(held.far, d); idle = 0;
@@ -303,7 +305,7 @@ window.CutFlat = function (cv) {
   function flip() { if (goal[nth] === 1) return; goal[nth] = 1; play('unfold', .8, 1 + .1 * nth); }
   function stick() { if (phase !== 'read') return; say(''); helper(''); to('stick'); play('unfold', .3, 1.25); }
   stage.addEventListener('pointerdown', function (e) { if (e.target === cv || e.target === fx) down.call(e.target, e); }); stage.addEventListener('pointermove', move); stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
-  function assist() { hear(); if (!ready || !here()) return; idle = 0; if (phase === 'intro' || phase === 'cut') { if (phase === 'intro') to('cut'); auto = true; helper(''); } else if (phase === 'own') { if (own.length) finishOwn(); else if (zoom > .8 || RM) addOwn(halfShape(S.c)); } else if (phase === 'open') flip(); else if (phase === 'read') stick(); }
+  function assist() { hear(); if (!ready || !here()) return; idle = 0; if (phase === 'intro' || phase === 'cut') { if (phase === 'intro') to('cut'); auto = true; helper(''); } else if (phase === 'own') { if (own.length) finishOwn(); else if (zoom > .8 || RM) addOwn(halfShape(S.c)); } else if (phase === 'open') flip(); else if (phase === 'read' && !trying) stick(); }
   $('help').addEventListener('click', assist); function finishOwn() { if (phase !== 'own') return; to('zoomout'); say(''); helper(''); } $('open-up').addEventListener('click', function () { hear(); finishOwn(); });
   document.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && P.isRecipient && (e.target === document.body || e.target === stage) && phase !== 'end') { byKey = true; e.preventDefault(); assist(); } });
 
@@ -312,7 +314,7 @@ window.CutFlat = function (cv) {
   function hear() { if (!snd) return; snd.hear(); }
   function play(n, v, r, w) { if (snd && here()) snd.play(n, v, r, w); }
   function string(ac, f) { var k = Math.round(f); if (strings[k]) return strings[k]; var sr = ac.sampleRate, n = Math.round(sr * 2.2), b = ac.createBuffer(1, n, sr), d = b.getChannelData(0), L = sr / f, m = Math.floor(L), i, fr = L - m, buf = new Float32Array(m + 2), lp = 0; for (i = 0; i < buf.length; i++) { lp += (Math.random() * 2 - 1 - lp) * .55; buf[i] = lp; } var p = 0, prev = 0, N2 = m + 1; for (i = 0; i < n; i++) { var a = buf[p], c = buf[(p + 1) % N2], y = a * (1 - fr) + c * fr, z = (y + prev) * .5 * .9972; prev = y; d[i] = y * Math.min(1, i / 40) * Math.exp(-i / sr * 1.15); buf[p] = z; p = (p + 1) % N2; } var top = 0; for (i = 0; i < n; i++) top = Math.max(top, Math.abs(d[i])); for (i = 0; i < n; i++) d[i] *= .8 / top * Math.min(1, (n - i) / 2000); return strings[k] = b; }
-  function pluck(f, v, wait) { if (!here() || !P.isRecipient) return; var ac = P.audio(); if (!ac) return; var s = ac.createBufferSource(), g = ac.createGain(); s.buffer = string(ac, f); g.gain.value = v * .34; s.connect(g); g.connect(ac.destination); s.start(ac.currentTime + (wait || 0)); }
+  function pluck(f, v, wait) { if (!live()) return; var ac = P.audio(); if (!ac) return; var s = ac.createBufferSource(), g = ac.createGain(); s.buffer = string(ac, f); g.gain.value = v * .34; s.connect(g); g.connect(ac.destination); s.start(ac.currentTime + (wait || 0)); }
   function chord(k) { [[7, 12, 16], [9, 14, 19], [12, 16, 24]][k - 1].forEach(function (s, i) { pluck(N(s), .55, .05 + i * .09); }); }
 
   /* ---------- Time ---------- */
@@ -326,20 +328,23 @@ window.CutFlat = function (cv) {
     var k, touch = matchMedia('(pointer: coarse)').matches;
     if (phase === 'intro' || phase === 'cut') {
       sc.on += (1 - sc.on) * (RM ? 1 : 1 - Math.exp(-dt * 4)); if (phase === 'intro') { say(step === 0 ? who() + ' folded this for you.\nCut along the dots.' : step === 1 ? 'Now this one, all the way round.' : 'And a small one.'); }
-      if (auto) want = Math.min(1, want + dt * (RM ? 9 : .42)); if (guide.prog < want) { var all = guide.len[guide.len.length - 1], v = Math.min((want - guide.prog) * all, Math.max(.5, (want - guide.prog) * all * 9) * dt * (RM ? 40 : 1)); guide.prog = Math.min(1, guide.prog + v / all); if (want - guide.prog < .0005) guide.prog = want; idle = 0; }
+      if (auto) want = Math.min(1, want + dt * (RM ? 9 : trying && step ? 1.5 : .42)); if (guide.prog < want) { var all = guide.len[guide.len.length - 1], v = Math.min((want - guide.prog) * all, Math.max(trying && step ? 1.4 : .5, (want - guide.prog) * all * 9) * dt * (RM ? 40 : 1)); guide.prog = Math.min(1, guide.prog + v / all); if (want - guide.prog < .0005) guide.prog = want; idle = 0; }
       place(); var a = tangent(guide.prog), d = Math.atan2(Math.sin(a - sc.ang), Math.cos(a - sc.ang)); sc.ang += d * (RM ? 1 : 1 - Math.exp(-dt * 11)); var gone = guide.prog * guide.len[guide.len.length - 1], every = [.115, .105, .05][step]; sc.open = guide.prog > 0 ? .06 + .24 * Math.abs(Math.cos(gone / every * PI / 1)) : .24 + (RM ? 0 : .04 * Math.sin(clock * 3));
       if (gone > lastSnip + every) { lastSnip = gone; play(note % 2 ? 'snip2' : 'snip1', .5 + Math.random() * .12, .96 + Math.random() * .1); pluck(NOTE[note++ % NOTE.length], .5); }
       if (guide.prog >= 1) cutDone(); else if (idle > (phase === 'intro' ? 6 : 3.5) && !auto) { helper('Cut it for me'); if (phase === 'cut' && idle > 3.5) say('Keep your ' + (touch ? 'finger' : 'mouse') + ' on the dots.'); } else if (idle < .3) helper('Cut it for me', true);
-    } else if (phase === 'fell') { sc.on *= RM ? 0 : Math.exp(-dt * 5); say(''); if (tP > (RM ? .2 : .85)) { if (step < 3) { setGuide(step); to('intro'); } else { to('own'); } } }
+    } else if (phase === 'fell') { sc.on *= RM ? 0 : Math.exp(-dt * 5); say(trying && step < 3 ? 'The scissors do the rest,\njust this once.' : ''); if (tP > (RM ? .2 : trying ? .5 : .85)) { if (step < 3) { setGuide(step); to(trying ? 'cut' : 'intro'); auto = trying; } else if (trying) { own = [halfShape(S.c)]; redraw(); nth = 0; to('open'); } else { to('own'); } } }
     else if (phase === 'own') { sc.on = 0; zoom = RM ? 1 : Math.min(1, zoom + dt / 1.1); if (!own.length && zoom > .6) { say('Now cut one of your own.\nDraw any shape in here.'); if (idle > 6) helper('Draw one for me'); else helper('Draw one for me', true); } else if (own.length >= 4 && tP > 1 && idle > 1.2 && !stroke) finishOwn(); }
     else if (phase === 'zoomout') { zoom = RM ? 0 : Math.max(0, zoom - dt / .8); if (zoom <= 0) { nth = 0; to('open'); } }
     else if (phase === 'open') {
-      say(['Open it up.', 'Again.', 'And once more.'][nth]); for (k = 0; k < 3; k++) { var r = goal[k] - fold[k]; fold[k] = RM ? goal[k] : Math.abs(r) < .002 ? goal[k] : fold[k] + r * (1 - Math.exp(-dt * (held ? 14 : 4.6))); } ripple = .9 * ez(fold[2]);
-      if (fold[nth] >= 1) { chord(nth + 1); held = null; if (nth < 2) { nth++; idle = 0; helper(''); } else { to('read'); tell(); } } else if (idle > 4 && !held) helper('Open it for me'); else if (idle < .3) helper('Open it for me', true);
+      say(['Open it up.', trying ? '' : 'Again.', trying ? '' : 'And once more.'][nth]); for (k = 0; k < 3; k++) { var r = goal[k] - fold[k]; fold[k] = RM ? goal[k] : Math.abs(r) < .002 ? goal[k] : fold[k] + r * (1 - Math.exp(-dt * (held ? 14 : 4.6))); } ripple = .9 * ez(fold[2]);
+      if (fold[nth] >= 1) { chord(nth + 1); held = null; if (nth < 2) { nth++; idle = 0; helper(''); if (trying) flip(); } else { to('read'); tell(); } } else if (idle > 4 && !held) helper('Open it for me'); else if (idle < .3) helper('Open it for me', true);
+    } else if (phase === 'read' && trying) { say(''); if (!told && tP > (RM ? .5 : .9)) { told = 1; helper(''); T.done(); }
     } else if (phase === 'read') { var late = tP > (RM ? 1.5 : 3.4); if (tP > .3) say(late ? 'Tap to put it in the window.' : who() + ' cut the words first.\nYou cut the rest.'); if (late) { if (idle > 5) helper('Put it up for me'); else helper('Put it up for me', true); } }
-    else if (phase === 'stick') { win = RM ? 1 : Math.min(1, win + dt / 3.0); ripple = .9 - .6 * ez(win); if (win > .74 && !landed) { landed = true; play('smooth', .9); [7, 12, 14, 16, 19, 24].forEach(function (s, i) { pluck(N(s), .6, .25 + i * .17); }); } if (win >= 1 && tP > (RM ? .3 : 3.7)) { to('end'); say('Words by ' + (S.f || 'a friend') + '.\nCut by ' + (S.to || 'you') + '.'); P.end(true); helper(''); if (byKey) $('btn-back').focus(); } }
+    else if (phase === 'stick') { win = RM ? 1 : Math.min(1, win + dt / 3.0); ripple = .9 - .6 * ez(win); if (win > .74 && !landed) { landed = true; play('smooth', .9); [7, 12, 14, 16, 19, 24].forEach(function (s, i) { pluck(N(s), .6, .25 + i * .17); }); } if (win >= 1 && tP > (RM ? .3 : 3.7)) { to('end'); say('Words by ' + (S.f || 'a friend') + '.\nCut by ' + (S.to || 'you') + '.'); if (trying) T.done(true); else P.end(true); helper(''); if (byKey) $('btn-back').focus(); } }
   }
-  function room() { var full = P.isRecipient, low = H <= 480, top = full ? (low ? 62 : Math.max(64, H * .085) + (W < 600 ? 74 : 84)) : preview ? 22 : 96, bot = full ? (low ? 20 : W < 440 ? 96 : 84) : preview ? 22 : 30; if (full && (phase === 'end' || phase === 'stick') && !low) bot = Math.max(bot, W < 440 ? 138 : 92); if (low && full) return [14, 14]; return [top, bot]; }
+  /* The panel at the end of the try-out, or the button before it, and what a low window cuts off. */
+  function foot(tight) { var under = innerWidth > 900 ? Math.max(0, H - innerHeight + 74) : 0; return under + (trying ? told || phase === 'read' || phase === 'stick' || phase === 'end' ? W >= 640 ? 100 : 172 : 84 : P.step() === 'words' && !flat ? 118 : 22); }
+  function room() { if (T && !P.isRecipient && (trying ? !(H <= 480) : preview)) return [trying ? Math.max(66, H * .075) + (phase === 'read' ? 6 : W < 600 ? 72 : 80) : 22, foot()]; if (trying) return [14, phase === 'read' || phase === 'stick' || phase === 'end' ? 76 : 14]; var full = P.isRecipient, low = H <= 480, top = full ? (low ? 62 : Math.max(64, H * .085) + (W < 600 ? 74 : 84)) : preview ? 22 : 96, bot = full ? (low ? 20 : W < 440 ? 96 : 84) : preview ? 22 : 30; if (full && (phase === 'end' || phase === 'stick') && !low) bot = Math.max(bot, W < 440 ? 138 : 92); if (low && full) return [14, 14]; return [top, bot]; }
   function paint(dt) {
     var r = room(), z = phase === 'own' || phase === 'zoomout' ? { x: A.MINE.x, y: A.MINE.y, r: .135 } : null, pulse = null; if ((phase === 'intro' || phase === 'cut') && guide && !auto && (guide.prog === 0 || idle > 3)) { var q = at(guide.prog); pulse = [q[0], q[1], [.05, .05, .03][step]]; }
     rm[0] += (r[0] - rm[0]) * (RM || preview || rm[2] !== H ? 1 : 1 - Math.exp(-dt * 4)); rm[1] += (r[1] - rm[1]) * (RM || preview || rm[2] !== H ? 1 : 1 - Math.exp(-dt * 4)); rm[2] = H;
@@ -360,6 +365,13 @@ window.CutFlat = function (cv) {
       if (f && matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f] }).then(function () { tellB('Done'); }, function (e) { if (e.name !== 'AbortError') dl(); }); else dl(); }, 'image/jpeg', .93);
   });
 
+  /* ---------- Try it first: one cut, the rest goes by itself, then they open the sheet ---------- */
+  if (T) {
+    document.addEventListener('try:start', function () { trying = true; hear(); if (ready) reset(false); });
+    document.addEventListener('try:more', function () { stick(); });
+    document.addEventListener('try:stop', function () { trying = false; held = null; stroke = null; if (!P.isRecipient) begin(); });
+  }
+
   /* ---------- The form ---------- */
   var box = $('f-m'), left = $('m-left');
   function count() { var v = box.value.replace(/\s+/g, ' ').trim(), n = v.length, long = v.split(' ').reduce(function (a, w) { return Math.max(a, w.length); }, 0); left.textContent = n >= MAX.m ? 'That is all the room there is: ' + MAX.m + ' characters.' : long > 11 ? 'One very long word makes all the letters smaller.' : n > 22 ? n + ' of ' + MAX.m + '. Fewer words come out bigger.' : n + ' of ' + MAX.m + ' characters.'; left.classList.toggle('is-full', n >= MAX.m || long > 11); }
@@ -370,9 +382,9 @@ window.CutFlat = function (cv) {
     normalize: function (d) { return { m: P.text(str(d.m), MAX.m), to: P.text(str(d.to), MAX.n), f: P.text(str(d.f), MAX.n), c: CUT.indexOf(d.c) >= 0 ? d.c : 'goat', p: PAPER.indexOf(d.p) >= 0 ? d.p : 'red' }; },
     pack: function (s) { var o = { m: s.m }; ['to', 'f'].forEach(function (k) { if (s[k]) o[k] = s[k]; }); if (s.c !== 'goat') o.c = s.c; if (s.p !== 'red') o.p = s.p; return o; },
     missing: function (s) { return s.m ? null : ['words', 'Write the words first']; },
-    show: function (s, at) { var o = S, turned = lastAt !== at; S = s; stage.dataset.paper = s.p; lastAt = at; count(); load(); if (!ready) return; if (o.c !== s.c || o.p !== s.p) R.dress(s.c, s.p); var full = !here(); if (full && phase === 'done' && !turned) { own = [halfShape(S.c)]; redraw(); tell(); } else reset(full); }
+    show: function (s, at) { if (trying) T.stop(); var o = S, turned = lastAt !== at; S = s; stage.dataset.paper = s.p; lastAt = at; count(); load(); if (!ready) return; if (o.c !== s.c || o.p !== s.p) R.dress(s.c, s.p); var full = !here(); if (full && phase === 'done' && !turned) { own = [halfShape(S.c)]; redraw(); tell(); } else reset(full); }
   });
   snd = window.PlaySound(P, {}, ['snip1', 'snip2', 'unfold', 'scraps', 'smooth']);
   P.start(); if (ready) { R.dress(S.c, S.p); begin(); } requestAnimationFrame(tick);
-  window.__cut = { get phase() { return phase; }, get step() { return step; }, get ready() { return ready; }, get flat() { return flat; }, get why() { return why; }, get fps() { return seenFps; }, get level() { return level; }, get fold() { return fold.slice(); }, get win() { return win; }, get zoom() { return zoom; }, get own() { return own; }, get state() { return S; }, get prog() { return guide ? guide.prog : null; }, get lines() { return letters && letters.lines; }, get px() { return letters ? letters.px * (unit() * 2) : 0; }, get sounds() { return snd.names; }, path: function () { return guide.path.map(function (p) { return R.where(p[0], p[1]); }); }, where: function (x, y) { return R.where(x, y); }, get R() { return R; }, simple: simple, picture: picture };
+  window.__cut = { get trying() { return trying; }, get phase() { return phase; }, get step() { return step; }, get ready() { return ready; }, get flat() { return flat; }, get why() { return why; }, get fps() { return seenFps; }, get level() { return level; }, get fold() { return fold.slice(); }, get win() { return win; }, get zoom() { return zoom; }, get own() { return own; }, get state() { return S; }, get prog() { return guide ? guide.prog : null; }, get lines() { return letters && letters.lines; }, get px() { return letters ? letters.px * (unit() * 2) : 0; }, get sounds() { return snd.names; }, path: function () { return guide.path.map(function (p) { return R.where(p[0], p[1]); }); }, where: function (x, y) { return R.where(x, y); }, get R() { return R; }, simple: simple, picture: picture };
 })();
