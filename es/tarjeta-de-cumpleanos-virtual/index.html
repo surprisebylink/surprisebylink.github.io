@@ -30,8 +30,9 @@
 <link rel="stylesheet" href="../../assets/site.css?v=3">
 <link rel="stylesheet" href="../../assets/trail/trail-page.css">
 <link rel="stylesheet" href="../../assets/studio.css?v=3">
-<link rel="stylesheet" href="../../assets/trail/look.css">
+<link rel="stylesheet" href="../../assets/trail/look.css?v=2">
 <link rel="stylesheet" href="../../assets/fill.css">
+<link rel="stylesheet" href="../../assets/try.css?v=2">
 <script type="application/ld+json">
 
 {
@@ -160,8 +161,9 @@
 </script>
 <script src="../../assets/stats.js" defer></script>
 <script src="../../assets/lang.js" defer></script>
+<style>@media (max-width: 900px) and (max-height: 480px) and (orientation: landscape) { .p-song:not(.is-recipient) .side .lede { display: none; } .p-song:not(.is-recipient) .side h1 { font-size: 1.75rem !important; } .p-song .side .try-top { margin-top: 10px; } }</style>
 </head>
-<body class="studio has-fill wide p-song" data-tune="birthday" data-scenes="cake snow sea sky" data-scene="cake" data-color="3" data-draw="MIA" data-note="¡Feliz cumpleaños!" data-title="Alguien te mandó un paseo de cumpleaños">
+<body class="studio has-fill wide has-try p-song" data-tune="birthday" data-scenes="cake snow sea sky" data-scene="cake" data-color="3" data-draw="MIA" data-note="¡Feliz cumpleaños!" data-title="Alguien te mandó un paseo de cumpleaños">
 <a class="skip maker-only" href="#controls">Ir a las opciones de la tarjeta</a>
 
 <header class="top maker-only">
@@ -179,11 +181,12 @@
       <h1 class="is-long">Una tarjeta de cumpleaños virtual que toca la canción</h1>
       <p class="notice" id="bad-link" hidden>Ese enlace está incompleto y no se pudo abrir. Pide que te lo copien otra vez, o haz el tuyo aquí abajo.</p>
       <p class="lede">Escribe su nombre a mano. Se desliza sobre las letras y va tocando la canción de cumpleaños, estrella por estrella. Al final el nombre se enciende en velas para que las sople. Gratis y sin registro.</p>
+      <button type="button" class="try-top" id="try-top"><img src="../../assets/trail/try-face-birthday.webp" loading="lazy" width="48" height="48" alt=""><span>Pruébala primero<small>Unos 15 segundos</small></span></button>
     </div>
 
     <section class="preview" aria-label="La tarjeta">
       <div class="sticky">
-      <article class="stage" id="stage">
+      <article class="stage view" id="stage">
         <canvas id="pad" role="img" aria-label="Área de dibujo. También puedes escribir con el teclado en el formulario."></canvas>
         <div id="pad-ui" class="maker-only">
           <p class="pill" id="pad-note" role="status">Escribe o dibuja aquí</p>
@@ -222,6 +225,7 @@
           <button type="button" class="linklike maker-only" id="btn-back">Volver a escribir</button>
         </div>
         <p class="sr" id="live" role="status" aria-live="polite"></p>
+        <button type="button" class="btn try-start" id="try-start">Pruébala primero<small>Unos 15 segundos</small></button><button type="button" class="try-out" id="try-out">Volver a mi tarjeta</button><div class="try-end" id="try-end" role="status" data-part="Después recorre el nombre entero, pide un deseo y se abre tu mensaje." data-whole="Ese es el paseo completo. Aquí mismo se abre tu mensaje." hidden><p id="try-say"></p><button type="button" class="btn" id="try-make">Hacer la mía</button><button type="button" class="btn quiet" id="try-more">Hacer todo el paseo</button></div>
       <div class="peek maker-only" aria-hidden="true"><p class="peek-cap">Después de las velas, tu mensaje</p><p data-echo="f-to"></p><p class="big" data-echo="f-note" data-or></p><p data-echo="f-from"></p></div></article>
       <p class="recipient-only own-link"><a href="./">Haz una para alguien más</a></p>
       </div>
@@ -236,7 +240,7 @@
         </section>
         <section class="fill-step" data-name="note" data-scene="" hidden>
           <h2 tabindex="-1">El mensaje del final</h2>
-          <label class="field main"><span>Tu mensaje</span><textarea class="grow" id="f-note" maxlength="140" placeholder="¡Feliz cumpleaños!" rows="2"></textarea></label><div class="two"><label class="field"><span>Su nombre <i>(opcional)</i></span><input type="text" id="f-to" maxlength="24" placeholder="p. ej. Sofi" autocapitalize="words"></label><label class="field"><span>Firma <i>(opcional)</i></span><input type="text" id="f-from" maxlength="40" placeholder="p. ej. Con cariño, Alex"></label></div>
+          <label class="field main"><span>Tu mensaje</span><textarea class="grow" id="f-note" maxlength="140" placeholder="¡Feliz cumpleaños!" rows="2"></textarea></label><div class="two"><label class="field"><span>Su nombre <i>(opcional)</i></span><input type="text" id="f-to" maxlength="24" placeholder="p. ej. Sofi" autocapitalize="words"></label><label class="field"><span>Firma <i>(opcional)</i></span><input type="text" id="f-from" maxlength="40" placeholder="p. ej. Tío Leo"></label></div>
         </section>
         <section class="fill-step" data-name="look" data-scene="" hidden>
           <h2 tabindex="-1">El lugar</h2>
@@ -311,7 +315,8 @@
 <script src="../../assets/trail/strokes.js"></script>
 <script src="../../assets/trail/tune.js"></script>
 <script>window.CARD_TEXT = {"write": "Escribe o dibuja aquí", "example": "Esto es un ejemplo. Dibuja encima", "takes": "El paseo dura unos @ segundos", "full": "El paseo está completo. Deshaz un trazo para cambiarlo", "of": "@ de #", "spin": "Toca para girar", "wish": "El camino es un dibujo hecho para ti, con velas. Pide un deseo y sóplalas.", "all": "Tocaste todas las notas.", "some": "Tocaste @ de # notas.", "made": "El camino es un dibujo hecho para ti.", "slide": "Desliza el dedo para dirigir", "keys": "Mueve el mouse o usa las flechas", "song": "Tocar la canción de cumpleaños", "stop": "Parar la canción", "soundOn": "Con sonido", "soundOff": "Sin sonido", "nothing": "Primero dibuja algo", "letters": "Con el teclado solo se pueden usar letras y números. Lo demás, escríbelo a mano.", "colors": ["Rojo", "Naranja", "Verde", "Azul", "Morado", "Azul marino"], "scenes": ["Nieve al atardecer", "Mar de faroles", "Sobre las nubes", "Pastel de cumpleaños"], "copied": "Enlace copiado. Pégalo en cualquier chat.", "copyBad": "No se pudo copiar. Selecciona el enlace de arriba y cópialo a mano.", "openIt": "Abrir", "seeIt": "Ver", "openLine": "Ábrela para ver qué dice."};</script>
-<script src="../../assets/trail/trail-page.js"></script>
+<script src="../../assets/try.js"></script>
+<script src="../../assets/trail/trail-page.js?v=4"></script>
 <script src="../../assets/studio.js?v=3"></script>
 <script src="../../assets/fill.js"></script>
 <script src="../../assets/trail/stave.js"></script>

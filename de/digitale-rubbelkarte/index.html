@@ -30,8 +30,9 @@
 <link rel="stylesheet" href="../../assets/site.css?v=3">
 <link rel="stylesheet" href="../../digital-scratch-card/tool.css">
 <link rel="stylesheet" href="../../assets/studio.css?v=3">
-<link rel="stylesheet" href="../../digital-scratch-card/look.css">
+<link rel="stylesheet" href="../../digital-scratch-card/look.css?v=2">
 <link rel="stylesheet" href="../../assets/fill.css">
+<link rel="stylesheet" href="../../assets/try.css?v=2">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -143,7 +144,7 @@
 <script src="../../assets/stats.js" defer></script>
 <script src="../../assets/lang.js" defer></script>
 </head>
-<body class="studio has-fill p-scratch">
+<body class="studio has-fill has-try p-scratch">
 <a class="skip maker-only" href="#controls">Zum Karten-Generator</a>
 
 <header class="top maker-only">
@@ -161,6 +162,7 @@
       <h1>Digitale Rubbelkarte</h1>
       <p class="notice" id="bad-link" hidden>Dieser Link ist unvollständig und lässt sich nicht öffnen. Lass ihn dir noch einmal schicken oder mach unten deinen eigenen.</p>
       <p class="lede">Versteck eine Nachricht unter einer Rubbelfolie und verschick die Karte als Link. Einmal mit dem Finger drüberrubbeln, und die Überraschung kommt zum Vorschein. Kostenlos, ohne Anmeldung und ohne App.</p>
+      <button type="button" class="try-top" id="try-top"><img src="../../digital-scratch-card/try-face.webp" loading="lazy" width="48" height="48" alt=""><span>Erst ausprobieren<small>Etwa 5 Sekunden</small></span></button>
     </div>
 
     <section class="preview" aria-label="Die Rubbelkarte">
@@ -179,10 +181,12 @@
         </div>
         <p class="s-hint" id="s-hint" role="status" aria-live="polite"></p>
         <div class="s-btns">
+          <button type="button" class="s-btn try-start" id="try-start">Erst ausprobieren</button>
           <button type="button" class="s-btn" id="s-reveal">Aufdecken</button>
           <button type="button" class="s-btn s-ghost" id="s-again" hidden>Noch mal rubbeln</button>
         </div>
         </div>
+        <div class="view tryer"><button type="button" class="try-out" id="try-out">Zurück zur Karte</button><div class="try-end" id="try-end" role="status" data-part="Mehr ist nicht zu tun. Auf deiner steht, was du schreibst." data-whole="Mehr ist nicht zu tun. Auf deiner steht, was du schreibst." hidden><p id="try-say"></p><button type="button" class="btn" id="try-make">Meine machen</button><button type="button" class="btn quiet" id="try-more">Noch mal</button></div></div>
       </article>
       <p class="recipient-only own-link"><a href="./">Mach deine eigene Rubbelkarte</a></p>
       </div>
@@ -193,7 +197,7 @@
         <ol class="fill-tabs" aria-label="Schritte"><li><button type="button" data-name="Nachricht"><i>1</i>Nachricht</button></li><li><button type="button" data-name="Stil"><i>2</i>Stil</button></li><li><button type="button" data-name="Senden"><i>3</i>Senden</button></li></ol>
         <section class="fill-step" data-name="write" data-scene="">
           <h2 tabindex="-1">Was steckt unter der Folie?</h2>
-          <label class="field main"><span>Die versteckte Nachricht</span><textarea class="grow" id="f-m" maxlength="120" rows="2">Heute Abend lade ich dich ein!</textarea></label><div class="swift"><button type="button" data-fill="f-m">Ich hab den Job!</button><button type="button" data-fill="f-m">Gutschein für eine Umarmung</button><button type="button" data-fill="f-m">Pack deine Tasche!</button></div><label class="field"><span>Titel der Karte</span><input type="text" id="f-t" maxlength="50" value="Eine Kleinigkeit für dich"></label><div class="two"><label class="field"><span>Name der Person <i>(freiwillig)</i></span><input type="text" id="f-to" maxlength="24" placeholder="z. B. Mia" autocapitalize="words"></label><label class="field"><span>Unterschrift <i>(freiwillig)</i></span><input type="text" id="f-s" maxlength="60" placeholder="z. B. Alles Liebe, Alex"></label></div>
+          <label class="field main"><span>Die versteckte Nachricht</span><textarea class="grow" id="f-m" maxlength="120" rows="2">Heute Abend lade ich dich ein!</textarea></label><div class="swift"><button type="button" data-fill="f-m">Ich hab den Job!</button><button type="button" data-fill="f-m">Gutschein für eine Umarmung</button><button type="button" data-fill="f-m">Pack deine Tasche!</button></div><label class="field"><span>Titel der Karte</span><input type="text" id="f-t" maxlength="50" value="Eine Kleinigkeit für dich"></label><div class="two"><label class="field"><span>Name der Person <i>(freiwillig)</i></span><input type="text" id="f-to" maxlength="24" placeholder="z. B. Mia" autocapitalize="words"></label><label class="field"><span>Unterschrift <i>(freiwillig)</i></span><input type="text" id="f-s" maxlength="60" placeholder="z. B. Dein Alex"></label></div>
         </section>
         <section class="fill-step" data-name="look" data-scene="" hidden>
           <h2 tabindex="-1">Such dir einen Stil aus</h2>
@@ -264,7 +268,8 @@
 <script src="../../assets/confetti.js"></script>
 <script src="../../assets/motion.js"></script>
 <script>window.CARD_TEXT = {"t":"Eine Kleinigkeit für dich","m":"Überraschung!","hint":"Rubbel die Folie mit dem Finger oder der Maus weg.","done":"Die Karte ist aufgedeckt.","label":"Hier rubbeln","forName":"Für @","emoji":["Keins","Konfetti","Herz","Geschenk","Vierblättriges Kleeblatt","Stern","Geburtstagstorte","Pizza","Kaffee"],"copied":"Link kopiert. Füg ihn in eine Nachricht ein.","failed":"Kopieren ging nicht. Markier den Link unten und kopier ihn von Hand.","shareText":"Ich hab eine Rubbelkarte für dich.","tab":"Eine Rubbelkarte für dich"};</script>
-<script src="../../digital-scratch-card/tool.js"></script>
+<script src="../../assets/try.js"></script>
+<script src="../../digital-scratch-card/tool.js?v=2"></script>
 <script src="../../assets/studio.js?v=3"></script>
 <script src="../../assets/fill.js"></script>
 </body>

@@ -30,8 +30,9 @@
 <link rel="stylesheet" href="../../assets/site.css?v=3">
 <link rel="stylesheet" href="../../assets/trail/trail-page.css">
 <link rel="stylesheet" href="../../assets/studio.css?v=3">
-<link rel="stylesheet" href="../../assets/trail/look.css">
+<link rel="stylesheet" href="../../assets/trail/look.css?v=2">
 <link rel="stylesheet" href="../../assets/fill.css">
+<link rel="stylesheet" href="../../assets/try.css?v=2">
 <script type="application/ld+json">
 
 {
@@ -160,8 +161,9 @@
 </script>
 <script src="../../assets/stats.js" defer></script>
 <script src="../../assets/lang.js" defer></script>
+<style>@media (max-width: 900px) and (max-height: 480px) and (orientation: landscape) { .p-song:not(.is-recipient) .side .lede { display: none; } .p-song:not(.is-recipient) .side h1 { font-size: 1.75rem !important; } .p-song .side .try-top { margin-top: 10px; } }</style>
 </head>
-<body class="studio has-fill wide p-song" data-tune="birthday" data-scenes="cake snow sea sky" data-scene="cake" data-color="3" data-draw="MIA" data-note="Alles Gute zum Geburtstag!" data-title="Jemand schickt dir eine Geburtstagsfahrt">
+<body class="studio has-fill wide has-try p-song" data-tune="birthday" data-scenes="cake snow sea sky" data-scene="cake" data-color="3" data-draw="MIA" data-note="Alles Gute zum Geburtstag!" data-title="Jemand schickt dir eine Geburtstagsfahrt">
 <a class="skip maker-only" href="#controls">Zu den Einstellungen der Karte</a>
 
 <header class="top maker-only">
@@ -179,11 +181,12 @@
       <h1 class="is-long">Digitale Geburtstagskarte, die beim Fahren das Lied spielt</h1>
       <p class="notice" id="bad-link" hidden>Dieser Link ist unvollständig und lässt sich nicht öffnen. Lass ihn dir noch einmal schicken oder mach unten deinen eigenen.</p>
       <p class="lede">Schreib den Namen von Hand. Das Geburtstagskind rutscht darauf entlang und spielt Stern für Stern das Geburtstagslied. Dann leuchtet der Name in Kerzen auf, zum Auspusten. Kostenlos und ohne Anmeldung.</p>
+      <button type="button" class="try-top" id="try-top"><img src="../../assets/trail/try-face-birthday.webp" loading="lazy" width="48" height="48" alt=""><span>Erst ausprobieren<small>Etwa 15 Sekunden</small></span></button>
     </div>
 
     <section class="preview" aria-label="Die Karte">
       <div class="sticky">
-      <article class="stage" id="stage">
+      <article class="stage view" id="stage">
         <canvas id="pad" role="img" aria-label="Zeichenfläche. Du kannst den Text auch im Formular tippen."></canvas>
         <div id="pad-ui" class="maker-only">
           <p class="pill" id="pad-note" role="status">Hier schreiben oder malen</p>
@@ -222,6 +225,7 @@
           <button type="button" class="linklike maker-only" id="btn-back">Zurück zum Schreiben</button>
         </div>
         <p class="sr" id="live" role="status" aria-live="polite"></p>
+        <button type="button" class="btn try-start" id="try-start">Erst ausprobieren<small>Etwa 15 Sekunden</small></button><button type="button" class="try-out" id="try-out">Zurück zur Karte</button><div class="try-end" id="try-end" role="status" data-part="Danach kommen der ganze Name, ein Wunsch und deine Nachricht." data-whole="Das war die ganze Strecke. Genau hier öffnet sich deine Nachricht." hidden><p id="try-say"></p><button type="button" class="btn" id="try-make">Meine machen</button><button type="button" class="btn quiet" id="try-more">Ganze Strecke fahren</button></div>
       <div class="peek maker-only" aria-hidden="true"><p class="peek-cap">Nach den Kerzen kommt dein Gruß</p><p data-echo="f-to"></p><p class="big" data-echo="f-note" data-or></p><p data-echo="f-from"></p></div></article>
       <p class="recipient-only own-link"><a href="./">Selbst so eine Karte machen</a></p>
       </div>
@@ -236,7 +240,7 @@
         </section>
         <section class="fill-step" data-name="note" data-scene="" hidden>
           <h2 tabindex="-1">Der Gruß am Ende</h2>
-          <label class="field main"><span>Dein Gruß</span><textarea class="grow" id="f-note" maxlength="140" placeholder="Alles Gute zum Geburtstag!" rows="2"></textarea></label><div class="two"><label class="field"><span>Name des Geburtstagskinds <i>(freiwillig)</i></span><input type="text" id="f-to" maxlength="24" placeholder="z. B. Mia" autocapitalize="words"></label><label class="field"><span>Unterschrift <i>(freiwillig)</i></span><input type="text" id="f-from" maxlength="40" placeholder="z. B. Alles Liebe, Alex"></label></div>
+          <label class="field main"><span>Dein Gruß</span><textarea class="grow" id="f-note" maxlength="140" placeholder="Alles Gute zum Geburtstag!" rows="2"></textarea></label><div class="two"><label class="field"><span>Name des Geburtstagskinds <i>(freiwillig)</i></span><input type="text" id="f-to" maxlength="24" placeholder="z. B. Mia" autocapitalize="words"></label><label class="field"><span>Unterschrift <i>(freiwillig)</i></span><input type="text" id="f-from" maxlength="40" placeholder="z. B. Dein Alex"></label></div>
         </section>
         <section class="fill-step" data-name="look" data-scene="" hidden>
           <h2 tabindex="-1">Der Ort</h2>
@@ -311,7 +315,8 @@
 <script src="../../assets/trail/strokes.js"></script>
 <script src="../../assets/trail/tune.js"></script>
 <script>window.CARD_TEXT = {"write": "Hier schreiben oder malen", "example": "Das ist ein Beispiel. Mal einfach drüber", "takes": "Die Fahrt dauert etwa @ Sekunden", "full": "Die Strecke ist voll. Mach einen Strich rückgängig", "of": "@ von #", "spin": "Tippen für eine Drehung", "wish": "Die Strecke ist eine Zeichnung für dich, aus Kerzen. Wünsch dir was und puste sie aus.", "all": "Du hast alle Noten gespielt.", "some": "Du hast @ von # Noten gespielt.", "made": "Die Strecke ist eine Zeichnung für dich.", "slide": "Mit dem Finger lenken", "keys": "Mit Maus oder Pfeiltasten lenken", "song": "Geburtstagslied abspielen", "stop": "Lied anhalten", "soundOn": "Ton an", "soundOff": "Ton aus", "nothing": "Mal zuerst etwas", "letters": "Tippen geht nur mit Buchstaben und Zahlen. Alles andere schreibst du von Hand.", "colors": ["Rot", "Orange", "Grün", "Blau", "Lila", "Dunkelblau"], "scenes": ["Schnee am Abend", "Laternenmeer", "Über den Wolken", "Geburtstagstorte"], "copied": "Link kopiert. Füg ihn in einen Chat ein.", "copyBad": "Kopieren ging nicht. Markier den Link oben und kopier ihn von Hand.", "openIt": "Öffnen", "seeIt": "Ansehen", "openLine": "Öffne die Karte und lies, was da steht."};</script>
-<script src="../../assets/trail/trail-page.js"></script>
+<script src="../../assets/try.js"></script>
+<script src="../../assets/trail/trail-page.js?v=4"></script>
 <script src="../../assets/studio.js?v=3"></script>
 <script src="../../assets/fill.js"></script>
 <script src="../../assets/trail/stave.js"></script>

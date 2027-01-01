@@ -30,8 +30,9 @@
 <link rel="stylesheet" href="../../assets/site.css?v=3">
 <link rel="stylesheet" href="../../digital-scratch-card/tool.css">
 <link rel="stylesheet" href="../../assets/studio.css?v=3">
-<link rel="stylesheet" href="../../digital-scratch-card/look.css">
+<link rel="stylesheet" href="../../digital-scratch-card/look.css?v=2">
 <link rel="stylesheet" href="../../assets/fill.css">
+<link rel="stylesheet" href="../../assets/try.css?v=2">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -143,7 +144,7 @@
 <script src="../../assets/stats.js" defer></script>
 <script src="../../assets/lang.js" defer></script>
 </head>
-<body class="studio has-fill p-scratch">
+<body class="studio has-fill has-try p-scratch">
 <a class="skip maker-only" href="#controls">Aller à la création de la carte</a>
 
 <header class="top maker-only">
@@ -161,6 +162,7 @@
       <h1>Carte à gratter virtuelle</h1>
       <p class="notice" id="bad-link" hidden>Ce lien est incomplet, impossible de l’ouvrir. Demande qu’on te le renvoie, ou crée le tien ci-dessous.</p>
       <p class="lede">Cache un message sous une pellicule à gratter et envoie la carte par lien. On frotte avec le doigt et on découvre ce qu’il y a dessous. Gratuit, sans compte ni application.</p>
+      <button type="button" class="try-top" id="try-top"><img src="../../digital-scratch-card/try-face.webp" loading="lazy" width="48" height="48" alt=""><span>Essaie d’abord<small>Environ 5 secondes</small></span></button>
     </div>
 
     <section class="preview" aria-label="La carte à gratter">
@@ -179,10 +181,12 @@
         </div>
         <p class="s-hint" id="s-hint" role="status" aria-live="polite"></p>
         <div class="s-btns">
+          <button type="button" class="s-btn try-start" id="try-start">Essaie d’abord</button>
           <button type="button" class="s-btn" id="s-reveal">Révéler</button>
           <button type="button" class="s-btn s-ghost" id="s-again" hidden>Gratter à nouveau</button>
         </div>
         </div>
+        <div class="view tryer"><button type="button" class="try-out" id="try-out">Revenir à ma carte</button><div class="try-end" id="try-end" role="status" data-part="C’est tout. La tienne cache ce que tu écris." data-whole="C’est tout. La tienne cache ce que tu écris." hidden><p id="try-say"></p><button type="button" class="btn" id="try-make">Faire la mienne</button><button type="button" class="btn quiet" id="try-more">Encore</button></div></div>
       </article>
       <p class="recipient-only own-link"><a href="./">Crée ta propre carte à gratter</a></p>
       </div>
@@ -264,7 +268,8 @@
 <script src="../../assets/confetti.js"></script>
 <script src="../../assets/motion.js"></script>
 <script>window.CARD_TEXT = {"t":"Une petite surprise pour toi","m":"Surprise !","hint":"Frotte la pellicule avec le doigt ou la souris.","done":"La carte est découverte.","label":"Gratte ici","forName":"Pour @","emoji":["Aucun","Cotillons","Cœur","Cadeau","Trèfle à quatre feuilles","Étoile","Gâteau d’anniversaire","Pizza","Café"],"copied":"Lien copié. Colle-le dans un message.","failed":"Copie impossible. Sélectionne le lien ci-dessous et copie-le à la main.","shareText":"Je t’ai préparé une carte à gratter.","tab":"Une carte à gratter pour toi"};</script>
-<script src="../../digital-scratch-card/tool.js"></script>
+<script src="../../assets/try.js"></script>
+<script src="../../digital-scratch-card/tool.js?v=2"></script>
 <script src="../../assets/studio.js?v=3"></script>
 <script src="../../assets/fill.js"></script>
 </body>

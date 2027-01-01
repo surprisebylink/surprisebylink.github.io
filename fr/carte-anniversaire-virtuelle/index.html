@@ -30,8 +30,9 @@
 <link rel="stylesheet" href="../../assets/site.css?v=3">
 <link rel="stylesheet" href="../../assets/trail/trail-page.css">
 <link rel="stylesheet" href="../../assets/studio.css?v=3">
-<link rel="stylesheet" href="../../assets/trail/look.css">
+<link rel="stylesheet" href="../../assets/trail/look.css?v=2">
 <link rel="stylesheet" href="../../assets/fill.css">
+<link rel="stylesheet" href="../../assets/try.css?v=2">
 <script type="application/ld+json">
 
 {
@@ -160,8 +161,9 @@
 </script>
 <script src="../../assets/stats.js" defer></script>
 <script src="../../assets/lang.js" defer></script>
+<style>@media (max-width: 900px) and (max-height: 480px) and (orientation: landscape) { .p-song:not(.is-recipient) .side .lede { display: none; } .p-song:not(.is-recipient) .side h1 { font-size: 1.75rem !important; } .p-song .side .try-top { margin-top: 10px; } }</style>
 </head>
-<body class="studio has-fill wide p-song" data-tune="birthday" data-scenes="cake snow sea sky" data-scene="cake" data-color="3" data-draw="MIA" data-note="Joyeux anniversaire !" data-title="Quelqu’un t’a préparé une balade d’anniversaire">
+<body class="studio has-fill wide has-try p-song" data-tune="birthday" data-scenes="cake snow sea sky" data-scene="cake" data-color="3" data-draw="MIA" data-note="Joyeux anniversaire !" data-title="Quelqu’un t’a préparé une balade d’anniversaire">
 <a class="skip maker-only" href="#controls">Aller aux options de la carte</a>
 
 <header class="top maker-only">
@@ -179,11 +181,12 @@
       <h1 class="is-long">Une carte d’anniversaire virtuelle qui joue la chanson en glissant</h1>
       <p class="notice" id="bad-link" hidden>Ce lien est incomplet, impossible de l’ouvrir. Demande qu’on te le renvoie, ou crée le tien ci-dessous.</p>
       <p class="lede">Écris son prénom à la main. La personne glisse dessus et joue la chanson d’anniversaire, une étoile après l’autre. Puis le prénom s’allume en bougies, et il ne reste plus qu’à souffler. C’est gratuit et sans inscription.</p>
+      <button type="button" class="try-top" id="try-top"><img src="../../assets/trail/try-face-birthday.webp" loading="lazy" width="48" height="48" alt=""><span>Essaie d’abord<small>Environ 15 secondes</small></span></button>
     </div>
 
     <section class="preview" aria-label="La carte">
       <div class="sticky">
-      <article class="stage" id="stage">
+      <article class="stage view" id="stage">
         <canvas id="pad" role="img" aria-label="Zone de dessin. Tu peux aussi taper ton texte dans le formulaire."></canvas>
         <div id="pad-ui" class="maker-only">
           <p class="pill" id="pad-note" role="status">Écris ou dessine ici</p>
@@ -222,6 +225,7 @@
           <button type="button" class="linklike maker-only" id="btn-back">Revenir au dessin</button>
         </div>
         <p class="sr" id="live" role="status" aria-live="polite"></p>
+        <button type="button" class="btn try-start" id="try-start">Essaie d’abord<small>Environ 15 secondes</small></button><button type="button" class="try-out" id="try-out">Revenir à ma carte</button><div class="try-end" id="try-end" role="status" data-part="Ensuite viennent le prénom entier, un vœu et ton message." data-whole="Voilà le trajet complet. Ton message s’ouvre juste ici." hidden><p id="try-say"></p><button type="button" class="btn" id="try-make">Faire la mienne</button><button type="button" class="btn quiet" id="try-more">Faire tout le trajet</button></div>
       <div class="peek maker-only" aria-hidden="true"><p class="peek-cap">Après les bougies, ton petit mot</p><p data-echo="f-to"></p><p class="big" data-echo="f-note" data-or></p><p data-echo="f-from"></p></div></article>
       <p class="recipient-only own-link"><a href="./">Crée une carte à ton tour</a></p>
       </div>
@@ -311,7 +315,8 @@
 <script src="../../assets/trail/strokes.js"></script>
 <script src="../../assets/trail/tune.js"></script>
 <script>window.CARD_TEXT = {"write": "Écris ou dessine ici", "example": "Ceci est un exemple. Dessine par-dessus", "takes": "La balade dure environ @ secondes", "full": "La balade est complète. Annule un trait pour la changer", "of": "@ sur #", "spin": "Touche pour tourner", "wish": "Le parcours est un dessin fait pour toi, en bougies. Fais un vœu et souffle.", "all": "Tu as joué toutes les notes.", "some": "Tu as joué @ notes sur #.", "made": "Le parcours est un dessin fait pour toi.", "slide": "Glisse le doigt pour diriger", "keys": "Bouge la souris ou utilise les flèches", "song": "Jouer la chanson d’anniversaire", "stop": "Arrêter la chanson", "soundOn": "Son activé", "soundOff": "Son coupé", "nothing": "Dessine d’abord quelque chose", "letters": "Seuls les lettres et les chiffres peuvent être tapés. Pour le reste, écris à la main.", "colors": ["Rouge", "Orange", "Vert", "Bleu", "Violet", "Bleu nuit"], "scenes": ["Neige au crépuscule", "Mer de lanternes", "Au-dessus des nuages", "Gâteau d’anniversaire"], "copied": "Lien copié. Colle-le dans n’importe quel message.", "copyBad": "Impossible de copier. Sélectionne le lien ci-dessus et copie-le à la main.", "openIt": "Ouvrir", "seeIt": "Voir", "openLine": "Ouvre la carte pour voir ce qui est écrit."};</script>
-<script src="../../assets/trail/trail-page.js"></script>
+<script src="../../assets/try.js"></script>
+<script src="../../assets/trail/trail-page.js?v=4"></script>
 <script src="../../assets/studio.js?v=3"></script>
 <script src="../../assets/fill.js"></script>
 <script src="../../assets/trail/stave.js"></script>
