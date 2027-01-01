@@ -37,7 +37,7 @@
     return undefined;
   }
 
-  function baseUrl() { return location.href.split('#')[0]; }
+  function baseUrl() { return location.href.split('#')[0].replace(/([?&])utm_[^&]*/g, '$1').replace(/&&+/g, '&').replace('?&', '?').replace(/[?&]$/, ''); }  // a visit tag from our own short address never travels on in the link someone sends
 
   function url(key, obj) { return baseUrl() + '#' + key + '=' + encode(obj); }
 
