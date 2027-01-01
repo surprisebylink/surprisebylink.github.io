@@ -24,8 +24,9 @@
 <link rel="stylesheet" href="../assets/site.css?v=3">
 <link rel="stylesheet" href="tool.css">
 <link rel="stylesheet" href="../assets/studio.css?v=3">
-<link rel="stylesheet" href="look.css">
+<link rel="stylesheet" href="look.css?v=2">
 <link rel="stylesheet" href="../assets/fill.css">
+<link rel="stylesheet" href="../assets/try.css?v=2">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -73,7 +74,7 @@
 </script>
 <script src="../assets/stats.js" defer></script>
 </head>
-<body class="light-top studio has-fill p-gender">
+<body class="light-top studio has-fill has-try p-gender">
 <a class="skip maker-only" href="#controls">Skip to the link maker</a>
 
 <header class="top maker-only">
@@ -90,14 +91,15 @@
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a> / Virtual Gender Reveal</nav>
       <h1>Virtual Gender Reveal Link Maker</h1>
       <p class="notice" id="bad-link" hidden>That link looks incomplete, so it could not be opened. Ask the sender to copy it again, or make your own below.</p>
+      <button type="button" class="try-top" id="try-top"><img src="try-face.webp" loading="lazy" width="48" height="48" alt=""><span>Try it first<small>About 10 seconds</small></span></button>
     </div>
 
     <section class="preview" aria-label="The reveal">
       <div class="sticky">
       <article class="stage gcard beside" id="card">
         <div class="g-pane" id="pane-empty" hidden>
-          <h2 class="g-q">Boy or girl? Pick the answer first</h2>
-          <p class="g-sub">Then play the reveal here just as your family will see it.</p>
+          <h2 class="g-q">Boy or girl?</h2>
+          <p class="g-sub">Pick your answer, then play your own reveal here just as your family will see it.</p>
         </div>
 
         <div class="g-pane" id="pane-intro">
@@ -151,6 +153,7 @@
           <p class="g-hint" id="g-note"></p>
         </div>
         <div class="wipe" id="wipe" aria-hidden="true"></div>
+        <div class="view tryer"><button type="button" class="btn try-start" id="try-start">Try it first<small>About 10 seconds</small></button><button type="button" class="try-out" id="try-out">Back to the form</button><div class="try-end" id="try-end" role="status" data-part="Just an example. Yours keeps the answer hidden until they play." data-whole="Just an example. Yours keeps the answer hidden until they play." hidden><p id="try-say"></p><button type="button" class="btn" id="try-make">Make mine</button><button type="button" class="btn quiet" id="try-more">Again</button></div></div>
       <div class="peek maker-only" aria-hidden="true"><p class="peek-cap">After the reveal, they read this</p><p class="big" data-echo="f-n"></p><p data-echo="f-d"></p><p data-echo="f-msg"></p></div></article>
       <p class="recipient-only own-link"><a href="./">Make your own reveal link</a></p>
       </div>
@@ -244,7 +247,8 @@
 <script src="../assets/scratch.js"></script>
 <script src="../assets/confetti.js"></script>
 <script src="../assets/motion.js"></script>
-<script src="tool.js"></script>
+<script src="../assets/try.js"></script>
+<script src="tool.js?v=2"></script>
 <script src="../assets/studio.js?v=3"></script>
 <script src="../assets/fill.js"></script>
 </body>

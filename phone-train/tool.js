@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); }, MAX = { m: 60, n: 20 }, body = document.body, P;
-  var cv = $('art'), g = cv.getContext('2d'), w = 1, h = 1, CW = 0, CH = 0, K = 0, N = 3, ME = 0, CARS = [], lens = [], LEN = 0, RUN = 1, T = 1, nudge = 0, drift = 0, ended = false, rode = false, Q, was = -1;
+  var cv = $('art'), g = cv.getContext('2d'), w = 1, h = 1, CW = 0, CH = 0, K = 0, N = 3, ME = 0, CARS = [], lens = [], LEN = 0, RUN = 1, T = 1, nudge = 0, drift = 0, ended = false, rode = false, Q, was = -1, Y = window.SurpriseTry, trying = false, from = 0, shown;
   var V = .42, ENG = .62, GAP = .035, WAIT = 6, PARTY = 6, TINT = ['#ff6b5c', '#ffd23f', '#4fd1b8', '#ff9fc4', '#8fb4ff', '#ff9a4d'];
   var LOOK = {
     dusk: { sky: ['#1a1f52', '#6a3f8f', '#ff8f6b'], orb: '#fff1c4', stars: 1, far: '#54357f', near: '#3a2a6e', tree: '#251d55', ground: '#1d1745' },
@@ -15,7 +15,7 @@
     var k = (s.m || 'YOUR WORDS HERE').toLocaleUpperCase('en').split(' '); if (s.f) k.push('FROM ' + s.f.toLocaleUpperCase('en'));
     while (k.length > 8) { var at = 0, best = 99; for (var i = 0; i < k.length - 1; i++) if ((k[i] + k[i + 1]).length < best) { best = (k[i] + k[i + 1]).length; at = i; } k.splice(at, 2, k[at] + ' ' + k[at + 1]); }
     CARS = k; lens = k.map(function (c) { return Math.max(.44, .1 * c.length + .12); }); LEN = ENG + lens.reduce(function (a, b) { return a + b + GAP; }, 0);
-    RUN = (N + LEN + .3) / V; T = WAIT + RUN + PARTY; Q = LOOK[s.c];
+    V = trying ? Math.max(.42, (N + LEN + .3) / 10) : .42; RUN = (N + LEN + .3) / V; T = WAIT + RUN + PARTY; Q = LOOK[s.c];
   }
   function noise(v, len, f) { var ac = v < .02 ? null : P.audio(); if (!ac) return; var b = ac.createBuffer(1, ac.sampleRate * len, ac.sampleRate), d = b.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 2.5); var s = ac.createBufferSource(), l = ac.createBiquadFilter(), a = ac.createGain(); s.buffer = b; l.type = 'bandpass'; l.frequency.value = f; a.gain.value = v; s.connect(l); l.connect(a); a.connect(ac.destination); s.start(); }
   function pip(f) { var ac = P.audio(); if (!ac) return; var o = ac.createOscillator(), a = ac.createGain(), t = ac.currentTime; o.frequency.value = f; a.gain.setValueAtTime(.12, t); a.gain.exponentialRampToValueAtTime(.0001, t + .16); o.connect(a); a.connect(ac.destination); o.start(t); o.stop(t + .2); }
@@ -77,6 +77,14 @@
     if (P.reduce) setTimeout(frame, 200); else requestAnimationFrame(frame);
     if (!P.seen || !Q) return; size(); g.setTransform(K, 0, 0, K, 0, 0);
     var clock = Date.now() / 1000 + drift + nudge, t = clock % T - WAIT, n = count(t);
+    /* Trying it out: this screen is the only phone, and the train sets off at once. */
+    if (trying) {
+      var s = (performance.now() - from) / 1000; w = CW; h = CH; t = s - 3; n = P.reduce ? 0 : count(t);
+      if (P.reduce) calm(0, ended ? CARS.length * 2 - .1 : s); else { draw(0, t, clock, true); hearTrain(t); if (n) number(n, h * .42, Math.min(w * .5, h * .34)); }
+      if (n !== was) { if (n) pip(n === 1 ? 880 : 587); was = n; }
+      if (!ended && (P.reduce ? s > CARS.length * 2 : t > RUN + 1.2)) { ended = true; Y.done(true); }
+      return;
+    }
     if (P.isRecipient) {
       w = CW; h = CH; if (P.reduce) calm(ME ? ME - 1 : 0, clock); else draw(ME ? ME - 1 : 0, t, clock, !!ME);
       if (!ME) return; if (!P.reduce) hearTrain(t);
@@ -140,11 +148,15 @@
     normalize: function (d) { var n = Math.round(+d.n); return { m: P.text(d.m, MAX.m), f: P.text(d.f, MAX.n), n: n >= 2 && n <= 6 ? n : 3, c: Object.prototype.hasOwnProperty.call(LOOK, d.c) ? d.c : 'dusk' }; },
     pack: function (s) { var o = { m: s.m, n: s.n }; if (s.f) o.f = s.f; if (s.c !== 'dusk') o.c = s.c; return o; },
     missing: function (s) { return s.m ? null : ['words', 'Write what the train carries']; },
-    show: function (s, step) { if (step === null) { nudge = 0; pick(); } else { N = s.n; build(s); P.say('One train, ' + ['', '', 'two', 'three', 'four', 'five', 'six'][N] + ' phones'); $('pick').hidden = $('bar').hidden = true; } }
+    show: shown = function (s, step) { if (trying) Y.stop(); if (step === null) { nudge = 0; pick(); } else { N = s.n; build(s); P.say('One train, ' + ['', '', 'two', 'three', 'four', 'five', 'six'][N] + ' phones'); $('pick').hidden = $('bar').hidden = true; } }
   });
   S = window.PlaySound(P, {"music": [0.15, 17.3, 0.34], "chug": [0.15, 2.15, 0.4]}, ['whistle', 'chug', 'works', 'music']);
+  if (Y) {
+    document.addEventListener('try:start', function () { trying = true; ended = false; was = -1; tooted = burst = false; ME = N = 1; build(P.state); P.say(''); S.hear(); from = performance.now(); });
+    document.addEventListener('try:stop', function () { trying = false; ME = 0; S.level('music', 0, .12); S.level('chug', 0, .1); if (!P.isRecipient) shown(P.state, P.step()); });
+  }
   P.start(); setClock(); frame();
   if (document.fonts) document.fonts.load('800 40px "Bricolage Grotesque"');
   window.__play = { get sounds() { return S.names; } };
-  window.__train = { get T() { return T; }, get RUN() { return RUN; }, get me() { return ME; }, get n() { return N; }, get cars() { return CARS; }, get t() { return (Date.now() / 1000 + drift + nudge) % T - WAIT; }, get drift() { return drift; }, get nudge() { return nudge; }, jump: function (t) { nudge = 0; nudge = (t + WAIT - (Date.now() / 1000 + drift) % T); } };
+  window.__train = { get trying() { return trying; }, get ended() { return ended; }, get T() { return T; }, get RUN() { return RUN; }, get me() { return ME; }, get n() { return N; }, get cars() { return CARS; }, get t() { return (Date.now() / 1000 + drift + nudge) % T - WAIT; }, get drift() { return drift; }, get nudge() { return nudge; }, jump: function (t) { nudge = 0; nudge = (t + WAIT - (Date.now() / 1000 + drift) % T); } };
 })();

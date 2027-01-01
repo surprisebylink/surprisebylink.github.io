@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   var $ = function (i) { return document.getElementById(i); }, SUIT = { red: ['#d3303c', '#a81f2b'], green: ['#2f8a57', '#1f6640'], blue: ['#3b66c9', '#284a9c'] }, NEED = 4;
-  var P, D, g, tugs = 0, pull = 0, pv = 0, len = 0, down = null, out = 0, stage = 'stuck', kick = 0, byKey = false, timers = [], blink = 0, spent = false, shiver = 0, fallen = 0;
+  var P, D, g, tugs = 0, pull = 0, pv = 0, len = 0, down = null, out = 0, stage = 'stuck', kick = 0, byKey = false, timers = [], blink = 0, spent = false, shiver = 0, fallen = 0, Y = window.SurpriseTry, trying = false, shown;
   var LINES = ['Something moved. Maybe the chimney.', 'Careful, those are new boots.', 'Almost. One more.'];
   /* Pictures. The room and the legs come first; the man is fetched while they pull. */
   var pic = {}, puffs = [], embers = [], tall = true, low = 0, hole = null, TINY = { tall: 'data:image/webp;base64,UklGRhQBAABXRUJQVlA4IAgBAABQBgCdASoSACUAPtFiqlAoJSOipWmZABoJYgC1F+YgQAtU3osV12zH36qRvRvobXkb7+/dqrssG8XQoAD+9E7/O0pcvZQlllTDFIMAc6+HYIfktrxWI42G2ulKoaYJSJFRBwAeL0RGfUWJqDLdpTBZ05D7Ia9zKFtWX/kPtvNtjvdiVVscPWFet1vy2DcVQAY7SXeoCyjrpyorNTi7/TU2ir8J+oeo6idEIgQL+idQR8HbXIdeFKV/PXaJOfxN+jwUha7OJJCwSvBsqmqgQRjGYdBc/cgyY3nZubMvfxGgKDo7CI9o8oPQGtB8HlLUQ/MQmeMJqvOnKqZlS7glgJXyTxh+VxG8QAA=', wide: 'data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAwBACdASoSAAsAPtFUo0uoJKMhsAgBABoJaACdMoADQycY2rRERzbehgAA/vGjCK8LVcm7Ib2gyM/mZ9pq2Zk2jTZVA/pPtmQVopZ7GFoQ4/iS+F0VfF4REty0TZmKJyFS8F0SGPwAAA==' };
@@ -18,9 +18,11 @@
   var LOOP = {"music": [0.15, 17.91, 0.3], "fire": [0.15, 8.15, 0.5]}, SOUND = {}, runs = {}, asked = false;
   function hear() {
     var ac = P.audio(); if (!ac || asked) return; asked = true;
-    ['tug', 'giggle', 'crash', 'ho', 'paper', 'fire', 'music'].forEach(function (n) { fetch('sound/' + n + '.mp3').then(function (x) { if (!x.ok) throw 0; return x.arrayBuffer(); }).then(function (b) { return new Promise(function (ok, no) { ac.decodeAudioData(b, ok, no); }); }).then(function (b) { SOUND[n] = b; if (LOOP[n] && P.isRecipient) run(n); }).catch(function () {}); });
+    ['tug', 'giggle', 'crash', 'ho', 'paper', 'fire', 'music'].forEach(function (n) { fetch('sound/' + n + '.mp3').then(function (x) { if (!x.ok) throw 0; return x.arrayBuffer(); }).then(function (b) { return new Promise(function (ok, no) { ac.decodeAudioData(b, ok, no); }); }).then(function (b) { SOUND[n] = b; if (LOOP[n] && (P.isRecipient || trying)) run(n); }).catch(function () {}); });
   }
   function run(n) { var ac = P.audio(); if (!ac || runs[n]) return; var s = ac.createBufferSource(), v = ac.createGain(); s.buffer = SOUND[n]; s.loop = true; s.loopStart = LOOP[n][0]; s.loopEnd = LOOP[n][1]; v.gain.value = 0; s.connect(v); v.connect(ac.destination); s.start(0, LOOP[n][0]); runs[n] = v; v.gain.setTargetAtTime(LOOP[n][2], ac.currentTime, n === 'music' ? 1 : .4); }
+  /* Trying it out has the music and the fire too; both stop with it. */
+  function loops(on) { Object.keys(LOOP).forEach(function (n) { if (on && SOUND[n] && !runs[n]) run(n); else if (runs[n]) { var q = runs[n].gain, t = runs[n].context.currentTime; q.cancelScheduledValues(t); q.setTargetAtTime(on ? LOOP[n][2] : 0, t, on ? .6 : .1); } }); }
   function play(n, vol, rate, wait) { var ac = P.audio(); if (!ac || !SOUND[n]) return false; var s = ac.createBufferSource(), v = ac.createGain(); s.buffer = SOUND[n]; s.playbackRate.value = rate || 1; v.gain.value = vol; s.connect(v); v.connect(ac.destination); s.start(ac.currentTime + (wait || 0)); return true; }
   /* The music steps back while he falls and laughs. */
   function duck(t) { var ac = runs.music && P.audio(); if (!ac) return; var q = runs.music.gain, n = ac.currentTime; q.cancelScheduledValues(n); q.setTargetAtTime(LOOP.music[2] * .3, n, .08); q.setTargetAtTime(LOOP.music[2], n + t, .7); }
@@ -35,7 +37,7 @@
   }
   function land() {
     stage = 'out'; if (!SOUND.crash) { D.note(90, .5, .4, 'sine', 40); D.hiss(.5, .4, 260); } var laughs = play('ho', .7, 1, .75); D.puff(0, -60, 60, ['#14100e', '#2a221e', '#4a3d35'], { v: 340, w: 160, g: 620, r: 1.2, up: 120, life: 1.4 }); smoke(0, -110, 30, { w: 240, v: 190, r: 66, life: 2.5, a: 1 }); smoke(0, -20, 16, { w: 330, v: 120, r: 46, life: 3.1, a: .8, flat: 1 }); sparks(26);
-    P.say(who() + ' brought this for you.'); later(P.reduce ? 0 : 900, function () { if (!play('paper', .4) && !laughs) [523, 659, 784, 1047].forEach(function (f, i) { later(i * 90, function () { D.note(f, .6, .1); }); }); PlayDraw.card(P.state.to && 'Dear ' + P.state.to + ',', P.state.m, P.state.f); place(); if (P.isRecipient) { P.end(true); if (byKey) $('btn-back').focus({ preventScroll: true }); } });
+    P.say(who() + ' brought this for you.'); later(P.reduce ? 0 : 900, function () { if (!play('paper', .4) && !laughs) [523, 659, 784, 1047].forEach(function (f, i) { later(i * 90, function () { D.note(f, .6, .1); }); }); PlayDraw.card(P.state.to && 'Dear ' + P.state.to + ',', P.state.m || 'Your words go here.', P.state.f); place(); if (trying) later(2600, function () { if (trying) Y.done(true); }); if (P.isRecipient) { P.end(true); if (byKey) $('btn-back').focus({ preventScroll: true }); } });
   }
   $('help').addEventListener('click', function (e) { byKey = e.detail === 0; hear(); pv += 600; tug(); });
 
@@ -46,7 +48,8 @@
     normalize: function (d) { return { m: P.text(d.m, 140), to: P.text(d.to, 24), f: P.text(d.f, 24), w: P.text(d.w, 16) || 'Santa', c: Object.prototype.hasOwnProperty.call(SUIT, d.c) ? d.c : 'red' }; },
     pack: function (s) { var o = { m: s.m }; if (s.to) o.to = s.to; if (s.f) o.f = s.f; if (s.w !== 'Santa') o.w = s.w; if (s.c !== 'red') o.c = s.c; return o; },
     missing: function (s) { return s.m ? null : ['letter', 'Write the letter first']; },
-    show: function (s, step) {
+    show: shown = function (s, step) {
+      if (trying && step !== 'try') { Y.stop(); return; }
       timers.forEach(clearTimeout); timers = []; document.body.classList.remove('is-late'); pull = pv = kick = 0; down = null; fallen = 0; puffs = []; if (D) D.bits = []; pick(s.c);
       if (step === 'letter') { stage = 'out'; out = 1; tugs = NEED; P.say(''); PlayDraw.help(''); PlayDraw.card(s.to && 'Dear ' + s.to + ',', s.m || 'Your words go here.', s.f); place(); return; }
       stage = 'stuck'; tugs = 0; out = 0; len = 0; PlayDraw.card('', ''); P.say(who() + ' is stuck in your chimney.'); PlayDraw.help('Pull the boots'); later(2200, function () { if (!tugs && stage === 'stuck') P.say(who() + ' is stuck in your chimney. Pull the boots.'); });
@@ -144,11 +147,16 @@
     for (i = 0; i < 16; i++) { var f = (i % 4 + .5) / 4, X = -192 + (Math.floor(i / 4) + f) * 96, Y = -352 + 88 * f * (1 - f) + 6; g.globalAlpha = P.reduce ? 1 : .55 + .45 * Math.sin(t * 2.4 + i * 1.7); g.fillStyle = ['#ffd23f', '#ff7a6b', '#7fe0c0', '#9cc4ff'][i % 4]; D.ell(X, Y, 6, 8); } g.globalAlpha = 1;
     [-150, 150].forEach(function (x, i) { g.save(); g.translate(x, -318); g.rotate(P.reduce ? 0 : Math.sin(t * 1.6 + i) * .04); g.fillStyle = i ? '#3b66c9' : '#d3303c'; D.rr(-17, 0, 34, 62, 6); D.rr(-17, 44, 52, 28, 13); g.fillStyle = '#f7f3ee'; D.rr(-21, -4, 42, 19, 6); g.restore(); });
   }
+  /* Trying it out: the whole thing, with their own letter. */
+  if (Y) {
+    document.addEventListener('try:start', function () { trying = true; hear(); loops(true); shown(P.state, 'try'); });
+    document.addEventListener('try:stop', function () { trying = false; loops(false); shown(P.state, P.step()); });
+  }
   P.start(); if (document.fonts) document.fonts.ready.then(place); D.loop(function (dt, t) {
     if (stage === 'out') out = Math.min(1, out + dt * 1.05); fit(); shiver = Math.max(0, shiver - dt * 2); kick = Math.max(0, kick - dt * 1.6); if (blink > 0) blink -= dt; else if (Math.random() < dt * .35) blink = .14;
     len += (tugs * 10 - len) * Math.min(1, dt * 9); if (!down || spent) { pv += (-pull * 260 - pv * 15) * dt; pull += pv * dt; } if (stage === 'fall') fallen += dt * (120 + fallen * 5);
     var r = tall ? 'room-tall' : 'room-wide'; need(r); var flat = !ok(r) && late(r), here = flat || ok(r); if (flat) flatRoom(t); else room(t);
     if (stage !== 'out' && here) { if (!flat) shade('shade-legs', 1 - fallen / 60); if (fallen < 260) legs(t); } if (flat) flatFront(t); drawSparks(dt, t); if (stage === 'out' && here) { if (!flat) shade('shade-santa', P.reduce ? 1 : (out - .2) * 4); santa(t); } drawSmoke(dt); D.drawBits(dt); if (!flat) air(t);
   });
-  window.__play = { get sounds() { return Object.keys(SOUND).sort().join(); }, get stage() { return stage; }, get tugs() { return tugs; }, get spot() { return [D.X + 34 * D.S, D.Y + (foot() - 10) * D.S, D.S]; } };
+  window.__play = { get trying() { return trying; }, get sounds() { return Object.keys(SOUND).sort().join(); }, get stage() { return stage; }, get tugs() { return tugs; }, get spot() { return [D.X + 34 * D.S, D.Y + (foot() - 10) * D.S, D.S]; } };
 })();

@@ -46,6 +46,7 @@
   var state = normalize({});
   var isRecipient = false;
   var guess = null;
+  var Y = window.SurpriseTry, trying = false;   // "Try it first": an example with an answer picked at random, never theirs
   var winner = 0;
   var M = window.Motion;
   var run = M.sequence();
@@ -217,6 +218,7 @@
       $('g-big').focus({ preventScroll: true });
       if (air) { air.setColors(AIR[res.tone]); air.rise(from[0], from[1]); }
       confetti(card, CONFETTI[res.tone]);
+      if (trying) later(function () { if (trying) Y.done(true); }, reduceMotion ? 300 : 1900);
     });
   }
 
@@ -349,6 +351,17 @@
     }
 
     $('btn-reset').addEventListener('click', resetCard);
+  }
+
+  if (Y) {
+    document.addEventListener('try:start', function () {
+      trying = true;
+      state = normalize({ r: Math.random() < .5 ? 1 : 2, m: METHODS.indexOf(state.m) });
+      render();
+      resetCard();
+    });
+    document.addEventListener('try:stop', function () { trying = false; if (!isRecipient) updateMaker(); });
+    document.addEventListener('fill:step', function () { if (trying) Y.stop(); });
   }
 
   /* ---------- which view? ---------- */

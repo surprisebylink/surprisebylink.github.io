@@ -5,7 +5,7 @@
    The words come from the link after "#p=". Nothing is uploaded. */
 (function () {
   'use strict';
-  var $ = function (i) { return document.getElementById(i); }, BOX = [150, 130], P, D, g, S = null, layer = 0, slips = [], mode = 'ready', left = 0, torn = [0, 0, 0], dir = [1, 1, 1], grab = null, byKey = false, beat = 0, idx = 0, timers = [], pop = 0, lid = 0, lastTear = 0;
+  var $ = function (i) { return document.getElementById(i); }, BOX = [150, 130], P, D, g, S = null, layer = 0, slips = [], mode = 'ready', left = 0, torn = [0, 0, 0], dir = [1, 1, 1], grab = null, byKey = false, beat = 0, idx = 0, timers = [], pop = 0, lid = 0, lastTear = 0, Y = window.SurpriseTry, trying = false, shown;
   var PAPER = [['#d3303c', '#fff1e0', 'stripe'], ['#1f7a57', '#ffd98a', 'dot'], ['#3557c4', '#ffffff', 'star'], ['#f0b429', '#b3202c', 'check'], ['#8b3fa8', '#ffd1ec', 'dot']];
   var E = 659, F = 698, G = 784, C = 523, DD = 587, TUNE = [[E, 1], [E, 1], [E, 2], [E, 1], [E, 1], [E, 2], [E, 1], [G, 1], [C, 1.5], [DD, .5], [E, 4], [F, 1], [F, 1], [F, 1.5], [F, .5], [F, 1], [E, 1], [E, 1], [E, .5], [E, .5], [E, 1], [DD, 1], [DD, 1], [E, 1], [DD, 2], [G, 2], [E, 1], [E, 1], [E, 2], [E, 1], [E, 1], [E, 2], [E, 1], [G, 1], [C, 1.5], [DD, .5], [E, 4], [F, 1], [F, 1], [F, 1.5], [F, .5], [F, 1], [E, 1], [E, 1], [E, .5], [E, .5], [G, 1], [G, 1], [F, 1], [DD, 1], [C, 4]];
   /* Pictures. The table and the first two layers come first, the rest while the music plays. */
@@ -16,14 +16,14 @@
   function fetchLayer(i) { var m = i % 5; if (i <= slips.length) ['wrap_' + m, 'bow_' + m, 'scrap_' + m].forEach(function (n) { get(n); }); else ['boxopen', 'lid'].forEach(function (n) { get(n); }); }
   function pick() { if (TINY.tall) { get('tiny-tall', TINY.tall); get('tiny-wide', TINY.wide); } ['shade', 'roll', 'notes'].forEach(function (n) { get(n); }); fetchLayer(layer); fetchLayer(layer + 1); }
   function later(ms, f) { timers.push(setTimeout(f, ms)); }
-  function music() { mode = 'music'; left = 4.5 + Math.random() * 5; beat = 0; fetchLayer(layer); fetchLayer(layer + 1); PlayDraw.card('', ''); PlayDraw.help(''); P.end(false); S.level('music', 1, .02); P.say('Pass it on!'); document.body.classList.add('is-late'); }
-  function stop() { mode = 'tear'; torn = [0, 0, 0]; S.level('music', 0, .012); if (!S.play('scratch', .7)) D.note(180, .3, .2, 'square', 70); P.say('Stop! Whoever has it, tear the paper.'); PlayDraw.help('Tear it for me', !P.reduce && !byKey); if (byKey) $('help').focus({ preventScroll: true }); }
+  function music() { mode = 'music'; left = trying ? 2.4 : 4.5 + Math.random() * 5; beat = 0; fetchLayer(layer); fetchLayer(layer + 1); PlayDraw.card('', ''); PlayDraw.help(''); P.end(false); S.level('music', 1, .02); P.say('Pass it on!'); document.body.classList.add('is-late'); }
+  function stop() { mode = 'tear'; torn = [0, 0, 0]; S.level('music', 0, .012); if (!S.play('scratch', .7)) D.note(180, .3, .2, 'square', 70); P.say('Stop! Whoever has it, tear the paper.'); PlayDraw.help('Tear it for me', !P.reduce && !byKey && !trying); if (byKey) $('help').focus({ preventScroll: true }); }
   function size(i) { return [BOX[0] - i * 11, BOX[1] - i * 9]; }
   function rip(b) { if (torn[b] >= 1) return; torn[b] = 1; var s = size(layer), c = PAPER[layer % PAPER.length]; toss(b, layer); D.puff(0, -20 - s[1] * 2 + (b + .5) * s[1] * 2 / 3, 16, [c[0], '#f1e8da', c[1]], { v: 260, w: s[0] * 1.6, g: 620, up: 130, r: 3.4, sq: true, life: 1.1 }); if (!S.play(b % 2 ? 'rip2' : 'rip1', .75, .94 + b * .06)) D.hiss(.32, .5, 1800); if (torn.every(function (v) { return v >= 1; })) opened(); }
   function opened() {
     var was = layer; layer++; torn = [0, 0, 0]; grab = null; PlayDraw.help(''); pop = 1; fetchLayer(layer + 1);
     if (was < slips.length) { mode = 'slip'; P.say(''); later(P.reduce ? 0 : 450, function () { PlayDraw.card('Your turn', slips[was]); place(); PlayDraw.help(was === slips.length - 1 ? 'Done. Last layer!' : 'Done. Music!'); if (byKey) $('help').focus({ preventScroll: true }); }); return; }
-    mode = 'open'; P.say('It is for all of you.'); later(P.reduce ? 0 : 500, function () { if (!S.play('tada', .8)) [523, 659, 784, 1047, 1319].forEach(function (f, i) { later(i * 90, function () { D.note(f, .7, .1); }); }); burst(); PlayDraw.card('', P.state.m, P.state.f); place(); if (P.isRecipient) { P.end(true); if (byKey) $('btn-back').focus({ preventScroll: true }); } });
+    mode = 'open'; P.say('It is for all of you.'); later(P.reduce ? 0 : 500, function () { if (!S.play('tada', .8)) [523, 659, 784, 1047, 1319].forEach(function (f, i) { later(i * 90, function () { D.note(f, .7, .1); }); }); burst(); PlayDraw.card('', P.state.m || 'Your words go here.', P.state.f); place(); if (trying) later(2600, function () { if (trying) Y.done(true); }); if (P.isRecipient) { P.end(true); if (byKey) $('btn-back').focus({ preventScroll: true }); } });
   }
   $('help').addEventListener('click', function (e) { byKey = e.detail === 0; S.hear(); if (mode === 'ready' || mode === 'slip') music(); else if (mode === 'tear') [0, 1, 2].forEach(function (b) { later(P.reduce ? 0 : b * 170, function () { if (mode === 'tear') rip(b); }); }); });
 
@@ -34,8 +34,9 @@
     normalize: function (d) { return { m: P.text(d.m, 140), f: P.text(d.f, 24), l: (Array.isArray(d.l) ? d.l : []).slice(0, 4).map(function (x) { return P.text(x, 70); }).filter(Boolean) }; },
     pack: function (s) { var o = { m: s.m, l: s.l }; if (s.f) o.f = s.f; return o; },
     missing: function (s) { return !s.m ? ['inside', 'Write what is in the middle'] : !s.l.length ? ['layers', 'Write at least one slip'] : null; },
-    show: function (s, step) {
-      timers.forEach(clearTimeout); timers = []; if (D) D.bits = []; if (S) S.level('music', 0, .1); slips = s.l; scraps = []; glow = []; document.body.classList.remove('is-late'); torn = [0, 0, 0]; grab = null;
+    show: shown = function (s, step) {
+      if (trying && step !== 'try') { Y.stop(); return; }
+      timers.forEach(clearTimeout); timers = []; if (D) D.bits = []; if (S) S.level('music', 0, .1); slips = trying ? [s.l[0] || 'Do your best reindeer.'] : s.l; scraps = []; glow = []; document.body.classList.remove('is-late'); torn = [0, 0, 0]; grab = null;
       if (step === 'inside') { layer = slips.length + 1; mode = 'open'; lid = 1; P.say(''); PlayDraw.help(''); PlayDraw.card('', s.m || 'Your words go here.', s.f); place(); pick(); return; }
       if (step === 'layers') { var a = /^f-l(\d)$/.exec(document.activeElement ? document.activeElement.id : ''), v = a && P.text(document.activeElement.value, 70); layer = v ? Math.max(0, slips.indexOf(v)) + 1 : 0; mode = 'slip'; lid = 0; P.say(v ? '' : (slips.length + 1) + ' layers of paper'); PlayDraw.help(''); PlayDraw.card(v ? 'Your turn' : '', v || ''); place(); pick(); return; }
       layer = 0; mode = 'ready'; lid = 0; pick(); PlayDraw.card('', ''); P.say(step ? 'Try it. Start the music.' : 'Pass the parcel. Sit in a circle, one phone.'); PlayDraw.help('Start the music');
@@ -144,10 +145,15 @@
   /* The paper that is still on: each of three bands, shorter where it has been torn, with a ragged edge. */
   function flatRest(i) { var s = size(i), h = s[1] * 2 / 3; g.beginPath(); torn.forEach(function (v, b) { if (v >= 1) return; var y = -20 - s[1] * 2 + b * h, x0 = -s[0], x1 = s[0], cut = v * s[0] * 2; if (v && dir[b] > 0) x0 += cut; if (v && dir[b] < 0) x1 -= cut; g.moveTo(x0, y); g.lineTo(x1, y); for (var k = 0; k <= 6; k++) g.lineTo(x1 - (v && dir[b] < 0 && k % 2 ? 9 : 0), y + h * k / 6); for (k = 6; k >= 0; k--) g.lineTo(x0 + (v && dir[b] > 0 && k % 2 ? 9 : 0), y + h * k / 6); g.closePath(); }); g.clip(); }
   function flatPlain(o) { var s = size(slips.length + 1), y = -20 - s[1] * 1.7; if (o > .02) { g.fillStyle = '#5d3a1c'; g.fillRect(-s[0] + 6, y - 14, s[0] * 2 - 12, 40); g.globalAlpha = o * .8; var l = g.createLinearGradient(0, y - 190, 0, y); l.addColorStop(0, 'rgba(255,232,150,0)'); l.addColorStop(1, 'rgba(255,232,150,.9)'); g.fillStyle = l; D.poly([[-s[0] + 6, y], [s[0] - 6, y], [s[0] + 60, y - 190], [-s[0] - 60, y - 190]]); g.globalAlpha = 1; } g.fillStyle = '#d9a15f'; g.fillRect(-s[0], y, s[0] * 2, -20 - y); g.fillStyle = '#efc98f'; g.fillRect(-14, y, 28, 60); g.save(); g.translate(-s[0] - 6, y); g.rotate(-o * 1.9); g.fillStyle = '#c58b49'; g.fillRect(0, -26, s[0] * 2 + 12, 28); g.restore(); }
+  /* Trying it out: two layers instead of five, and the music stops sooner. */
+  if (Y) {
+    document.addEventListener('try:start', function () { trying = true; S.hear(); shown(P.state, 'try'); });
+    document.addEventListener('try:stop', function () { trying = false; shown(P.state, P.step()); });
+  }
   P.start(); if (document.fonts) document.fonts.ready.then(place); D.loop(function (dt, t) {
-    fit(dt);
+    fit(dt); if (trying && mode === 'music') S.level('music', 1, .02); // the first time, the tune may arrive after the button
     if (mode === 'music') { left -= dt; beat -= dt; if (beat <= 0 && !S.has('music')) { var n = TUNE[idx++ % TUNE.length]; beat += n[1] * .23; D.note(n[0], Math.min(.5, n[1] * .24), .13); if (n[1] >= 1) D.note(n[0] / 2, .16, .05, 'sine'); } if (left <= 0) stop(); }
     draw(dt, t);
   });
-  window.__play = { get sounds() { return S.names; }, get mode() { return mode; }, get layer() { return layer; }, hurry: function () { left = Math.min(left, .05); }, get spot() { var s = size(layer); return [D.X, D.Y - 20 * D.S, D.S, s[0], s[1]]; } };
+  window.__play = { get trying() { return trying; }, get sounds() { return S.names; }, get mode() { return mode; }, get layer() { return layer; }, hurry: function () { left = Math.min(left, .05); }, get spot() { var s = size(layer); return [D.X, D.Y - 20 * D.S, D.S, s[0], s[1]]; } };
 })();

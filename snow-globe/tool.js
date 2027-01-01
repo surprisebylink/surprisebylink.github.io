@@ -2,8 +2,8 @@
    The words come from the link after "#g=". Nothing is uploaded. */
 (function () {
   'use strict';
-  var PLATE = -80.5, $ = function (i) { return document.getElementById(i); }, MAX = 26, P, D, g, R = 150, CY = -286.5, N = 1900, BASE = { red: '#8f1420', green: '#0f4a35', gold: '#b9862b' }, PIC = {}, IMG = [400, 533.3], FOOT = 524.4, BG = [1600, 1107.7], dust = [];
-  var lines = ['MERRY CHRISTMAS'], turn = 0, phase = 'rest', since = 0, energy = 0, flakes = [], pts = [], font = null, off = [0, 0], want = [0, 0], vel = [0, 0], hold = null, byKey = false, auto = 0, timers = [];
+  var PLATE = -80.5, $ = function (i) { return document.getElementById(i); }, MAX = 26, P, D, g, R = 150, CY = -286.5, N = 1900, BASE = { red: '#8f1420', green: '#0f4a35', gold: '#b9862b' }, PIC = {}, IMG = [400, 533.3], FOOT = 524.4, BG = [1600, 1107.7], dust = [], shown;
+  var lines = ['MERRY CHRISTMAS'], Y = window.SurpriseTry, trying = false, turn = 0, phase = 'rest', since = 0, energy = 0, flakes = [], pts = [], font = null, off = [0, 0], want = [0, 0], vel = [0, 0], hold = null, byKey = false, auto = 0, timers = [];
   for (var i = 0; i < N; i++) flakes.push({ x: 0, y: 0, vx: 0, vy: 0, r: 1 + Math.random() * 1.4, d: Math.random(), t: 0 });
 
   /* Where every loose piece stands: place in the picture, place in the globe, and the point it stands on. Written by the packing script. */
@@ -18,9 +18,11 @@
   var LOOP = {"music": [0.15, 19.1, 0.34], "train": [0.15, 5.15, 0.22]}, SOUND = {}, runs = {}, asked = false;
   function hear() {
     var ac = P.audio(); if (!ac || asked) return; asked = true;
-    ['shake', 'words', 'train', 'bells', 'hat', 'whistle', 'music'].forEach(function (n) { fetch('sound/' + n + '.mp3').then(function (x) { if (!x.ok) throw 0; return x.arrayBuffer(); }).then(function (b) { return new Promise(function (ok, no) { ac.decodeAudioData(b, ok, no); }); }).then(function (b) { SOUND[n] = b; if (LOOP[n] && P.isRecipient) run(n); }).catch(function () {}); });
+    ['shake', 'words', 'train', 'bells', 'hat', 'whistle', 'music'].forEach(function (n) { fetch('sound/' + n + '.mp3').then(function (x) { if (!x.ok) throw 0; return x.arrayBuffer(); }).then(function (b) { return new Promise(function (ok, no) { ac.decodeAudioData(b, ok, no); }); }).then(function (b) { SOUND[n] = b; if (LOOP[n] && (P.isRecipient || trying)) run(n); }).catch(function () {}); });
   }
   function run(n) { var ac = P.audio() || null; if (!ac || runs[n]) return; var s = ac.createBufferSource(), v = ac.createGain(); s.buffer = SOUND[n]; s.loop = true; s.loopStart = LOOP[n][0]; s.loopEnd = LOOP[n][1]; v.gain.value = 0; s.connect(v); v.connect(ac.destination); s.start(0, LOOP[n][0]); runs[n] = { s: s, v: v }; if (n === 'music') v.gain.setTargetAtTime(LOOP[n][2], ac.currentTime, 1.200); }
+  /* Trying it out has the music and the train too; both stop with it. */
+  function loops(on) { Object.keys(LOOP).forEach(function (n) { if (on && SOUND[n] && !runs[n]) run(n); else if (runs[n] && (n === 'music' || !on)) { var q = runs[n].v.gain, t = runs[n].v.context.currentTime; q.cancelScheduledValues(t); q.setTargetAtTime(on ? LOOP[n][2] : 0, t, on ? .6 : .1); } }); }
   function play(n, vol, rate, wait) { var ac = P.audio(); if (!ac || !SOUND[n]) return false; var s = ac.createBufferSource(), v = ac.createGain(); s.buffer = SOUND[n]; s.playbackRate.value = rate || 1; v.gain.value = vol; s.connect(v); v.connect(ac.destination); s.start(ac.currentTime + (wait || 0)); return true; }
   document.addEventListener('visibilitychange', function () { if (!asked || P.quiet) return; var ac = P.audio(); if (ac) { if (document.hidden) ac.suspend(); else ac.resume(); } });
 
@@ -48,7 +50,8 @@
   function shaken() { if (phase === 'read' && turn < count() - 1) turn++; else if (phase === 'read') turn = 0; shape(lines[turn]); P.say(''); PlayDraw.help(''); P.end(false); document.body.classList.add('is-late'); loose(240); kick(); energy = 0; }
   function kick() { play('shake', .6, .95 + Math.random() * .1); play('bells', .32, 1, .15); play('hat', .3, 1, .12); man.v = -70; man.hv = -150; man.spin = Math.random() < .5 ? -1 : 1; train.hv = -46; }
   function read() {
-    phase = 'read'; since = 0; energy = 0; $('plain').textContent = lines[turn]; if (play('words', .5)) { if (turn === count() - 1 && P.isRecipient) play('whistle', .3, 1, .9); } else [659, 784, 988].forEach(function (f, i) { later(i * 110, function () { D.note(f, 1.4, .07, 'sine'); }); });
+    phase = 'read'; since = 0; energy = 0; $('plain').textContent = lines[turn]; if (play('words', .5)) { if (turn === count() - 1 && (P.isRecipient || trying)) play('whistle', .3, 1, .9); } else [659, 784, 988].forEach(function (f, i) { later(i * 110, function () { D.note(f, 1.4, .07, 'sine'); }); });
+    if (trying) { later(P.reduce ? 900 : 2200, function () { if (trying) Y.done(true); }); return; }
     if (!P.isRecipient) { P.say(''); return; }
     if (turn < count() - 1) { P.say(turn ? 'One more shake.' : 'There is more. Shake it again.'); PlayDraw.help('Shake again'); if (byKey) $('help').focus({ preventScroll: true }); }
     else { P.say(P.state.f ? 'From ' + P.state.f : ''); P.end(true); if (byKey) $('btn-back').focus({ preventScroll: true }); }
@@ -63,10 +66,11 @@
     normalize: function (d) { return { m: P.text(d.m, MAX), m2: P.text(d.m2, MAX), m3: P.text(d.m3, MAX), to: P.text(d.to, 20), f: P.text(d.f, 24), c: Object.prototype.hasOwnProperty.call(BASE, d.c) ? d.c : 'red' }; },
     pack: function (s) { var o = { m: s.m }; ['m2', 'm3', 'to', 'f'].forEach(function (k) { if (s[k]) o[k] = s[k]; }); if (s.c !== 'red') o.c = s.c; return o; },
     missing: function (s) { return s.m ? null : ['words', 'Write what the snow says first']; },
-    show: function (s, step) {
-      timers.forEach(clearTimeout); timers = []; lines = [s.m || 'Your words', s.m2, s.m3].filter(Boolean); energy = 0; auto = 0; document.body.classList.remove('is-late');
+    show: shown = function (s, step) {
+      if (trying && step !== 'try') { Y.stop(); return; }
+      timers.forEach(clearTimeout); timers = []; lines = [s.m || 'Your words', s.m2, s.m3].filter(Boolean).slice(0, trying ? 1 : 3); energy = 0; auto = 0; document.body.classList.remove('is-late');
       if (step === 'words') { var a = document.activeElement && document.activeElement.id, k = a === 'f-m2' && s.m2 ? s.m2 : a === 'f-m3' && s.m3 ? s.m3 : lines[0]; turn = lines.indexOf(k); shape(k); phase = 'read'; flakes.forEach(function (f) { f.x = f.t[0]; f.y = f.t[1]; }); P.say(''); PlayDraw.help(''); $('plain').textContent = k; return; }
-      turn = 0; phase = 'rest'; flakes.forEach(lie); $('plain').textContent = ''; P.say(step ? 'Try it. Shake the globe.' : 'Shake it.'); PlayDraw.help('Shake it', !P.reduce); if (step === null || step === undefined) later(3000, tip);
+      turn = 0; phase = 'rest'; flakes.forEach(lie); $('plain').textContent = ''; P.say(step ? 'Try it. Shake the globe.' : 'Shake it.'); PlayDraw.help('Shake it', !P.reduce); if (step === null || step === undefined || trying) later(3000, tip);
     }
   });
   D = window.PlayDraw(P, $('art')); g = D.g;
@@ -74,9 +78,9 @@
   $('art').addEventListener('pointerdown', function (e) { var p = D.at(e); if (Math.hypot(p[0] - off[0], p[1] - CY - off[1]) > R + 50 && !(Math.abs(p[0]) < 165 && p[1] > -120 && p[1] < 12)) return; hear(); byKey = false; hold = [p[0] - want[0], p[1] - want[1], e.pointerId]; $('art').setPointerCapture(e.pointerId); });
   $('art').addEventListener('pointermove', function (e) { if (!hold) return; var p = D.at(e), q = hold.last || p; energy += Math.min(40, Math.hypot(p[0] - q[0], p[1] - q[1])) * .35; hold.last = p; want = [Math.max(-70, Math.min(70, p[0] - hold[0])), Math.max(-60, Math.min(60, p[1] - hold[1]))]; });
   ['pointerup', 'pointercancel'].forEach(function (n) { $('art').addEventListener(n, function () { if (hold) later(500, tip); hold = null; want = [0, 0]; }); });
-  function tip() { if (phase === 'rest' && P.step() !== 'words') { PlayDraw.help('Shake it'); if (P.isRecipient) P.say('Drag it back and forth, or tap the button.'); } }
+  function tip() { if (phase === 'rest' && (trying || P.step() !== 'words')) { PlayDraw.help('Shake it'); if (P.isRecipient || trying) P.say('Drag it back and forth, or tap the button.'); } }
   /* Phones that share their motion without asking can simply be shaken. */
-  if (window.DeviceMotionEvent && !DeviceMotionEvent.requestPermission) window.addEventListener('devicemotion', function (e) { var a = e.acceleration; if (!a || a.x === null || !P.isRecipient) return; var f = Math.abs(a.x) + Math.abs(a.y); if (f > 14) { want = [Math.max(-50, Math.min(50, -a.x * 4)), Math.max(-40, Math.min(40, a.y * 4))]; energy += f * 1.6; clearTimeout(want.t); setTimeout(function () { if (!hold) want = [0, 0]; }, 90); } });
+  if (window.DeviceMotionEvent && !DeviceMotionEvent.requestPermission) window.addEventListener('devicemotion', function (e) { var a = e.acceleration; if (!a || a.x === null || !P.isRecipient && !trying) return; var f = Math.abs(a.x) + Math.abs(a.y); if (f > 14) { want = [Math.max(-50, Math.min(50, -a.x * 4)), Math.max(-40, Math.min(40, a.y * 4))]; energy += f * 1.6; clearTimeout(want.t); setTimeout(function () { if (!hold) want = [0, 0]; }, 90); } });
 
   /* Trees bend and spring back, the snowman hops and loses his hat for a moment, the train hurries, the chimney smokes. */
   function alive(dt, dx, sp) {
@@ -85,7 +89,7 @@
     man.v += 420 * dt; man.y += man.v * dt; if (man.y > 0) { man.y = 0; man.v = phase === 'loose' && sp > 1 ? -45 : 0; }
     man.hv += 330 * dt; man.hat += man.hv * dt; if (man.hat > 0) { man.hat = 0; man.hv = 0; }
     if (phase !== 'loose' && clock > man.next) { man.next = clock + 5 + Math.random() * 3; man.hv = -62; man.spin = .5; if (asked) play('hat', .12, 1.100); lean.man.v += .9; } // now and then he lifts his hat
-    if (runs.train && !P.quiet) { var ac = P.audio(); if (ac) { runs.train.v.gain.setTargetAtTime(LOOP.train[2] * (.55 + train.v * .35), ac.currentTime, .15); runs.train.s.playbackRate.setTargetAtTime(.86 + train.v * .24, ac.currentTime, .15); } }
+    if (runs.train && !P.quiet && (P.isRecipient || trying)) { var ac = P.audio(); if (ac) { runs.train.v.gain.setTargetAtTime(LOOP.train[2] * (.55 + train.v * .35), ac.currentTime, .15); runs.train.s.playbackRate.setTargetAtTime(.86 + train.v * .24, ac.currentTime, .15); } }
     puffIn -= dt; if (puffIn < 0 && ART.rail) { puffIn = .26; puffs.push({ x: 46, y: -24, vx: 3 + Math.random() * 4, vy: -15, a: 0, l: 3.400, r: 5 }); var e = car(0); puffs.push({ x: e[0] + 5 * Math.cos(train.a + 1.570), y: e[1] - CY - 15 + train.hop, vx: 0, vy: -9, a: 0, l: 1.100 + train.v * .2, r: 2.200 }); }
     puffs = puffs.filter(function (p) { p.a += dt; p.vx -= dx * 3; p.x += (p.vx + Math.sin(p.a * 2 + p.y * .1) * 3) * dt; p.y += p.vy * dt; p.vy *= 1 - dt * .4; return p.a < p.l; });
   }
@@ -109,7 +113,7 @@
     var o0 = off[0], o1 = off[1]; for (var i = 0; i < 2; i++) { vel[i] += ((want[i] - off[i]) * 420 - vel[i] * 24) * dt; off[i] += vel[i] * dt; }
     var dx = off[0] - o0, dy = off[1] - o1, sp = Math.abs(dx) + Math.abs(dy);
     if (!P.reduce) alive(dt, dx, sp);
-    if ((phase === 'rest' || phase === 'read') && !P.reduce) { energy = Math.max(0, energy + sp - dt * 22); if (phase === 'read' && since < .7) energy = 0; /* the end of one shake is not the start of the next */ if (energy > 70 && P.step() !== 'words') { shaken(); } }
+    if ((phase === 'rest' || phase === 'read') && !P.reduce) { energy = Math.max(0, energy + sp - dt * 22); if (phase === 'read' && since < .7) energy = 0; /* the end of one shake is not the start of the next */ if (energy > 70 && (trying || P.step() !== 'words')) { shaken(); } }
     if (phase === 'loose' && since > 1.1 && sp < 2.5) { phase = 'form'; since = 0; }
     if (phase === 'form' && since > 2.3) read();
     flakes.forEach(function (f) {
@@ -134,7 +138,7 @@
     puffs.forEach(function (p) { var k = p.a / p.l, z = p.r + k * p.r * 3; g.globalAlpha = Math.min(1, p.a * 5) * (1 - k); g.drawImage(PUFF, p.x - z, p.y - z, z * 2, z * 2); }); g.globalAlpha = 1;
     if (!P.reduce) wind.forEach(function (w) { var y = ((w[1] + clock * .045 * w[2]) % 1) * 232 - 138, x = w[0] * 128 + Math.sin(clock * .7 + w[3]) * 9, z = w[2] * 1.500; if (y > floor(x, w[1])) return; g.globalAlpha = .8; g.drawImage(FLAKE, x - z, y - z, z * 2, z * 2); }); g.globalAlpha = 1;
     /* Once the words are down, the real letters fade in under the snow so they are easy to read. */
-    var a = phase === 'read' ? Math.min(1, since * 1.5 + (P.step() === 'words' ? 1 : 0)) : 0;
+    var a = phase === 'read' ? Math.min(1, since * 1.5 + (P.step() === 'words' && !trying ? 1 : 0)) : 0;
     if (a) { var dim = g.createRadialGradient(0, -44, 10, 0, -44, R); dim.addColorStop(0, 'rgba(6,18,44,' + .62 * a + ')'); dim.addColorStop(.75, 'rgba(6,18,44,' + .3 * a + ')'); dim.addColorStop(1, 'rgba(6,18,44,0)'); g.fillStyle = dim; g.fillRect(-R, -R, R * 2, R * 1.5); }
     if (a && words) { g.globalAlpha = a; g.drawImage(words, -150, -44 - 112.500, 300, 225); g.globalAlpha = 1; }
     /* Near flakes are bigger and softer, far ones small; those by the windows catch the warm light. */
@@ -143,6 +147,11 @@
     if (shine) { g.globalCompositeOperation = 'screen'; g.globalAlpha = .75; g.drawImage(shine, -200, -FOOT, IMG[0], IMG[1]); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; }
     g.restore();
   }
-  P.start(); if (document.fonts) document.fonts.load('800 40px "Bricolage Grotesque"').then(function () { shape(lines[turn]); }); var was = 0; D.loop(function (dt, t) { D.fit(345, 448, P.isRecipient ? 104 : 44); var gap = Math.min(.2, t - was || 0); was = t; do { move(Math.min(.033, gap)); gap -= .033; } while (gap > .004); draw(t); }); // slow screens catch up in small steps
-  window.__play = { get phase() { return phase; }, get turn() { return turn; }, get train() { return train.a; }, get sounds() { return Object.keys(SOUND).sort().join(); }, get spot() { return [D.X + off[0] * D.S, D.Y + (CY + off[1]) * D.S, D.S]; } };
+  /* Trying it out: their first line, one shake. */
+  if (Y) {
+    document.addEventListener('try:start', function () { trying = true; hear(); loops(true); shown(P.state, 'try'); });
+    document.addEventListener('try:stop', function () { trying = false; hold = null; want = [0, 0]; loops(false); shown(P.state, P.step()); });
+  }
+  P.start(); if (document.fonts) document.fonts.load('800 40px "Bricolage Grotesque"').then(function () { shape(lines[turn]); }); var was = 0; D.loop(function (dt, t) { D.fit(345, 448, P.isRecipient ? 104 : trying ? 124 : 44); var gap = Math.min(.2, t - was || 0); was = t; do { move(Math.min(.033, gap)); gap -= .033; } while (gap > .004); draw(t); }); // slow screens catch up in small steps
+  window.__play = { get trying() { return trying; }, get phase() { return phase; }, get turn() { return turn; }, get train() { return train.a; }, get sounds() { return Object.keys(SOUND).sort().join(); }, get spot() { return [D.X + off[0] * D.S, D.Y + (CY + off[1]) * D.S, D.S]; } };
 })();

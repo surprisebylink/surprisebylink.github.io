@@ -29,8 +29,9 @@
 <link rel="stylesheet" href="../assets/site.css?v=3">
 <link rel="stylesheet" href="../assets/trail/trail-page.css">
 <link rel="stylesheet" href="../assets/studio.css?v=3">
-<link rel="stylesheet" href="../assets/trail/look.css">
+<link rel="stylesheet" href="../assets/trail/look.css?v=2">
 <link rel="stylesheet" href="../assets/fill.css">
+<link rel="stylesheet" href="../assets/try.css?v=2">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -157,7 +158,7 @@
 <script src="../assets/stats.js" defer></script>
 <script src="../assets/lang.js" defer></script>
 </head>
-<body class="studio has-fill wide p-song" data-tune="birthday" data-scenes="cake snow sea sky" data-scene="cake" data-color="3" data-draw="MIA" data-note="Happy birthday!" data-title="Someone sent you a birthday ride">
+<body class="studio has-fill wide has-try p-song" data-tune="birthday" data-scenes="cake snow sea sky" data-scene="cake" data-color="3" data-draw="MIA" data-note="Happy birthday!" data-title="Someone sent you a birthday ride">
 <a class="skip maker-only" href="#controls">Skip to the card options</a>
 
 <header class="top maker-only">
@@ -176,11 +177,12 @@
       <h1 class="is-long">A digital birthday card that plays as they ride</h1>
       <p class="notice" id="bad-link" hidden>That link looks incomplete, so it could not be opened. Ask the sender to copy it again, or make your own below.</p>
       <p class="lede">Write their name by hand. They ride along it and play the birthday song, one star at a time. Then the name lights up in candles for them to blow out.</p>
+      <button type="button" class="try-top" id="try-top"><img src="../assets/trail/try-face-birthday.webp" loading="lazy" width="48" height="48" alt=""><span>Try it first<small>About 15 seconds</small></span></button>
     </div>
 
     <section class="preview" aria-label="The card">
       <div class="sticky">
-      <article class="stage" id="stage">
+      <article class="stage view" id="stage">
         <canvas id="pad" role="img" aria-label="Drawing area. You can also type your words in the form."></canvas>
         <div id="pad-ui" class="maker-only">
           <p class="pill" id="pad-note" role="status">Write or draw here</p>
@@ -219,6 +221,7 @@
           <button type="button" class="linklike maker-only" id="btn-back">Back to writing</button>
         </div>
         <p class="sr" id="live" role="status" aria-live="polite"></p>
+        <button type="button" class="btn try-start" id="try-start">Try it first<small>About 15 seconds</small></button><button type="button" class="try-out" id="try-out">Back to the form</button><div class="try-end" id="try-end" role="status" data-part="They ride the whole name, make a wish, and your note opens." data-whole="That is the whole ride. Your note opens right here." hidden><p id="try-say"></p><button type="button" class="btn" id="try-make">Make mine</button><button type="button" class="btn quiet" id="try-more">Ride all of it</button></div>
       <div class="peek maker-only" aria-hidden="true"><p class="peek-cap">After the candles, they read this</p><p data-echo="f-to"></p><p class="big" data-echo="f-note" data-or></p><p data-echo="f-from"></p></div></article>
       <p class="recipient-only own-link"><a href="./">Make one for somebody else</a></p>
       </div>
@@ -308,7 +311,8 @@
 <script src="../assets/motion.js"></script>
 <script src="../assets/trail/strokes.js"></script>
 <script src="../assets/trail/tune.js"></script>
-<script src="../assets/trail/trail-page.js"></script>
+<script src="../assets/try.js"></script>
+<script src="../assets/trail/trail-page.js?v=4"></script>
 <script src="../assets/studio.js?v=3"></script>
 <script src="../assets/fill.js"></script>
 <script src="../assets/trail/stave.js"></script>

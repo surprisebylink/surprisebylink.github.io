@@ -29,8 +29,9 @@
 <link rel="stylesheet" href="../assets/site.css?v=3">
 <link rel="stylesheet" href="tool.css">
 <link rel="stylesheet" href="../assets/studio.css?v=3">
-<link rel="stylesheet" href="look.css">
+<link rel="stylesheet" href="look.css?v=2">
 <link rel="stylesheet" href="../assets/fill.css">
+<link rel="stylesheet" href="../assets/try.css?v=2">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -77,7 +78,7 @@
 <script src="../assets/stats.js" defer></script>
 <script src="../assets/lang.js" defer></script>
 </head>
-<body class="studio has-fill p-scratch">
+<body class="studio has-fill has-try p-scratch">
 <a class="skip maker-only" href="#controls">Skip to the card maker</a>
 
 <header class="top maker-only">
@@ -96,6 +97,7 @@
       <h1>Digital Scratch Card Maker</h1>
       <p class="notice" id="bad-link" hidden>That link looks incomplete, so it could not be opened. Ask the sender to copy it again, or make your own below.</p>
       <p class="lede">Hide a message under a scratch-off panel and send the card as a link. They rub it off with a finger and read what is underneath. Free, with no sign-up and no app.</p>
+      <button type="button" class="try-top" id="try-top"><img src="try-face.webp" loading="lazy" width="48" height="48" alt=""><span>Try it first<small>About 5 seconds</small></span></button>
     </div>
 
     <section class="preview" aria-label="The scratch card">
@@ -114,10 +116,12 @@
         </div>
         <p class="s-hint" id="s-hint" role="status" aria-live="polite"></p>
         <div class="s-btns">
+          <button type="button" class="s-btn try-start" id="try-start">Try it first</button>
           <button type="button" class="s-btn" id="s-reveal">Reveal</button>
           <button type="button" class="s-btn s-ghost" id="s-again" hidden>Scratch it again</button>
         </div>
         </div>
+        <div class="view tryer"><button type="button" class="try-out" id="try-out">Back to the form</button><div class="try-end" id="try-end" role="status" data-part="That is all they do. Yours hides what you write." data-whole="That is all they do. Yours hides what you write." hidden><p id="try-say"></p><button type="button" class="btn" id="try-make">Make mine</button><button type="button" class="btn quiet" id="try-more">Again</button></div></div>
       </article>
       <p class="recipient-only own-link"><a href="./">Make your own scratch card</a></p>
       </div>
@@ -200,7 +204,8 @@
 <script src="../assets/scratch.js"></script>
 <script src="../assets/confetti.js"></script>
 <script src="../assets/motion.js"></script>
-<script src="tool.js"></script>
+<script src="../assets/try.js"></script>
+<script src="tool.js?v=2"></script>
 <script src="../assets/studio.js?v=3"></script>
 <script src="../assets/fill.js"></script>
 </body>

@@ -8,3 +8,8 @@
 .view .card { overflow-y: auto; overscroll-behavior: contain; }
 /* Phones held sideways: buttons go right and Sound goes down left, so the letter keeps the whole left half. */
 @container (min-aspect-ratio: 23/20) and (max-height: 460px) { .view .help { left: auto; right: 4%; bottom: 12px; } .view .end { left: auto; right: 4%; bottom: 12px; } .view .mute { top: auto; right: auto; left: 4%; bottom: 10px; } .view .card, body:not(.is-recipient) .view .card { padding: 10px 16px; } }
+/* try it first: what they are told goes below the way out */
+.p-chimney.is-trying .view .say { top: 64px; }
+@container (min-aspect-ratio: 23/20) and (max-height: 460px) { .p-chimney.is-trying .view .mute { top: 10px; right: 10px; bottom: auto; left: auto; } } /* phones held sideways: the closing panel sits where the sound button was */
+.p-chimney .try-top, .p-chimney .view .btn.try-start { background: #ffd23f; color: #2a1600; } .p-chimney .view .try-start::before { border-color: #fff; }
+.p-chimney .view .try-end { background: #faf1de; color: #2f1c12; } .p-chimney .view .try-end .btn { background: #a81f2b; color: #fff; }

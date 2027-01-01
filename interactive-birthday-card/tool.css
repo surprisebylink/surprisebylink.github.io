@@ -20,6 +20,12 @@
 .p-acts.is-recipient .own-link { display: none; }
 .p-acts .lines { --line: #ffd98a; --line-bg: #b3341d; --line-on: #fff; }
 
+/* try it first */
+.p-acts .wait { position: absolute; inset: 0; z-index: 2; background: #0c0a1e; } .p-acts .wait[hidden], .p-acts.is-recipient .wait { display: none; } .p-acts.has-try:not(.is-recipient) .view::before { content: none; }
+.p-acts .try-top { background: #ffc94d; color: #1b1e4b; }
+.p-acts .view .try-end { background: #fbeed3; color: #1b1e4b; }
+.p-acts.is-trying .view .say { top: max(58px, min(31cqw, 20.5cqh)) !important; } .p-acts.is-trying .view:is([data-act="rope"], [data-act=""]) .say { top: 67cqh !important; }
+
 /* making one */
 .acts-pick { display: grid; gap: 8px; margin: 14px 0 0; }
 .acts-pick label { position: relative; display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 8px 14px 8px 12px; border-radius: 12px; background: #f6f2f8; cursor: pointer; }

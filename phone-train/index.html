@@ -25,7 +25,8 @@
 <link rel="stylesheet" href="../assets/studio.css?v=3">
 <link rel="stylesheet" href="../assets/fill.css">
 <link rel="stylesheet" href="../assets/play.css">
-<link rel="stylesheet" href="tool.css">
+<link rel="stylesheet" href="../assets/try.css?v=2">
+<link rel="stylesheet" href="tool.css?v=2">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -135,7 +136,7 @@
 </script>
 <script src="../assets/stats.js" defer></script>
 </head>
-<body class="studio has-fill wide p-train">
+<body class="studio has-fill wide p-train has-try">
 <a class="skip maker-only" href="#controls">Skip to the maker</a>
 
 <header class="top maker-only">
@@ -153,6 +154,7 @@
       <h1>A birthday train across all your phones</h1>
       <p class="notice" id="bad-link" hidden>That link looks incomplete, so it could not be opened. Ask the sender to copy it again, or make your own below.</p>
       <p class="lede">Everyone at the table opens one link and lines the phones up. The train does not stop at the edge of the screen.</p>
+      <button type="button" class="try-top" id="try-top"><img src="art/face.webp" loading="lazy" width="48" height="48" alt=""><span>Try it first<small>About 15 seconds</small></span></button>
     </div>
 
     <section class="preview" aria-label="The train, seen on all phones">
@@ -162,6 +164,7 @@
         <button type="button" class="mute" id="btn-mute" aria-pressed="false">Sound on</button>
         <p class="say" id="say" role="status"></p>
         <div class="end" id="end" hidden><button type="button" class="btn" id="btn-back">Send a train back</button></div>
+        <button type="button" class="btn try-start" id="try-start">Try it first<small>About 15 seconds</small></button><button type="button" class="try-out" id="try-out">Back to the form</button><div class="try-end" id="try-end" role="status" data-part="This is one phone. In a row, the train rolls on to the next." data-whole="This is one phone. In a row, the train rolls on to the next." hidden><p id="try-say"></p><button type="button" class="btn" id="try-make">Make mine</button><button type="button" class="btn quiet" id="try-more">Again</button></div>
         <div class="sr" id="plain" role="status"></div>
       </article>
       <p class="recipient-only own-link"><a href="./">Make your own</a></p>
@@ -246,7 +249,8 @@
 <script src="../assets/motion.js"></script>
 <script src="../assets/play.js"></script>
 <script src="../assets/hear.js"></script>
-<script src="tool.js"></script>
+<script src="../assets/try.js"></script>
+<script src="tool.js?v=2"></script>
 <script src="../assets/studio.js?v=3"></script>
 <script src="../assets/fill.js"></script>
 </body>

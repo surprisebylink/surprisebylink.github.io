@@ -16,3 +16,9 @@
 @container (max-height: 460px) { .pick { gap: 8px; padding: 14px 20px 56px; } .pick h2 { max-width: none; font-size: 1.8rem; } .pick p { max-width: 70ch; font-size: 1rem; } .num { min-height: 52px; } }
 @media (max-width: 900px) { .studio.p-train:not(.is-recipient) .preview .stage.view { height: 440px; min-height: 440px; } }
 @container (max-width: 430px) { .is-recipient .view .say { top: 114px; } }
+/* try it first: this screen is one phone, edge to edge */
+.p-train .try-top { background: #ffd23f; color: #2a1600; }
+.p-train .view .btn.try-start { background: #ffd23f; color: #2a1600; } .p-train .view .try-start::before { border-color: #6a3f8f; }
+.p-train .view .try-end { background: #fff8e8; color: #1a1f52; } .p-train .view .try-end .btn { background: #1a1f52; color: #fff; }
+.studio.p-train.is-trying:not(.is-recipient) .preview .stage.view { background: #1a1f52; }
+@media (max-width: 900px) and (max-height: 430px) { .p-train .try-top { min-height: 52px; margin-top: 6px; } }

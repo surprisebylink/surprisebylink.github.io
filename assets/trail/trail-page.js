@@ -236,8 +236,8 @@
       waiting = setTimeout(function () { blow(); }, 15000);
     },
     reveal: function (n, all) {
-      if (trying) { $('live').textContent = X.made; Y.done(whole); return; }
       if (T) T.finale();
+      if (trying) { $('live').textContent = X.made; Y.done(whole); return; }
       $('end').classList.remove('is-off');
       $('end-count').textContent = T ? (n === all ? X.all : say(X.some, n, all)) : say(X[scene().what], n, all);
       $('live').textContent = X.made + ' ' + (state.m || body.dataset.note);
@@ -384,7 +384,7 @@
     });
     $('f-type').addEventListener('input', function () { if (playing) stopRide(); typed(this.value); });
     document.querySelectorAll('[data-shape]').forEach(function (b) {
-      b.addEventListener('click', function () {
+      b.addEventListener('click', function () { if (trying) Y.stop();
         if (playing) stopRide();
         var a = area();
         example = false; $('f-type').value = ''; $('type-note').textContent = '';

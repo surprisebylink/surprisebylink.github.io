@@ -42,6 +42,7 @@
 
   var state = normalize({});
   var isRecipient = false;
+  var Y = window.SurpriseTry, trying = false;   // "Try it first": their own card with the foil closed
 
   var pad = Scratch.create($('s-canvas'), {
     paint: coverFor(state),
@@ -58,6 +59,7 @@
       bits.emit(c[0], c[1], { count: 70, colors: Scratch.tones(state.c), speed: 700, up: 200, size: 14, life: 1.8 });
       if (air) air.pour(c[0], c[1]); else confetti(card, ['#d6336c', '#f2b01e', '#5b3cc4', '#2fa58f']);
       if (!M.reduce) run.move(under, [{ transform: 'scale(.86)' }, { transform: 'scale(1.06)', offset: .5 }, { transform: 'none' }], { duration: 520, easing: 'ease-out' });
+      if (trying) run.later(M.reduce ? 300 : 1300, function () { if (trying) Y.done(true); });
     }
   });
 
@@ -225,6 +227,12 @@
         L.share({ title: X.tab, text: X.shareText, url: currentLink() });
       });
     }
+  }
+
+  if (Y) {
+    document.addEventListener('try:start', function () { trying = true; resetCard(); });
+    document.addEventListener('try:stop', function () { trying = false; if (!isRecipient) resetCard(); });
+    document.addEventListener('fill:step', function () { if (trying) Y.stop(); });
   }
 
   /* ---------- which view? ---------- */

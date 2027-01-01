@@ -4,3 +4,7 @@
 .studio .stage.view { --stage: #16305c; }
 .p-globe .lines { --line: #a9c4f2; --line-bg: #fff; --line-on: #0f2145; }
 .sw-red { background: #b3202c; } .sw-green { background: #1f6a4c; } .sw-gold { background: #c98d1e; }
+/* try it first: what they are told goes below the way out */
+.p-globe.is-trying .view .say { top: 64px; }
+.p-globe .try-top, .p-globe .view .btn.try-start { background: #ffd23f; color: #2a1600; } .p-globe .view .try-start::before { border-color: #fff; }
+.p-globe .view .try-end { background: #f3f6fd; color: #0f2145; } .p-globe .view .try-end .btn { background: #0f2145; color: #fff; }
